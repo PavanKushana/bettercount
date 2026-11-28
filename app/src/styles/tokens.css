@@ -34,6 +34,14 @@
   --kcal: #15171a; /* calories eaten, up to the target */
   --redline: rgba(208, 59, 59, 0.16); /* the zone past the target */
 
+  /* the metal rim, the light on the glass, and the drinks */
+  --rim-1: #565b61;
+  --rim-2: #d9dcdf;
+  --rim-3: #2c3035;
+  --glare: rgba(255, 255, 255, 0.5);
+  --glare-soft: rgba(255, 255, 255, 0.22);
+  --water: #2f86c9;
+
   /* the four nutrients (categorical, fixed order: protein, fibre, fat, carbs) */
   --protein: #eda100;
   --fiber: #1baf7a;
@@ -76,6 +84,12 @@
     --signal: #ff6a33;
     --kcal: #eceef0;
     --redline: rgba(230, 103, 103, 0.22);
+    --rim-1: #3a3f45;
+    --rim-2: #7d848c;
+    --rim-3: #15181b;
+    --glare: rgba(255, 255, 255, 0.16);
+    --glare-soft: rgba(255, 255, 255, 0.07);
+    --water: #3b93d6;
     --protein: #c98500;
     --fiber: #199e70;
     --fat: #e66767;
@@ -106,6 +120,12 @@
   --signal: #ff6a33;
   --kcal: #eceef0;
   --redline: rgba(230, 103, 103, 0.22);
+  --rim-1: #3a3f45;
+  --rim-2: #7d848c;
+  --rim-3: #15181b;
+  --glare: rgba(255, 255, 255, 0.16);
+  --glare-soft: rgba(255, 255, 255, 0.07);
+  --water: #3b93d6;
   --protein: #c98500;
   --fiber: #199e70;
   --fat: #e66767;

@@ -12,7 +12,7 @@ import { todayKey } from "../lib/dates";
 import { computeTargets } from "../lib/targets";
 import { NO_OVERRIDES } from "../lib/types";
 import { ChevronLeft } from "../components/Icons";
-import { DayDial } from "../components/Dial";
+import { HeroDial } from "../components/HeroDial";
 import { BodyFields, bodyErrors, draftToBody, emptyDraft, GoalFields, type ProfileDraft } from "./ProfileFields";
 import { TargetsSummary } from "./TargetsSummary";
 
@@ -83,7 +83,7 @@ export function Welcome() {
       {step === 0 && (
         <>
           <div className="welcome-hero">
-            <DayDial kcal={EXAMPLE_DAY.kcal} kcalTarget={EXAMPLE_DAY.kcalTarget} />
+            <HeroDial kcal={EXAMPLE_DAY.kcal} kcalTarget={EXAMPLE_DAY.kcalTarget} />
           </div>
           <div className="stack-sm">
             <h1 className="wordmark">Gramometer</h1>

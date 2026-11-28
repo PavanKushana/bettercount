@@ -55,6 +55,8 @@ export default defineConfig({
       workbox: {
         // cache the app itself, so it opens without internet
         globPatterns: ["**/*.{js,css,html,png,svg,woff2,json}"],
+        // the 3D dial is only for the Welcome screen: not worth storing on every phone
+        globIgnores: ["**/Dial3D-*.js"],
       },
     }),
   ],

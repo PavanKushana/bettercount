@@ -16,6 +16,7 @@ html {
 }
 body {
   margin: 0;
+  overflow-x: clip; /* rows that sweep out to the side must not make the page scroll sideways */
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-ui);
@@ -56,6 +57,8 @@ svg {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
@@ -562,14 +565,73 @@ details summary {
 
 /* ---------- the dial and the meters ---------- */
 .dial-wrap {
-  width: min(100%, 380px);
+  width: min(100%, 330px);
   margin: 0 auto;
 }
+/* the stage gives the depth (perspective); the layers inside stand apart with translateZ */
+.dial-stage {
+  perspective: 900px;
+  touch-action: pan-y; /* a finger still scrolls the page up and down; sideways it tilts the dial */
+}
+.dial-3d {
+  position: relative;
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.dial-rim,
+.dial-face,
+.dial-glass {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.dial-rim {
+  inset: 0;
+  background: conic-gradient(from 210deg, var(--rim-1), var(--rim-2) 12%, var(--rim-1) 27%, var(--rim-3) 45%, var(--rim-1) 62%, var(--rim-2) 78%, var(--rim-3) 90%, var(--rim-1));
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.28), 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+.dial-face {
+  inset: 3.4%;
+  background: radial-gradient(circle at 50% 40%, var(--surface) 55%, var(--surface-2));
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.28), inset 0 0 0 1px var(--line-strong);
+  transform: translateZ(4px);
+}
 .dial-svg {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
-  overflow: visible;
+  height: 100%;
+  transform: translateZ(10px);
+}
+.dial-above {
+  transform: translateZ(30px);
+  pointer-events: none;
+  filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.28));
+}
+.dial-glass {
+  inset: 3.4%;
+  overflow: hidden;
+  transform: translateZ(38px);
+}
+.dial-glare {
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(ellipse 34% 20% at 36% 27%, var(--glare), transparent 70%),
+    linear-gradient(125deg, transparent 40%, var(--glare-soft) 47%, transparent 56%);
+}
+/* the real 3D dial on the Welcome screen */
+.dial3d {
+  width: 100%;
+  aspect-ratio: 1;
+  cursor: grab;
+  touch-action: pan-y;
+  animation: fade-in 0.5s ease backwards;
+}
+.dial3d:active {
+  cursor: grabbing;
 }
 .dial-svg path {
   fill: none;
@@ -641,7 +703,7 @@ details summary {
   fill: var(--critical);
 }
 .dial-caption {
-  margin-top: -2px;
+  margin-top: 12px;
   text-align: center;
   font-size: 13px;
   color: var(--ink-2);
@@ -774,7 +836,147 @@ details summary {
   font-weight: 650;
 }
 
+/* a goal was just reached: ten short lines fly out from the notch */
+.spark {
+  position: absolute;
+  left: 80%;
+  top: 50%;
+  z-index: 2;
+  pointer-events: none;
+}
+.spark i {
+  position: absolute;
+  width: 14px;
+  height: 2px;
+  margin: -1px 0 0;
+  border-radius: 2px;
+  transform-origin: 0 50%;
+}
+.spark i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--signal);
+  opacity: 0;
+  animation: spark 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes spark {
+  from {
+    opacity: 1;
+    transform: translateX(4px) scaleX(0.3);
+  }
+  55% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+}
+
+/* ---------- drinks ---------- */
+.water {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.water-read {
+  font-size: 18px;
+}
+.glass {
+  flex: none;
+}
+.glass-back {
+  fill: var(--surface-2);
+}
+.glass-water {
+  transition: transform 1s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.glass-wave {
+  fill: var(--water);
+  animation: wave 2.4s linear infinite;
+}
+.glass-wave.back {
+  opacity: 0.45;
+  animation: wave 3.4s linear infinite reverse;
+}
+.glass-shine {
+  fill: rgba(255, 255, 255, 0.28);
+}
+.glass-edge {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+@keyframes wave {
+  to {
+    transform: translateX(40px);
+  }
+}
+
+/* ---------- favourites ---------- */
+.star.on svg {
+  fill: var(--signal);
+  stroke: var(--signal);
+  animation: star-pop 0.45s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+@keyframes star-pop {
+  from {
+    transform: scale(0.4) rotate(-40deg);
+  }
+}
+
+/* ---------- screens and rows come in ---------- */
+/* "backwards" and no "forwards": afterwards no transform is left, so fixed things (the + button) stay put */
+.screen > *:not(.fab) {
+  animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.screen > *:nth-child(2) {
+  animation-delay: 0.04s;
+}
+.screen > *:nth-child(3) {
+  animation-delay: 0.08s;
+}
+.screen > *:nth-child(4) {
+  animation-delay: 0.12s;
+}
+.screen > *:nth-child(n + 5) {
+  animation-delay: 0.16s;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translateY(26px) rotateX(-12deg);
+  }
+}
+.entry-row {
+  animation: row-in 0.45s cubic-bezier(0.2, 0.9, 0.2, 1) backwards;
+}
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: perspective(700px) translateX(-34px) rotateY(-24deg);
+  }
+}
+.chart .bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: grow 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) backwards;
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
 /* ---------- meals on the Today screen ---------- */
+.meals {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
 .meal {
   background: var(--surface);
   border-radius: var(--radius);
@@ -936,6 +1138,59 @@ details summary {
 .chart .bar-hit:hover + .bar,
 .chart .bar-hit:focus + .bar {
   opacity: 0.75;
+}
+/* the weight chart */
+.chart svg:focus-visible {
+  outline-offset: 4px;
+}
+.trend-dot {
+  fill: var(--muted);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+.trend-line {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: draw 1.2s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.trend-end {
+  fill: var(--signal);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+.crosshair {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+.chart-legend {
+  display: flex;
+  gap: 16px;
+}
+.legend-dot,
+.legend-line {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 3px;
+}
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.legend-line {
+  width: 16px;
+  height: 2px;
+  background: var(--signal);
 }
 .tooltip {
   position: absolute;

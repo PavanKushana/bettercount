@@ -1,12 +1,14 @@
 /**
  * Dial.tsx - the day drawn as a measuring dial, like a speedometer (the big picture on the Today screen).
  *
+ *  - it is built in LAYERS (metal rim, printed face, needle, glass) that stand apart in depth, so it leans in 3D
+ *    when you move a finger, the mouse or the phone (see lib/tilt.ts)
  *  - the SCALE runs from 0 to a bit past your calorie target, with a small tick every 100 kcal
  *  - the BAND on the scale fills up with the calories you have eaten, and the NEEDLE points at the same spot
  *  - the TARGET is the small triangle above the scale; the part after it is the "red line" (over target)
  *  - the readout in the middle says how many calories are left today (or how many over)
  *
- * It is plain SVG (a drawing made of lines and arcs), so it stays sharp on every screen.
+ * The face and the needle are plain SVG (drawings made of lines and arcs), so they stay sharp on every screen.
  * React always draws the final state; GSAP only animates from the old numbers to the new ones
  * (the needle swings and settles like a real meter). With "reduce motion" switched on, it simply jumps.
  *
@@ -15,22 +17,19 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRef } from "react";
+import { dialScale, SCALE_START as START, SCALE_SWEEP as SWEEP, scaleLabel } from "../lib/dialScale";
 import { fmtInt } from "../lib/format";
 import { motionAllowed } from "../lib/motion";
+import { useTilt } from "../lib/tilt";
 
 gsap.registerPlugin(useGSAP);
 
-// The scale covers 240 degrees, clockwise through the top, like a speedometer.
-// Angles are in degrees as SVG draws them: 0 points right, 90 points down.
-const START = 150; // lower left
-const SWEEP = 240; // ends lower right (150 + 240 = 390, the same as 30)
-
 // Geometry of the big dial (SVG units; the drawing scales to the screen width)
 const W = 320;
-const H = 240;
+const H = 320;
 const CX = 160;
-const CY = 148;
-const R = 128; // the band (calories eaten)
+const CY = 160;
+const R = 124; // the band (calories eaten)
 const BAND_W = 10;
 const TICK_OUT = R - BAND_W / 2 - 4; // ticks start just inside the band
 const LABEL_R = R - 36; // the numbers on the scale
@@ -54,21 +53,6 @@ function arcPath(cx: number, cy: number, radius: number, fromDeg: number, toDeg:
   return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${radius} ${radius} 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
 }
 
-/**
- * The top of the scale: 25% past the target (so "over" has room), or more on a big day,
- * rounded up to a whole step so the numbers on the scale stay round (0, 500, 1k ...).
- */
-export function dialScale(kcalTarget: number, kcal: number): { max: number; step: number } {
-  const wanted = Math.max(kcalTarget * 1.25, kcal * 1.08, 1000);
-  const step = wanted > 5000 ? 1000 : 500;
-  return { max: Math.ceil(wanted / step) * step, step };
-}
-
-/** Short numbers for the scale: 500, 1k, 1.5k, 2k. */
-function scaleLabel(v: number): string {
-  return v < 1000 ? String(v) : `${v / 1000}k`;
-}
-
 /** How full the two bands are: the part up to the target, and the part past it (both 0 to 1). */
 function bandShares(kcal: number, kcalTarget: number, max: number): { kept: number; over: number } {
   if (kcalTarget <= 0) return { kept: 0, over: 0 };
@@ -84,7 +68,9 @@ interface DialProps {
 
 /** The big dial with the calories scale, the needle and the readout. */
 export function DayDial({ kcal, kcalTarget }: DialProps) {
-  const root = useRef<SVGSVGElement>(null);
+  const root = useRef<HTMLDivElement>(null);
+  const glare = useRef<HTMLSpanElement>(null);
+  useTilt(root, glare);
   const prev = useRef<{ angle: number; kept: number; over: number; left: number } | null>(null);
 
   const { max, step } = dialScale(kcalTarget, kcal);
@@ -173,53 +159,63 @@ export function DayDial({ kcal, kcalTarget }: DialProps) {
 
   return (
     <div className="dial-wrap">
-      <svg ref={root} className="dial-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={summary}>
-        {/* the scale: a quiet track, and the red line from the target to the end */}
-        <path className="dial-track" d={arcPath(CX, CY, R, START, START + SWEEP)} strokeWidth={BAND_W} />
-        <path className="dial-redline" d={arcPath(CX, CY, R, targetAngle, START + SWEEP)} strokeWidth={BAND_W} />
+      <div className="dial-stage">
+        <div ref={root} className="dial-3d">
+          <span className="dial-rim" />
+          <span className="dial-face" />
+          <svg className="dial-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={summary}>
+            {/* the scale: a quiet track, and the red line from the target to the end */}
+            <path className="dial-track" d={arcPath(CX, CY, R, START, START + SWEEP)} strokeWidth={BAND_W} />
+            <path className="dial-redline" d={arcPath(CX, CY, R, targetAngle, START + SWEEP)} strokeWidth={BAND_W} />
 
-        {/* calories eaten: up to the target in ink, past it in red */}
-        <path
-          className="dial-kept"
-          d={arcPath(CX, CY, R, START, targetAngle)}
-          strokeWidth={BAND_W}
-          pathLength={1000}
-          strokeDasharray={`${kept * 1000} 1000`}
-          opacity={kcal > 0 ? 1 : 0}
-        />
-        {over > 0 && (
-          <path
-            className="dial-over"
-            d={arcPath(CX, CY, R, targetAngle, START + SWEEP)}
-            strokeWidth={BAND_W}
-            pathLength={1000}
-            strokeDasharray={`${over * 1000} 1000`}
-          />
-        )}
+            {/* calories eaten: up to the target in ink, past it in red */}
+            <path
+              className="dial-kept"
+              d={arcPath(CX, CY, R, START, targetAngle)}
+              strokeWidth={BAND_W}
+              pathLength={1000}
+              strokeDasharray={`${kept * 1000} 1000`}
+              opacity={kcal > 0 ? 1 : 0}
+            />
+            {over > 0 && (
+              <path
+                className="dial-over"
+                d={arcPath(CX, CY, R, targetAngle, START + SWEEP)}
+                strokeWidth={BAND_W}
+                pathLength={1000}
+                strokeDasharray={`${over * 1000} 1000`}
+              />
+            )}
 
-        {ticks}
+            {ticks}
 
-        {/* the target: a triangle above the band and a line across it */}
-        <line className="dial-target-line" x1={cx1} y1={cy1} x2={cx2} y2={cy2} />
-        <path className="dial-target" d={`M ${tx} ${ty} L ${bx1} ${by1} L ${bx2} ${by2} Z`} />
+            {/* the target: a triangle above the band and a line across it */}
+            <line className="dial-target-line" x1={cx1} y1={cy1} x2={cx2} y2={cy2} />
+            <path className="dial-target" d={`M ${tx} ${ty} L ${bx1} ${by1} L ${bx2} ${by2} Z`} />
 
-        {/* the needle, drawn pointing right and turned to its angle; the tip is the signal colour */}
-        <g className="dial-needle" transform={`rotate(${angle} ${CX} ${CY})`}>
-          <line className="dial-needle-body" x1={CX - 16} y1={CY} x2={CX + R - 44} y2={CY} />
-          <line className="dial-needle-tip" x1={CX + R - 44} y1={CY} x2={CX + R - 16} y2={CY} />
-        </g>
-        <circle className="dial-hub" cx={CX} cy={CY} r="8" />
-        <circle className="dial-hub-dot" cx={CX} cy={CY} r="3" />
-
-        {/* the readout */}
-        {/* low enough that the needle never crosses it, even at 0 (needle pointing lower left) */}
-        <text className="dial-read" x={CX} y={CY + 61} textAnchor="middle">
-          {fmtInt(Math.abs(left))}
-        </text>
-        <text className={left < 0 ? "dial-unit over" : "dial-unit"} x={CX} y={CY + 81} textAnchor="middle">
-          {left >= 0 ? "KCAL LEFT" : "KCAL OVER"}
-        </text>
-      </svg>
+            {/* the readout */}
+            {/* low enough that the needle never crosses it, even at 0 (needle pointing lower left) */}
+            <text className="dial-read" x={CX} y={CY + 61} textAnchor="middle">
+              {fmtInt(Math.abs(left))}
+            </text>
+            <text className={left < 0 ? "dial-unit over" : "dial-unit"} x={CX} y={CY + 81} textAnchor="middle">
+              {left >= 0 ? "KCAL LEFT" : "KCAL OVER"}
+            </text>
+          </svg>
+          {/* the needle stands above the face, drawn pointing right and turned to its angle; the tip is the signal colour */}
+          <svg className="dial-svg dial-above" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+            <g className="dial-needle" transform={`rotate(${angle} ${CX} ${CY})`}>
+              <line className="dial-needle-body" x1={CX - 16} y1={CY} x2={CX + R - 44} y2={CY} />
+              <line className="dial-needle-tip" x1={CX + R - 44} y1={CY} x2={CX + R - 16} y2={CY} />
+            </g>
+            <circle className="dial-hub" cx={CX} cy={CY} r="9" />
+            <circle className="dial-hub-dot" cx={CX} cy={CY} r="3.4" />
+          </svg>
+          <span className="dial-glass">
+            <span ref={glare} className="dial-glare" />
+          </span>
+        </div>
+      </div>
       <p className="dial-caption">
         <b className="num">{fmtInt(kcal)}</b> eaten <span aria-hidden="true">·</span> target <b className="num">{fmtInt(kcalTarget)}</b> kcal
       </p>
