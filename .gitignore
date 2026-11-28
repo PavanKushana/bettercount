@@ -1,8 +1,13 @@
 # installed packages (rebuilt with "npm install")
 node_modules/
 
-# build output (rebuilt with "npm run build")
+# build output (rebuilt with "npm run build"; the .tsbuildinfo file is TypeScript's own cache)
 dist/
+*.tsbuildinfo
+
+# Python cache files (made automatically when Python runs)
+__pycache__/
+*.pyc
 
 # test output
 test-results/

@@ -1,0 +1,5121 @@
+[
+ {
+  "id": "usda-168878",
+  "name": "Rice, white, cooked",
+  "category": "Grains & breads",
+  "aliases": [
+   "rice",
+   "annam",
+   "chawal",
+   "bhaat",
+   "white rice"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 168878,
+   "description": "Rice, white, long-grain, regular, enriched, cooked"
+  },
+  "per100g": {
+   "kcal": 130,
+   "protein": 2.7,
+   "carbs": 27.8,
+   "fat": 0.3,
+   "fiber": 0.4,
+   "sugar": 0.1,
+   "satFat": 0.1,
+   "salt": 0.0,
+   "iron": 0.2,
+   "calcium": 10,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 bowl (150 g)",
+    150
+   ],
+   [
+    "1 plate (250 g)",
+    250
+   ],
+   [
+    "1 cup (158 g)",
+    158.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-169708",
+  "name": "Rice, parboiled, cooked",
+  "category": "Grains & breads",
+  "aliases": [
+   "boiled rice",
+   "parboiled rice",
+   "ponni"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 169708,
+   "description": "Rice, white, long-grain, parboiled, enriched, cooked"
+  },
+  "per100g": {
+   "kcal": 123,
+   "protein": 2.9,
+   "carbs": 25.2,
+   "fat": 0.4,
+   "fiber": 0.9,
+   "sugar": 0.1,
+   "satFat": 0.1,
+   "salt": 0.01,
+   "iron": 0.24,
+   "calcium": 19,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 bowl (150 g)",
+    150
+   ],
+   [
+    "1 cup (158 g)",
+    158.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-169704",
+  "name": "Rice, brown, cooked",
+  "category": "Grains & breads",
+  "aliases": [
+   "brown rice"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 169704,
+   "description": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)"
+  },
+  "per100g": {
+   "kcal": 123,
+   "protein": 2.7,
+   "carbs": 24.0,
+   "fat": 1.0,
+   "fiber": 1.6,
+   "sugar": 0.2,
+   "satFat": 0.3,
+   "salt": 0.01,
+   "iron": 0.56,
+   "calcium": 3,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 bowl (150 g)",
+    150
+   ],
+   [
+    "1 cup (202 g)",
+    202.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-168877",
+  "name": "Rice, white, raw (for recipes)",
+  "category": "Grains & breads",
+  "aliases": [
+   "raw rice",
+   "basmati raw",
+   "sona masoori raw"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 168877,
+   "description": "Rice, white, long-grain, regular, raw, enriched"
+  },
+  "per100g": {
+   "kcal": 365,
+   "protein": 7.1,
+   "carbs": 78.7,
+   "fat": 0.7,
+   "fiber": 1.3,
+   "sugar": 0.1,
+   "satFat": 0.2,
+   "salt": 0.01,
+   "iron": 0.8,
+   "calcium": 28,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup (185 g)",
+    185.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-168893",
+  "name": "Whole wheat flour (atta)",
+  "category": "Grains & breads",
+  "aliases": [
+   "atta",
+   "wheat flour",
+   "chapati flour",
+   "godhuma pindi"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 168893,
+   "description": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+  },
+  "per100g": {
+   "kcal": 340,
+   "protein": 13.2,
+   "carbs": 61.3,
+   "fat": 2.5,
+   "fiber": 10.7,
+   "sugar": 0.4,
+   "satFat": 0.4,
+   "salt": 0.01,
+   "iron": 3.6,
+   "calcium": 34,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup (120 g)",
+    120.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-169715",
+  "name": "Semolina (rava / sooji)",
+  "category": "Grains & breads",
+  "aliases": [
+   "rava",
+   "sooji",
+   "suji",
+   "semolina"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 169715,
+   "description": "Semolina, enriched"
+  },
+  "per100g": {
+   "kcal": 360,
+   "protein": 12.7,
+   "carbs": 68.9,
+   "fat": 1.1,
+   "fiber": 3.9,
+   "sugar": null,
+   "satFat": 0.1,
+   "salt": 0.0,
+   "iron": 1.23,
+   "calcium": 17,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup (167 g)",
+    167.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-169714",
+  "name": "Rice flour",
+  "category": "Grains & breads",
+  "aliases": [
+   "rice flour",
+   "biyyam pindi"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 169714,
+   "description": "Rice flour, white, unenriched"
+  },
+  "per100g": {
+   "kcal": 366,
+   "protein": 6.0,
+   "carbs": 77.7,
+   "fat": 1.4,
+   "fiber": 2.4,
+   "sugar": 0.1,
+   "satFat": 0.4,
+   "salt": 0.0,
+   "iron": 0.35,
+   "calcium": 10,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup (158 g)",
+    158.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-173904",
+  "name": "Oats, rolled, dry",
+  "category": "Grains & breads",
+  "aliases": [
+   "oats",
+   "haferflocken",
+   "oatmeal dry"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 173904,
+   "description": "Cereals, oats, regular and quick, not fortified, dry"
+  },
+  "per100g": {
+   "kcal": 379,
+   "protein": 13.2,
+   "carbs": 57.6,
+   "fat": 6.5,
+   "fiber": 10.1,
+   "sugar": 1.0,
+   "satFat": 1.1,
+   "salt": 0.01,
+   "iron": 4.25,
+   "calcium": 52,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 serving (40 g)",
+    40
+   ],
+   [
+    "1 cup (81 g)",
+    81.0
+   ],
+   [
+    "0.33 cup (27 g)",
+    27.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-172688",
+  "name": "Bread, whole wheat",
+  "category": "Grains & breads",
+  "aliases": [
+   "brown bread",
+   "vollkornbrot",
+   "whole wheat bread"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 172688,
+   "description": "Bread, whole-wheat, commercially prepared"
+  },
+  "per100g": {
+   "kcal": 252,
+   "protein": 12.4,
+   "carbs": 36.7,
+   "fat": 3.5,
+   "fiber": 6.0,
+   "sugar": 4.3,
+   "satFat": 0.7,
+   "salt": 1.14,
+   "iron": null,
+   "calcium": null,
+   "b12": null,
+   "vitD": null
+  },
+  "portions": [
+   [
+    "1 slice (32 g)",
+    32.0
+   ],
+   [
+    "1 oz (28 g)",
+    28.4
+   ]
+  ]
+ },
+ {
+  "id": "usda-172684",
+  "name": "Bread, rye",
+  "category": "Grains & breads",
+  "aliases": [
+   "rye bread",
+   "roggenbrot"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 172684,
+   "description": "Bread, rye"
+  },
+  "per100g": {
+   "kcal": 259,
+   "protein": 8.5,
+   "carbs": 42.5,
+   "fat": 3.3,
+   "fiber": 5.8,
+   "sugar": 3.9,
+   "satFat": 0.6,
+   "salt": 1.51,
+   "iron": 2.83,
+   "calcium": 73,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 oz (28 g)",
+    28.4
+   ],
+   [
+    "1 slice, regular (32 g)",
+    32.0
+   ],
+   [
+    "1 slice, snack-size (7 g)",
+    7.0
+   ],
+   [
+    "1 slice, thin (25 g)",
+    25.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-174924",
+  "name": "Bread, white (toast)",
+  "category": "Grains & breads",
+  "aliases": [
+   "white bread",
+   "toast",
+   "toastbrot"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 174924,
+   "description": "Bread, white, commercially prepared (includes soft bread crumbs)"
+  },
+  "per100g": {
+   "kcal": 266,
+   "protein": 8.8,
+   "carbs": 46.7,
+   "fat": 3.3,
+   "fiber": 2.7,
+   "sugar": 5.7,
+   "satFat": 0.7,
+   "salt": 1.23,
+   "iron": null,
+   "calcium": null,
+   "b12": null,
+   "vitD": null
+  },
+  "portions": [
+   [
+    "1 slice (29 g)",
+    29.0
+   ],
+   [
+    "1 oz (28 g)",
+    28.4
+   ],
+   [
+    "1 cup, crumbs (45 g)",
+    45.0
+   ],
+   [
+    "1 cup, cubes (35 g)",
+    35.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-169737",
+  "name": "Pasta, cooked",
+  "category": "Grains & breads",
+  "aliases": [
+   "pasta",
+   "spaghetti",
+   "nudeln"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 169737,
+   "description": "Pasta, cooked, enriched, without added salt"
+  },
+  "per100g": {
+   "kcal": 158,
+   "protein": 5.8,
+   "carbs": 29.1,
+   "fat": 0.9,
+   "fiber": 1.8,
+   "sugar": 0.6,
+   "satFat": 0.2,
+   "salt": 0.0,
+   "iron": 0.5,
+   "calcium": 7,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 plate (200 g)",
+    200
+   ],
+   [
+    "1 cup spaghetti not packed (124 g)",
+    124.0
+   ],
+   [
+    "1 cup spaghetti packed (151 g)",
+    151.0
+   ],
+   [
+    "1 cup elbows not packed (120 g)",
+    120.0
+   ],
+   [
+    "1 cup elbows packed (132 g)",
+    132.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-168919",
+  "name": "Egg noodles, cooked",
+  "category": "Grains & breads",
+  "aliases": [
+   "noodles",
+   "egg noodles"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 168919,
+   "description": "Noodles, egg, cooked, enriched, with added salt"
+  },
+  "per100g": {
+   "kcal": 138,
+   "protein": 4.5,
+   "carbs": 24.0,
+   "fat": 2.1,
+   "fiber": 1.2,
+   "sugar": 0.4,
+   "satFat": 0.4,
+   "salt": 0.41,
+   "iron": 0.6,
+   "calcium": 12,
+   "b12": 0.09,
+   "vitD": null
+  },
+  "portions": [
+   [
+    "1 cup (160 g)",
+    160.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-174987",
+  "name": "Croissant, butter",
+  "category": "Grains & breads",
+  "aliases": [
+   "croissant"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 174987,
+   "description": "Croissants, butter"
+  },
+  "per100g": {
+   "kcal": 406,
+   "protein": 8.2,
+   "carbs": 43.2,
+   "fat": 21.0,
+   "fiber": 2.6,
+   "sugar": 11.3,
+   "satFat": 11.7,
+   "salt": 0.96,
+   "iron": 2.03,
+   "calcium": 37,
+   "b12": 0.16,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 oz (28 g)",
+    28.4
+   ],
+   [
+    "1 croissant, mini (28 g)",
+    28.0
+   ],
+   [
+    "1 croissant, small (42 g)",
+    42.0
+   ],
+   [
+    "1 croissant, medium (57 g)",
+    57.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-172436",
+  "name": "Toor dal (pigeon peas), dry",
+  "category": "Dals & legumes",
+  "aliases": [
+   "toor dal",
+   "kandi pappu",
+   "arhar",
+   "tuvar"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 172436,
+   "description": "Pigeon peas (red gram), mature seeds, raw"
+  },
+  "per100g": {
+   "kcal": 343,
+   "protein": 21.7,
+   "carbs": 47.8,
+   "fat": 1.5,
+   "fiber": 15.0,
+   "sugar": null,
+   "satFat": 0.3,
+   "salt": 0.04,
+   "iron": 5.23,
+   "calcium": 130,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup (205 g)",
+    205.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-172437",
+  "name": "Toor dal (pigeon peas), cooked",
+  "category": "Dals & legumes",
+  "aliases": [
+   "cooked toor dal",
+   "plain dal"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 172437,
+   "description": "Pigeon peas (red gram), mature seeds, cooked, boiled, without salt"
+  },
+  "per100g": {
+   "kcal": 121,
+   "protein": 6.8,
+   "carbs": 16.6,
+   "fat": 0.4,
+   "fiber": 6.7,
+   "sugar": null,
+   "satFat": 0.1,
+   "salt": 0.01,
+   "iron": 1.11,
+   "calcium": 43,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 bowl (150 g)",
+    150
+   ],
+   [
+    "1 cup (168 g)",
+    168.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-174284",
+  "name": "Masoor dal (red lentils), dry",
+  "category": "Dals & legumes",
+  "aliases": [
+   "masoor",
+   "red lentils",
+   "rote linsen"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 174284,
+   "description": "Lentils, pink or red, raw"
+  },
+  "per100g": {
+   "kcal": 358,
+   "protein": 23.9,
+   "carbs": 52.3,
+   "fat": 2.2,
+   "fiber": 10.8,
+   "sugar": null,
+   "satFat": 0.4,
+   "salt": 0.02,
+   "iron": 7.39,
+   "calcium": 48,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup (192 g)",
+    192.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-172420",
+  "name": "Lentils (brown / green), dry",
+  "category": "Dals & legumes",
+  "aliases": [
+   "lentils",
+   "linsen"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 172420,
+   "description": "Lentils, raw"
+  },
+  "per100g": {
+   "kcal": 352,
+   "protein": 24.6,
+   "carbs": 52.7,
+   "fat": 1.1,
+   "fiber": 10.7,
+   "sugar": 2.0,
+   "satFat": 0.2,
+   "salt": 0.01,
+   "iron": 6.51,
+   "calcium": 35,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup (192 g)",
+    192.0
+   ],
+   [
+    "1 tablespoon (12 g)",
+    12.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-172421",
+  "name": "Lentils, cooked",
+  "category": "Dals & legumes",
+  "aliases": [
+   "cooked lentils"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 172421,
+   "description": "Lentils, mature seeds, cooked, boiled, without salt"
+  },
+  "per100g": {
+   "kcal": 116,
+   "protein": 9.0,
+   "carbs": 12.2,
+   "fat": 0.4,
+   "fiber": 7.9,
+   "sugar": 1.8,
+   "satFat": 0.1,
+   "salt": 0.01,
+   "iron": 3.33,
+   "calcium": 19,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 bowl (150 g)",
+    150
+   ],
+   [
+    "1 cup (198 g)",
+    198.0
+   ],
+   [
+    "1 tbsp (12 g)",
+    12.3
+   ]
+  ]
+ },
+ {
+  "id": "usda-174256",
+  "name": "Moong (mung beans), dry",
+  "category": "Dals & legumes",
+  "aliases": [
+   "moong",
+   "pesalu",
+   "green gram",
+   "mung"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 174256,
+   "description": "Mung beans, mature seeds, raw"
+  },
+  "per100g": {
+   "kcal": 347,
+   "protein": 23.9,
+   "carbs": 46.3,
+   "fat": 1.1,
+   "fiber": 16.3,
+   "sugar": 6.6,
+   "satFat": 0.3,
+   "salt": 0.04,
+   "iron": 6.74,
+   "calcium": 132,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup (207 g)",
+    207.0
+   ],
+   [
+    "1 tbsp (13 g)",
+    13.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-174257",
+  "name": "Moong (mung beans), cooked",
+  "category": "Dals & legumes",
+  "aliases": [
+   "cooked moong"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 174257,
+   "description": "Mung beans, mature seeds, cooked, boiled, without salt"
+  },
+  "per100g": {
+   "kcal": 105,
+   "protein": 7.0,
+   "carbs": 11.5,
+   "fat": 0.4,
+   "fiber": 7.6,
+   "sugar": 2.0,
+   "satFat": 0.1,
+   "salt": 0.01,
+   "iron": 1.4,
+   "calcium": 27,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 bowl (150 g)",
+    150
+   ],
+   [
+    "1 cup (202 g)",
+    202.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-174259",
+  "name": "Urad (black gram), dry",
+  "category": "Dals & legumes",
+  "aliases": [
+   "urad",
+   "minumulu",
+   "black gram"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 174259,
+   "description": "Mungo beans, mature seeds, raw"
+  },
+  "per100g": {
+   "kcal": 341,
+   "protein": 25.2,
+   "carbs": 40.7,
+   "fat": 1.6,
+   "fiber": 18.3,
+   "sugar": null,
+   "satFat": 0.1,
+   "salt": 0.1,
+   "iron": 7.57,
+   "calcium": 138,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup (207 g)",
+    207.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-172427",
+  "name": "Urad (black gram), cooked",
+  "category": "Dals & legumes",
+  "aliases": [
+   "cooked urad"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 172427,
+   "description": "Mungo beans, mature seeds, cooked, boiled, without salt"
+  },
+  "per100g": {
+   "kcal": 105,
+   "protein": 7.5,
+   "carbs": 11.9,
+   "fat": 0.6,
+   "fiber": 6.4,
+   "sugar": 2.0,
+   "satFat": 0.0,
+   "salt": 0.02,
+   "iron": 1.75,
+   "calcium": 53,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 bowl (150 g)",
+    150
+   ],
+   [
+    "1 cup (180 g)",
+    180.0
+   ],
+   [
+    "1 oz dry, yield after cooking (69 g)",
+    69.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-173756",
+  "name": "Chickpeas (chana), dry",
+  "category": "Dals & legumes",
+  "aliases": [
+   "chana",
+   "chickpeas",
+   "kabuli chana",
+   "kichererbsen"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 173756,
+   "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw"
+  },
+  "per100g": {
+   "kcal": 378,
+   "protein": 20.5,
+   "carbs": 50.8,
+   "fat": 6.0,
+   "fiber": 12.2,
+   "sugar": 10.7,
+   "satFat": 0.6,
+   "salt": 0.06,
+   "iron": 4.31,
+   "calcium": 57,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup (200 g)",
+    200.0
+   ],
+   [
+    "1 tbsp (12 g)",
+    12.5
+   ]
+  ]
+ },
+ {
+  "id": "usda-173757",
+  "name": "Chickpeas (chana), cooked",
+  "category": "Dals & legumes",
+  "aliases": [
+   "cooked chana",
+   "cooked chickpeas"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 173757,
+   "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt"
+  },
+  "per100g": {
+   "kcal": 164,
+   "protein": 8.9,
+   "carbs": 19.8,
+   "fat": 2.6,
+   "fiber": 7.6,
+   "sugar": 4.8,
+   "satFat": 0.3,
+   "salt": 0.02,
+   "iron": 2.89,
+   "calcium": 49,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 bowl (150 g)",
+    150
+   ],
+   [
+    "1 cup (164 g)",
+    164.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-173744",
+  "name": "Rajma (red kidney beans), dry",
+  "category": "Dals & legumes",
+  "aliases": [
+   "rajma",
+   "kidney beans",
+   "kidneybohnen"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 173744,
+   "description": "Beans, kidney, red, mature seeds, raw"
+  },
+  "per100g": {
+   "kcal": 337,
+   "protein": 22.5,
+   "carbs": 46.1,
+   "fat": 1.1,
+   "fiber": 15.2,
+   "sugar": 2.1,
+   "satFat": 0.2,
+   "salt": 0.03,
+   "iron": 6.69,
+   "calcium": 83,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup (184 g)",
+    184.0
+   ],
+   [
+    "1 tbsp (12 g)",
+    12.2
+   ]
+  ]
+ },
+ {
+  "id": "usda-175194",
+  "name": "Rajma (red kidney beans), cooked",
+  "category": "Dals & legumes",
+  "aliases": [
+   "cooked rajma"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 175194,
+   "description": "Beans, kidney, red, mature seeds, cooked, boiled, without salt"
+  },
+  "per100g": {
+   "kcal": 127,
+   "protein": 8.7,
+   "carbs": 15.4,
+   "fat": 0.5,
+   "fiber": 7.4,
+   "sugar": 0.3,
+   "satFat": 0.1,
+   "salt": 0.01,
+   "iron": 2.94,
+   "calcium": 28,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 bowl (150 g)",
+    150
+   ],
+   [
+    "1 cup (177 g)",
+    177.0
+   ],
+   [
+    "1 tbsp (11 g)",
+    11.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-172448",
+  "name": "Tofu, firm",
+  "category": "Dals & legumes",
+  "aliases": [
+   "tofu"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 172448,
+   "description": "Tofu, firm, prepared with calcium sulfate and magnesium chloride (nigari)"
+  },
+  "per100g": {
+   "kcal": 78,
+   "protein": 9.0,
+   "carbs": 2.0,
+   "fat": 4.2,
+   "fiber": 0.9,
+   "sugar": 0.6,
+   "satFat": 0.8,
+   "salt": 0.03,
+   "iron": 1.61,
+   "calcium": 201,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1/2 pack (100 g)",
+    100
+   ],
+   [
+    "0.5 cup (126 g)",
+    126.0
+   ],
+   [
+    "0.25 block (81 g)",
+    81.0
+   ],
+   [
+    "0.2 block (91 g)",
+    91.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-170000",
+  "name": "Onion",
+  "category": "Vegetables",
+  "aliases": [
+   "onion",
+   "ullipaya",
+   "pyaz",
+   "zwiebel"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 170000,
+   "description": "Onions, raw"
+  },
+  "per100g": {
+   "kcal": 40,
+   "protein": 1.1,
+   "carbs": 7.6,
+   "fat": 0.1,
+   "fiber": 1.7,
+   "sugar": 4.2,
+   "satFat": 0.0,
+   "salt": 0.01,
+   "iron": 0.21,
+   "calcium": 23,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 medium (110 g)",
+    110
+   ],
+   [
+    "1 cup, chopped (160 g)",
+    160.0
+   ],
+   [
+    "1 cup, sliced (115 g)",
+    115.0
+   ],
+   [
+    "1 tbsp chopped (10 g)",
+    10.0
+   ],
+   [
+    "1 large (150 g)",
+    150.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-170457",
+  "name": "Tomato",
+  "category": "Vegetables",
+  "aliases": [
+   "tomato",
+   "tamata",
+   "tamatar",
+   "tomate"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 170457,
+   "description": "Tomatoes, red, ripe, raw, year round average"
+  },
+  "per100g": {
+   "kcal": 18,
+   "protein": 0.9,
+   "carbs": 2.7,
+   "fat": 0.2,
+   "fiber": 1.2,
+   "sugar": 2.6,
+   "satFat": 0.0,
+   "salt": 0.01,
+   "iron": 0.27,
+   "calcium": 10,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 medium (125 g)",
+    125
+   ],
+   [
+    "1 cup cherry tomatoes (149 g)",
+    149.0
+   ],
+   [
+    "1 cup, chopped or sliced (180 g)",
+    180.0
+   ],
+   [
+    "1 Italian tomato (62 g)",
+    62.0
+   ],
+   [
+    "1 cherry (17 g)",
+    17.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-170440",
+  "name": "Potato, boiled",
+  "category": "Vegetables",
+  "aliases": [
+   "potato",
+   "aloo",
+   "bangaladumpa",
+   "kartoffel"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 170440,
+   "description": "Potatoes, boiled, cooked without skin, flesh, without salt"
+  },
+  "per100g": {
+   "kcal": 86,
+   "protein": 1.7,
+   "carbs": 18.2,
+   "fat": 0.1,
+   "fiber": 1.8,
+   "sugar": 0.9,
+   "satFat": 0.0,
+   "salt": 0.01,
+   "iron": 0.31,
+   "calcium": 8,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 medium (170 g)",
+    170
+   ],
+   [
+    "0.5 cup (78 g)",
+    78.0
+   ],
+   [
+    "1 large (300 g)",
+    300.0
+   ],
+   [
+    "1 medium (167 g)",
+    167.0
+   ],
+   [
+    "1 small (125 g)",
+    125.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-168483",
+  "name": "Sweet potato, baked",
+  "category": "Vegetables",
+  "aliases": [
+   "sweet potato",
+   "susse kartoffel"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 168483,
+   "description": "Sweet potato, cooked, baked in skin, flesh, without salt"
+  },
+  "per100g": {
+   "kcal": 90,
+   "protein": 2.0,
+   "carbs": 17.4,
+   "fat": 0.1,
+   "fiber": 3.3,
+   "sugar": 6.5,
+   "satFat": 0.1,
+   "salt": 0.09,
+   "iron": 0.69,
+   "calcium": 38,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup (200 g)",
+    200.0
+   ],
+   [
+    "1 large (180 g)",
+    180.0
+   ],
+   [
+    "1 medium (114 g)",
+    114.0
+   ],
+   [
+    "1 small (60 g)",
+    60.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-168462",
+  "name": "Spinach, raw",
+  "category": "Vegetables",
+  "aliases": [
+   "spinach",
+   "palak",
+   "palakura",
+   "spinat"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 168462,
+   "description": "Spinach, raw"
+  },
+  "per100g": {
+   "kcal": 23,
+   "protein": 2.9,
+   "carbs": 1.4,
+   "fat": 0.4,
+   "fiber": 2.2,
+   "sugar": 0.4,
+   "satFat": 0.1,
+   "salt": 0.2,
+   "iron": 2.71,
+   "calcium": 99,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup (30 g)",
+    30.0
+   ],
+   [
+    "1 bunch (340 g)",
+    340.0
+   ],
+   [
+    "1 leaf (10 g)",
+    10.0
+   ],
+   [
+    "1 package (284 g)",
+    284.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-168463",
+  "name": "Spinach, cooked",
+  "category": "Vegetables",
+  "aliases": [
+   "cooked spinach"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 168463,
+   "description": "Spinach, cooked, boiled, drained, without salt"
+  },
+  "per100g": {
+   "kcal": 23,
+   "protein": 3.0,
+   "carbs": 1.4,
+   "fat": 0.3,
+   "fiber": 2.4,
+   "sugar": 0.4,
+   "satFat": 0.0,
+   "salt": 0.18,
+   "iron": 3.57,
+   "calcium": 136,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup (180 g)",
+    180.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-169260",
+  "name": "Okra (bhindi), raw",
+  "category": "Vegetables",
+  "aliases": [
+   "okra",
+   "bhindi",
+   "bendakaya",
+   "ladies finger"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 169260,
+   "description": "Okra, raw"
+  },
+  "per100g": {
+   "kcal": 33,
+   "protein": 1.9,
+   "carbs": 4.2,
+   "fat": 0.2,
+   "fiber": 3.2,
+   "sugar": 1.5,
+   "satFat": 0.0,
+   "salt": 0.02,
+   "iron": 0.62,
+   "calcium": 82,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup (100 g)",
+    100.0
+   ],
+   [
+    "8 pods (95 g)",
+    95.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-169986",
+  "name": "Cauliflower (gobi), raw",
+  "category": "Vegetables",
+  "aliases": [
+   "cauliflower",
+   "gobi",
+   "blumenkohl"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 169986,
+   "description": "Cauliflower, raw"
+  },
+  "per100g": {
+   "kcal": 25,
+   "protein": 1.9,
+   "carbs": 3.0,
+   "fat": 0.3,
+   "fiber": 2.0,
+   "sugar": 1.9,
+   "satFat": 0.1,
+   "salt": 0.07,
+   "iron": 0.42,
+   "calcium": 22,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup chopped (107 g)",
+    107.0
+   ],
+   [
+    "1 floweret (13 g)",
+    13.0
+   ],
+   [
+    "1 head large (840 g)",
+    840.0
+   ],
+   [
+    "1 head medium (588 g)",
+    588.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-170017",
+  "name": "Green peas, cooked",
+  "category": "Vegetables",
+  "aliases": [
+   "peas",
+   "matar",
+   "batani",
+   "erbsen"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 170017,
+   "description": "Peas, green, frozen, cooked, boiled, drained, without salt"
+  },
+  "per100g": {
+   "kcal": 78,
+   "protein": 5.2,
+   "carbs": 9.8,
+   "fat": 0.3,
+   "fiber": 4.5,
+   "sugar": 4.4,
+   "satFat": 0.0,
+   "salt": 0.18,
+   "iron": 1.52,
+   "calcium": 24,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "0.5 cup (80 g)",
+    80.0
+   ],
+   [
+    "1 package yields (253 g)",
+    253.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-170393",
+  "name": "Carrot, raw",
+  "category": "Vegetables",
+  "aliases": [
+   "carrot",
+   "gajar",
+   "karotte",
+   "mohre"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 170393,
+   "description": "Carrots, raw"
+  },
+  "per100g": {
+   "kcal": 41,
+   "protein": 0.9,
+   "carbs": 6.8,
+   "fat": 0.2,
+   "fiber": 2.8,
+   "sugar": 4.7,
+   "satFat": 0.0,
+   "salt": 0.17,
+   "iron": 0.3,
+   "calcium": 33,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 medium (60 g)",
+    60
+   ],
+   [
+    "1 cup chopped (128 g)",
+    128.0
+   ],
+   [
+    "1 cup grated (110 g)",
+    110.0
+   ],
+   [
+    "1 cup strips or slices (122 g)",
+    122.0
+   ],
+   [
+    "1 large (72 g)",
+    72.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-168409",
+  "name": "Cucumber",
+  "category": "Vegetables",
+  "aliases": [
+   "cucumber",
+   "kheera",
+   "dosakaya",
+   "gurke"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 168409,
+   "description": "Cucumber, with peel, raw"
+  },
+  "per100g": {
+   "kcal": 15,
+   "protein": 0.7,
+   "carbs": 3.1,
+   "fat": 0.1,
+   "fiber": 0.5,
+   "sugar": 1.7,
+   "satFat": 0.0,
+   "salt": 0.01,
+   "iron": 0.28,
+   "calcium": 16,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "0.5 cup slices (52 g)",
+    52.0
+   ],
+   [
+    "1 cucumber (301 g)",
+    301.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-169228",
+  "name": "Brinjal (eggplant), raw",
+  "category": "Vegetables",
+  "aliases": [
+   "brinjal",
+   "eggplant",
+   "vankaya",
+   "baingan",
+   "aubergine"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 169228,
+   "description": "Eggplant, raw"
+  },
+  "per100g": {
+   "kcal": 25,
+   "protein": 1.0,
+   "carbs": 2.9,
+   "fat": 0.2,
+   "fiber": 3.0,
+   "sugar": 3.5,
+   "satFat": 0.0,
+   "salt": 0.01,
+   "iron": 0.23,
+   "calcium": 9,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup, cubes (82 g)",
+    82.0
+   ],
+   [
+    "1 eggplant, peeled (458 g)",
+    458.0
+   ],
+   [
+    "1 eggplant, unpeeled (548 g)",
+    548.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-168393",
+  "name": "Bitter gourd (karela), raw",
+  "category": "Vegetables",
+  "aliases": [
+   "bitter gourd",
+   "karela",
+   "kakarakaya"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 168393,
+   "description": "Balsam-pear (bitter gourd), pods, raw"
+  },
+  "per100g": {
+   "kcal": 17,
+   "protein": 1.0,
+   "carbs": 0.9,
+   "fat": 0.2,
+   "fiber": 2.8,
+   "sugar": null,
+   "satFat": null,
+   "salt": 0.01,
+   "iron": 0.43,
+   "calcium": 19,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup (93 g)",
+    93.0
+   ],
+   [
+    "1 balsam-pear (124 g)",
+    124.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-169232",
+  "name": "Bottle gourd (lauki), raw",
+  "category": "Vegetables",
+  "aliases": [
+   "bottle gourd",
+   "lauki",
+   "sorakaya",
+   "dudhi"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 169232,
+   "description": "Gourd, white-flowered (calabash), raw"
+  },
+  "per100g": {
+   "kcal": 14,
+   "protein": 0.6,
+   "carbs": 2.9,
+   "fat": 0.0,
+   "fiber": 0.5,
+   "sugar": null,
+   "satFat": 0.0,
+   "salt": 0.01,
+   "iron": 0.2,
+   "calcium": 26,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "0.5 cup (58 g)",
+    58.0
+   ],
+   [
+    "1 gourd (771 g)",
+    771.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-170497",
+  "name": "Green chilli",
+  "category": "Vegetables",
+  "aliases": [
+   "green chilli",
+   "mirchi",
+   "pachi mirchi"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 170497,
+   "description": "Peppers, hot chili, green, raw"
+  },
+  "per100g": {
+   "kcal": 40,
+   "protein": 2.0,
+   "carbs": 8.0,
+   "fat": 0.2,
+   "fiber": 1.5,
+   "sugar": 5.1,
+   "satFat": 0.0,
+   "salt": 0.02,
+   "iron": 1.2,
+   "calcium": 18,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 chilli (5 g)",
+    5
+   ],
+   [
+    "1 pepper (45 g)",
+    45.0
+   ],
+   [
+    "0.5 cup, chopped or diced (75 g)",
+    75.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-170427",
+  "name": "Capsicum, green",
+  "category": "Vegetables",
+  "aliases": [
+   "capsicum",
+   "green pepper",
+   "paprika grun"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 170427,
+   "description": "Peppers, sweet, green, raw"
+  },
+  "per100g": {
+   "kcal": 20,
+   "protein": 0.9,
+   "carbs": 2.9,
+   "fat": 0.2,
+   "fiber": 1.7,
+   "sugar": 2.4,
+   "satFat": 0.1,
+   "salt": 0.01,
+   "iron": 0.34,
+   "calcium": 10,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup, chopped (149 g)",
+    149.0
+   ],
+   [
+    "1 cup, sliced (92 g)",
+    92.0
+   ],
+   [
+    "1 tbsp (9 g)",
+    9.3
+   ],
+   [
+    "1 large (164 g)",
+    164.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-170108",
+  "name": "Capsicum, red",
+  "category": "Vegetables",
+  "aliases": [
+   "red capsicum",
+   "red pepper",
+   "paprika rot"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 170108,
+   "description": "Peppers, sweet, red, raw"
+  },
+  "per100g": {
+   "kcal": 26,
+   "protein": 1.0,
+   "carbs": 3.9,
+   "fat": 0.3,
+   "fiber": 2.1,
+   "sugar": 4.2,
+   "satFat": 0.1,
+   "salt": 0.01,
+   "iron": 0.43,
+   "calcium": 7,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup, chopped (149 g)",
+    149.0
+   ],
+   [
+    "1 cup, sliced (92 g)",
+    92.0
+   ],
+   [
+    "1 tablespoon (9 g)",
+    9.3
+   ],
+   [
+    "1 large (164 g)",
+    164.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-169231",
+  "name": "Ginger",
+  "category": "Vegetables",
+  "aliases": [
+   "ginger",
+   "adrak",
+   "allam",
+   "ingwer"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 169231,
+   "description": "Ginger root, raw"
+  },
+  "per100g": {
+   "kcal": 80,
+   "protein": 1.8,
+   "carbs": 15.8,
+   "fat": 0.8,
+   "fiber": 2.0,
+   "sugar": 1.7,
+   "satFat": 0.2,
+   "salt": 0.03,
+   "iron": 0.6,
+   "calcium": 16,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 tsp (2 g)",
+    2.0
+   ],
+   [
+    "0.25 cup slices (24 g)",
+    24.0
+   ],
+   [
+    "5 slices (11 g)",
+    11.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-169230",
+  "name": "Garlic",
+  "category": "Vegetables",
+  "aliases": [
+   "garlic",
+   "lahsun",
+   "vellulli",
+   "knoblauch"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 169230,
+   "description": "Garlic, raw"
+  },
+  "per100g": {
+   "kcal": 149,
+   "protein": 6.4,
+   "carbs": 31.0,
+   "fat": 0.5,
+   "fiber": 2.1,
+   "sugar": 1.0,
+   "satFat": 0.1,
+   "salt": 0.04,
+   "iron": 1.7,
+   "calcium": 181,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 clove (3 g)",
+    3
+   ],
+   [
+    "1 cup (136 g)",
+    136.0
+   ],
+   [
+    "1 tsp (3 g)",
+    2.8
+   ],
+   [
+    "3 cloves (9 g)",
+    9.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-169997",
+  "name": "Coriander leaves",
+  "category": "Vegetables",
+  "aliases": [
+   "coriander",
+   "cilantro",
+   "dhaniya",
+   "kothimeera",
+   "koriander"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 169997,
+   "description": "Coriander (cilantro) leaves, raw"
+  },
+  "per100g": {
+   "kcal": 23,
+   "protein": 2.1,
+   "carbs": 0.9,
+   "fat": 0.5,
+   "fiber": 2.8,
+   "sugar": 0.9,
+   "satFat": 0.0,
+   "salt": 0.11,
+   "iron": 1.77,
+   "calcium": 67,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "0.25 cup (4 g)",
+    4.0
+   ],
+   [
+    "9 sprigs (20 g)",
+    20.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-169975",
+  "name": "Cabbage",
+  "category": "Vegetables",
+  "aliases": [
+   "cabbage",
+   "patta gobi",
+   "kosu",
+   "kohl"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 169975,
+   "description": "Cabbage, raw"
+  },
+  "per100g": {
+   "kcal": 25,
+   "protein": 1.3,
+   "carbs": 3.3,
+   "fat": 0.1,
+   "fiber": 2.5,
+   "sugar": 3.2,
+   "satFat": 0.0,
+   "salt": 0.04,
+   "iron": 0.47,
+   "calcium": 40,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup, chopped (89 g)",
+    89.0
+   ],
+   [
+    "1 cup, shredded (70 g)",
+    70.0
+   ],
+   [
+    "1 head, large (1248 g)",
+    1248.0
+   ],
+   [
+    "1 leaf, large (33 g)",
+    33.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-169961",
+  "name": "Green beans",
+  "category": "Vegetables",
+  "aliases": [
+   "beans",
+   "green beans",
+   "bohnen"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 169961,
+   "description": "Beans, snap, green, raw"
+  },
+  "per100g": {
+   "kcal": 31,
+   "protein": 1.8,
+   "carbs": 4.3,
+   "fat": 0.2,
+   "fiber": 2.7,
+   "sugar": 3.3,
+   "satFat": 0.1,
+   "salt": 0.01,
+   "iron": 1.03,
+   "calcium": 37,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup 1/2\" pieces (100 g)",
+    100.0
+   ],
+   [
+    "10 beans (55 g)",
+    55.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-170379",
+  "name": "Broccoli",
+  "category": "Vegetables",
+  "aliases": [
+   "broccoli",
+   "brokkoli"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 170379,
+   "description": "Broccoli, raw"
+  },
+  "per100g": {
+   "kcal": 34,
+   "protein": 2.8,
+   "carbs": 4.0,
+   "fat": 0.4,
+   "fiber": 2.6,
+   "sugar": 1.7,
+   "satFat": 0.1,
+   "salt": 0.08,
+   "iron": 0.73,
+   "calcium": 47,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup chopped (91 g)",
+    91.0
+   ],
+   [
+    "1 bunch (608 g)",
+    608.0
+   ],
+   [
+    "1 spear (31 g)",
+    31.0
+   ],
+   [
+    "1 stalk (151 g)",
+    151.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-169251",
+  "name": "Mushrooms",
+  "category": "Vegetables",
+  "aliases": [
+   "mushroom",
+   "champignons",
+   "pilze"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 169251,
+   "description": "Mushrooms, white, raw"
+  },
+  "per100g": {
+   "kcal": 22,
+   "protein": 3.1,
+   "carbs": 2.3,
+   "fat": 0.3,
+   "fiber": 1.0,
+   "sugar": 2.0,
+   "satFat": 0.1,
+   "salt": 0.01,
+   "iron": 0.5,
+   "calcium": 3,
+   "b12": 0.04,
+   "vitD": 0.2
+  },
+  "portions": [
+   [
+    "1 cup, pieces or slices (70 g)",
+    70.0
+   ],
+   [
+    "1 cup, whole (96 g)",
+    96.0
+   ],
+   [
+    "1 large (23 g)",
+    23.0
+   ],
+   [
+    "1 medium (18 g)",
+    18.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-168448",
+  "name": "Pumpkin",
+  "category": "Vegetables",
+  "aliases": [
+   "pumpkin",
+   "kaddu",
+   "gummadikaya",
+   "kurbis"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 168448,
+   "description": "Pumpkin, raw"
+  },
+  "per100g": {
+   "kcal": 26,
+   "protein": 1.0,
+   "carbs": 6.0,
+   "fat": 0.1,
+   "fiber": 0.5,
+   "sugar": 2.8,
+   "satFat": 0.1,
+   "salt": 0.0,
+   "iron": 0.8,
+   "calcium": 21,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup (116 g)",
+    116.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-169145",
+  "name": "Beetroot",
+  "category": "Vegetables",
+  "aliases": [
+   "beetroot",
+   "beet",
+   "rote bete"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 169145,
+   "description": "Beets, raw"
+  },
+  "per100g": {
+   "kcal": 43,
+   "protein": 1.6,
+   "carbs": 6.8,
+   "fat": 0.2,
+   "fiber": 2.8,
+   "sugar": 6.8,
+   "satFat": 0.0,
+   "salt": 0.2,
+   "iron": 0.8,
+   "calcium": 16,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup (136 g)",
+    136.0
+   ],
+   [
+    "1 beet (82 g)",
+    82.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-169214",
+  "name": "Sweet corn, canned",
+  "category": "Vegetables",
+  "aliases": [
+   "corn",
+   "sweet corn",
+   "mais"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 169214,
+   "description": "Corn, sweet, yellow, canned, whole kernel, drained solids"
+  },
+  "per100g": {
+   "kcal": 67,
+   "protein": 2.3,
+   "carbs": 12.3,
+   "fat": 1.2,
+   "fiber": 2.0,
+   "sugar": 4.4,
+   "satFat": 0.2,
+   "salt": 0.51,
+   "iron": 0.27,
+   "calcium": 3,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup (164 g)",
+    164.0
+   ],
+   [
+    "1 can yields (211 g)",
+    211.0
+   ],
+   [
+    "1 can (298 g)",
+    298.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-167763",
+  "name": "Tamarind",
+  "category": "Vegetables",
+  "aliases": [
+   "tamarind",
+   "imli",
+   "chintapandu"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 167763,
+   "description": "Tamarinds, raw"
+  },
+  "per100g": {
+   "kcal": 239,
+   "protein": 2.8,
+   "carbs": 57.4,
+   "fat": 0.6,
+   "fiber": 5.1,
+   "sugar": 38.8,
+   "satFat": 0.3,
+   "salt": 0.07,
+   "iron": 2.8,
+   "calcium": 74,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup, pulp (120 g)",
+    120.0
+   ],
+   [
+    "1 fruit (2 g)",
+    2.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-167747",
+  "name": "Lemon juice",
+  "category": "Vegetables",
+  "aliases": [
+   "lemon",
+   "nimbu",
+   "nimmakaya",
+   "zitrone"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 167747,
+   "description": "Lemon juice, raw"
+  },
+  "per100g": {
+   "kcal": 22,
+   "protein": 0.3,
+   "carbs": 6.6,
+   "fat": 0.2,
+   "fiber": 0.3,
+   "sugar": 2.5,
+   "satFat": 0.0,
+   "salt": 0.0,
+   "iron": 0.08,
+   "calcium": 6,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 tbsp (15 g)",
+    15
+   ],
+   [
+    "1 cup (244 g)",
+    244.0
+   ],
+   [
+    "1 fl oz (30 g)",
+    30.5
+   ],
+   [
+    "1 lemon yields (48 g)",
+    48.0
+   ],
+   [
+    "1 wedge yields (6 g)",
+    5.9
+   ]
+  ]
+ },
+ {
+  "id": "usda-170169",
+  "name": "Coconut, fresh",
+  "category": "Vegetables",
+  "aliases": [
+   "coconut",
+   "kobbari",
+   "nariyal",
+   "kokosnuss"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 170169,
+   "description": "Nuts, coconut meat, raw"
+  },
+  "per100g": {
+   "kcal": 354,
+   "protein": 3.3,
+   "carbs": 6.2,
+   "fat": 33.5,
+   "fiber": 9.0,
+   "sugar": 6.2,
+   "satFat": 29.7,
+   "salt": 0.05,
+   "iron": 2.43,
+   "calcium": 14,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup, shredded (80 g)",
+    80.0
+   ],
+   [
+    "1 medium (397 g)",
+    397.0
+   ],
+   [
+    "1 piece (45 g)",
+    45.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-170170",
+  "name": "Coconut, desiccated",
+  "category": "Vegetables",
+  "aliases": [
+   "dry coconut",
+   "desiccated coconut",
+   "kokosraspeln"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 170170,
+   "description": "Nuts, coconut meat, dried (desiccated), not sweetened"
+  },
+  "per100g": {
+   "kcal": 660,
+   "protein": 6.9,
+   "carbs": 7.3,
+   "fat": 64.5,
+   "fiber": 16.3,
+   "sugar": 7.3,
+   "satFat": 57.2,
+   "salt": 0.09,
+   "iron": 3.32,
+   "calcium": 26,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 oz (28 g)",
+    28.4
+   ]
+  ]
+ },
+ {
+  "id": "usda-171705",
+  "name": "Avocado",
+  "category": "Vegetables",
+  "aliases": [
+   "avocado"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 171705,
+   "description": "Avocados, raw, all commercial varieties"
+  },
+  "per100g": {
+   "kcal": 160,
+   "protein": 2.0,
+   "carbs": 1.8,
+   "fat": 14.7,
+   "fiber": 6.7,
+   "sugar": 0.7,
+   "satFat": 2.1,
+   "salt": 0.02,
+   "iron": 0.55,
+   "calcium": 12,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup, cubes (150 g)",
+    150.0
+   ],
+   [
+    "1 cup, pureed (230 g)",
+    230.0
+   ],
+   [
+    "1 cup, sliced (146 g)",
+    146.0
+   ],
+   [
+    "1 avocado, NS as to Florida or California (201 g)",
+    201.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-173944",
+  "name": "Banana",
+  "category": "Fruits",
+  "aliases": [
+   "banana",
+   "arati pandu",
+   "kela",
+   "banane"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 173944,
+   "description": "Bananas, raw"
+  },
+  "per100g": {
+   "kcal": 89,
+   "protein": 1.1,
+   "carbs": 20.2,
+   "fat": 0.3,
+   "fiber": 2.6,
+   "sugar": 12.2,
+   "satFat": 0.1,
+   "salt": 0.0,
+   "iron": 0.26,
+   "calcium": 5,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup, mashed (225 g)",
+    225.0
+   ],
+   [
+    "1 cup, sliced (150 g)",
+    150.0
+   ],
+   [
+    "1 extra small (81 g)",
+    81.0
+   ],
+   [
+    "1 small (101 g)",
+    101.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-171688",
+  "name": "Apple",
+  "category": "Fruits",
+  "aliases": [
+   "apple",
+   "seb",
+   "apfel"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 171688,
+   "description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)"
+  },
+  "per100g": {
+   "kcal": 52,
+   "protein": 0.3,
+   "carbs": 11.4,
+   "fat": 0.2,
+   "fiber": 2.4,
+   "sugar": 10.4,
+   "satFat": 0.0,
+   "salt": 0.0,
+   "iron": 0.12,
+   "calcium": 6,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup, quartered or chopped (125 g)",
+    125.0
+   ],
+   [
+    "1 cup slices (109 g)",
+    109.0
+   ],
+   [
+    "1 large (223 g)",
+    223.0
+   ],
+   [
+    "1 medium (182 g)",
+    182.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-169097",
+  "name": "Orange",
+  "category": "Fruits",
+  "aliases": [
+   "orange",
+   "santra",
+   "orange fruit"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 169097,
+   "description": "Oranges, raw, all commercial varieties"
+  },
+  "per100g": {
+   "kcal": 47,
+   "protein": 0.9,
+   "carbs": 9.3,
+   "fat": 0.1,
+   "fiber": 2.4,
+   "sugar": 9.3,
+   "satFat": 0.0,
+   "salt": 0.0,
+   "iron": 0.1,
+   "calcium": 40,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup, sections (180 g)",
+    180.0
+   ],
+   [
+    "1 large (184 g)",
+    184.0
+   ],
+   [
+    "1 small (96 g)",
+    96.0
+   ],
+   [
+    "1 fruit (131 g)",
+    131.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-169910",
+  "name": "Mango",
+  "category": "Fruits",
+  "aliases": [
+   "mango",
+   "mamidi",
+   "aam"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 169910,
+   "description": "Mangos, raw"
+  },
+  "per100g": {
+   "kcal": 60,
+   "protein": 0.8,
+   "carbs": 13.4,
+   "fat": 0.4,
+   "fiber": 1.6,
+   "sugar": 13.7,
+   "satFat": 0.1,
+   "salt": 0.0,
+   "iron": 0.16,
+   "calcium": 11,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup pieces (165 g)",
+    165.0
+   ],
+   [
+    "1 fruit without refuse (336 g)",
+    336.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-174683",
+  "name": "Grapes",
+  "category": "Fruits",
+  "aliases": [
+   "grapes",
+   "draksha",
+   "trauben"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 174683,
+   "description": "Grapes, red or green (European type, such as Thompson seedless), raw"
+  },
+  "per100g": {
+   "kcal": 69,
+   "protein": 0.7,
+   "carbs": 17.2,
+   "fat": 0.2,
+   "fiber": 0.9,
+   "sugar": 15.5,
+   "satFat": 0.1,
+   "salt": 0.01,
+   "iron": 0.36,
+   "calcium": 10,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup (151 g)",
+    151.0
+   ],
+   [
+    "10 grapes (49 g)",
+    49.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-169926",
+  "name": "Papaya",
+  "category": "Fruits",
+  "aliases": [
+   "papaya",
+   "boppayi"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 169926,
+   "description": "Papayas, raw"
+  },
+  "per100g": {
+   "kcal": 43,
+   "protein": 0.5,
+   "carbs": 9.1,
+   "fat": 0.3,
+   "fiber": 1.7,
+   "sugar": 7.8,
+   "satFat": 0.1,
+   "salt": 0.02,
+   "iron": 0.25,
+   "calcium": 20,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup 1\" pieces (145 g)",
+    145.0
+   ],
+   [
+    "1 cup, mashed (230 g)",
+    230.0
+   ],
+   [
+    "1 fruit, small (157 g)",
+    157.0
+   ],
+   [
+    "1 fruit, large (781 g)",
+    781.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-168191",
+  "name": "Dates (medjool)",
+  "category": "Fruits",
+  "aliases": [
+   "dates",
+   "khajur",
+   "datteln"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 168191,
+   "description": "Dates, medjool"
+  },
+  "per100g": {
+   "kcal": 277,
+   "protein": 1.8,
+   "carbs": 68.3,
+   "fat": 0.1,
+   "fiber": 6.7,
+   "sugar": 66.5,
+   "satFat": null,
+   "salt": 0.0,
+   "iron": 0.9,
+   "calcium": 64,
+   "b12": null,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 date, pitted (24 g)",
+    24.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-169134",
+  "name": "Pomegranate",
+  "category": "Fruits",
+  "aliases": [
+   "pomegranate",
+   "anar",
+   "danimma",
+   "granatapfel"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 169134,
+   "description": "Pomegranates, raw"
+  },
+  "per100g": {
+   "kcal": 83,
+   "protein": 1.7,
+   "carbs": 14.7,
+   "fat": 1.2,
+   "fiber": 4.0,
+   "sugar": 13.7,
+   "satFat": 0.1,
+   "salt": 0.01,
+   "iron": 0.3,
+   "calcium": 10,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "0.5 cup arils (87 g)",
+    87.0
+   ],
+   [
+    "1 pomegranate (282 g)",
+    282.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-167765",
+  "name": "Watermelon",
+  "category": "Fruits",
+  "aliases": [
+   "watermelon",
+   "puchakaya",
+   "wassermelone"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 167765,
+   "description": "Watermelon, raw"
+  },
+  "per100g": {
+   "kcal": 30,
+   "protein": 0.6,
+   "carbs": 7.1,
+   "fat": 0.1,
+   "fiber": 0.4,
+   "sugar": 6.2,
+   "satFat": 0.0,
+   "salt": 0.0,
+   "iron": 0.24,
+   "calcium": 7,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup, balls (154 g)",
+    154.0
+   ],
+   [
+    "1 cup, diced (152 g)",
+    152.0
+   ],
+   [
+    "1 melon (4518 g)",
+    4518.0
+   ],
+   [
+    "1 wedge (286 g)",
+    286.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-169098",
+  "name": "Orange juice",
+  "category": "Fruits",
+  "aliases": [
+   "orange juice",
+   "orangensaft"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 169098,
+   "description": "Orange juice, raw (Includes foods for USDA's Food Distribution Program)"
+  },
+  "per100g": {
+   "kcal": 45,
+   "protein": 0.7,
+   "carbs": 10.2,
+   "fat": 0.2,
+   "fiber": 0.2,
+   "sugar": 8.4,
+   "satFat": 0.0,
+   "salt": 0.0,
+   "iron": 0.2,
+   "calcium": 11,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 glass (250 g)",
+    250
+   ],
+   [
+    "1 cup (248 g)",
+    248.0
+   ],
+   [
+    "1 fl oz (31 g)",
+    31.0
+   ],
+   [
+    "1 fruit yields (86 g)",
+    86.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-171265",
+  "name": "Milk, whole (3.5%)",
+  "category": "Dairy & eggs",
+  "aliases": [
+   "milk",
+   "doodh",
+   "palu",
+   "vollmilch"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 171265,
+   "description": "Milk, whole, 3.25% milkfat, with added vitamin D"
+  },
+  "per100g": {
+   "kcal": 61,
+   "protein": 3.1,
+   "carbs": 4.8,
+   "fat": 3.2,
+   "fiber": 0.0,
+   "sugar": 5.0,
+   "satFat": 1.9,
+   "salt": 0.11,
+   "iron": 0.03,
+   "calcium": 113,
+   "b12": 0.45,
+   "vitD": 0.1
+  },
+  "portions": [
+   [
+    "1 glass (250 g)",
+    250
+   ],
+   [
+    "1 cup (244 g)",
+    244.0
+   ],
+   [
+    "1 fl oz (30 g)",
+    30.5
+   ],
+   [
+    "1 tbsp (15 g)",
+    15.0
+   ],
+   [
+    "1 quart (976 g)",
+    976.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-170872",
+  "name": "Milk, low fat (1.5%)",
+  "category": "Dairy & eggs",
+  "aliases": [
+   "low fat milk",
+   "fettarme milch"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 170872,
+   "description": "Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D"
+  },
+  "per100g": {
+   "kcal": 42,
+   "protein": 3.4,
+   "carbs": 5.0,
+   "fat": 1.0,
+   "fiber": 0.0,
+   "sugar": 5.2,
+   "satFat": 0.6,
+   "salt": 0.11,
+   "iron": 0.02,
+   "calcium": 120,
+   "b12": 0.53,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 glass (250 g)",
+    250
+   ],
+   [
+    "1 cup (244 g)",
+    244.0
+   ],
+   [
+    "1 fl oz (30 g)",
+    30.5
+   ],
+   [
+    "1 quart (976 g)",
+    976.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-171269",
+  "name": "Milk, skimmed",
+  "category": "Dairy & eggs",
+  "aliases": [
+   "skim milk",
+   "magermilch"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 171269,
+   "description": "Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)"
+  },
+  "per100g": {
+   "kcal": 34,
+   "protein": 3.4,
+   "carbs": 5.0,
+   "fat": 0.1,
+   "fiber": 0.0,
+   "sugar": 5.1,
+   "satFat": 0.1,
+   "salt": 0.11,
+   "iron": 0.03,
+   "calcium": 122,
+   "b12": 0.5,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup (245 g)",
+    245.0
+   ],
+   [
+    "1 fl oz (31 g)",
+    30.6
+   ],
+   [
+    "1 quart (980 g)",
+    980.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-171284",
+  "name": "Curd / yogurt, whole milk",
+  "category": "Dairy & eggs",
+  "aliases": [
+   "curd",
+   "dahi",
+   "perugu",
+   "yogurt",
+   "joghurt"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 171284,
+   "description": "Yogurt, plain, whole milk"
+  },
+  "per100g": {
+   "kcal": 61,
+   "protein": 3.5,
+   "carbs": 4.7,
+   "fat": 3.2,
+   "fiber": 0.0,
+   "sugar": 4.7,
+   "satFat": 2.1,
+   "salt": 0.11,
+   "iron": 0.05,
+   "calcium": 121,
+   "b12": 0.37,
+   "vitD": 0.1
+  },
+  "portions": [
+   [
+    "1 bowl (150 g)",
+    150
+   ],
+   [
+    "1 container (170 g)",
+    170.0
+   ],
+   [
+    "1 container (227 g)",
+    227.0
+   ],
+   [
+    "0.5 container (113 g)",
+    113.0
+   ],
+   [
+    "1 cup (245 g)",
+    245.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-170886",
+  "name": "Curd / yogurt, low fat",
+  "category": "Dairy & eggs",
+  "aliases": [
+   "low fat curd",
+   "low fat yogurt"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 170886,
+   "description": "Yogurt, plain, low fat"
+  },
+  "per100g": {
+   "kcal": 63,
+   "protein": 5.2,
+   "carbs": 7.0,
+   "fat": 1.6,
+   "fiber": 0.0,
+   "sugar": 7.0,
+   "satFat": 1.0,
+   "salt": 0.18,
+   "iron": 0.08,
+   "calcium": 183,
+   "b12": 0.56,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 bowl (150 g)",
+    150
+   ],
+   [
+    "1 container (170 g)",
+    170.0
+   ],
+   [
+    "1 container (227 g)",
+    227.0
+   ],
+   [
+    "0.5 container (113 g)",
+    113.0
+   ],
+   [
+    "1 cup (245 g)",
+    245.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-170894",
+  "name": "Greek yogurt, fat free",
+  "category": "Dairy & eggs",
+  "aliases": [
+   "greek yogurt",
+   "griechischer joghurt"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 170894,
+   "description": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)"
+  },
+  "per100g": {
+   "kcal": 59,
+   "protein": 10.2,
+   "carbs": 3.6,
+   "fat": 0.4,
+   "fiber": 0.0,
+   "sugar": 3.2,
+   "satFat": 0.1,
+   "salt": 0.09,
+   "iron": 0.07,
+   "calcium": 110,
+   "b12": 0.75,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 container (170 g)",
+    170.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-172182",
+  "name": "Cottage cheese (2%)",
+  "category": "Dairy & eggs",
+  "aliases": [
+   "cottage cheese",
+   "huttenkase",
+   "koernigfrischkaese"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 172182,
+   "description": "Cheese, cottage, lowfat, 2% milkfat"
+  },
+  "per100g": {
+   "kcal": 81,
+   "protein": 10.4,
+   "carbs": 4.8,
+   "fat": 2.3,
+   "fiber": 0.0,
+   "sugar": 4.0,
+   "satFat": 1.2,
+   "salt": 0.77,
+   "iron": 0.13,
+   "calcium": 111,
+   "b12": 0.47,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "4 oz (113 g)",
+    113.0
+   ],
+   [
+    "1 cup (226 g)",
+    226.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-171248",
+  "name": "Ricotta, part skim",
+  "category": "Dairy & eggs",
+  "aliases": [
+   "ricotta"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 171248,
+   "description": "Cheese, ricotta, part skim milk"
+  },
+  "per100g": {
+   "kcal": 138,
+   "protein": 11.4,
+   "carbs": 5.1,
+   "fat": 7.9,
+   "fiber": 0.0,
+   "sugar": 0.3,
+   "satFat": 4.9,
+   "salt": 0.25,
+   "iron": 0.44,
+   "calcium": 272,
+   "b12": 0.29,
+   "vitD": 0.1
+  },
+  "portions": [
+   [
+    "0.5 cup (124 g)",
+    124.0
+   ],
+   [
+    "1 oz (28 g)",
+    28.4
+   ],
+   [
+    "1 cup (246 g)",
+    246.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-170845",
+  "name": "Mozzarella",
+  "category": "Dairy & eggs",
+  "aliases": [
+   "mozzarella"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 170845,
+   "description": "Cheese, mozzarella, whole milk"
+  },
+  "per100g": {
+   "kcal": 299,
+   "protein": 22.2,
+   "carbs": 2.4,
+   "fat": 22.1,
+   "fiber": 0.0,
+   "sugar": 0.0,
+   "satFat": 13.9,
+   "salt": 1.21,
+   "iron": 0.44,
+   "calcium": 505,
+   "b12": 2.28,
+   "vitD": 0.4
+  },
+  "portions": [
+   [
+    "1 cup, shredded (112 g)",
+    112.0
+   ],
+   [
+    "1 oz (28 g)",
+    28.4
+   ],
+   [
+    "6 slices (170 g)",
+    170.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-171241",
+  "name": "Gouda",
+  "category": "Dairy & eggs",
+  "aliases": [
+   "gouda",
+   "cheese",
+   "kase"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 171241,
+   "description": "Cheese, gouda"
+  },
+  "per100g": {
+   "kcal": 356,
+   "protein": 24.9,
+   "carbs": 2.2,
+   "fat": 27.4,
+   "fiber": 0.0,
+   "sugar": 2.2,
+   "satFat": 17.6,
+   "salt": 2.05,
+   "iron": 0.24,
+   "calcium": 700,
+   "b12": 1.54,
+   "vitD": 0.5
+  },
+  "portions": [
+   [
+    "1 slice (20 g)",
+    20
+   ],
+   [
+    "1 oz (28 g)",
+    28.4
+   ],
+   [
+    "1 package (198 g)",
+    198.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-173418",
+  "name": "Cream cheese",
+  "category": "Dairy & eggs",
+  "aliases": [
+   "cream cheese",
+   "frischkase"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 173418,
+   "description": "Cheese, cream"
+  },
+  "per100g": {
+   "kcal": 350,
+   "protein": 6.2,
+   "carbs": 5.5,
+   "fat": 34.4,
+   "fiber": 0.0,
+   "sugar": 3.8,
+   "satFat": 20.2,
+   "salt": 0.79,
+   "iron": 0.11,
+   "calcium": 97,
+   "b12": 0.22,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 tbsp (14 g)",
+    14.5
+   ],
+   [
+    "1 cup (232 g)",
+    232.0
+   ],
+   [
+    "1 tbsp, whipped (10 g)",
+    10.0
+   ],
+   [
+    "1 oz (28 g)",
+    28.4
+   ]
+  ]
+ },
+ {
+  "id": "usda-173430",
+  "name": "Butter",
+  "category": "Dairy & eggs",
+  "aliases": [
+   "butter"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 173430,
+   "description": "Butter, without salt"
+  },
+  "per100g": {
+   "kcal": 717,
+   "protein": 0.8,
+   "carbs": 0.1,
+   "fat": 81.1,
+   "fiber": 0.0,
+   "sugar": 0.1,
+   "satFat": 50.5,
+   "salt": 0.03,
+   "iron": 0.02,
+   "calcium": 24,
+   "b12": 0.17,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 tsp (5 g)",
+    5
+   ],
+   [
+    "1 pat (5 g)",
+    5.0
+   ],
+   [
+    "1 tbsp (14 g)",
+    14.2
+   ],
+   [
+    "1 cup (227 g)",
+    227.0
+   ],
+   [
+    "1 stick (113 g)",
+    113.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-171314",
+  "name": "Ghee",
+  "category": "Oils & fats",
+  "aliases": [
+   "ghee",
+   "neyyi",
+   "clarified butter"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 171314,
+   "description": "Butter, Clarified butter (ghee)"
+  },
+  "per100g": {
+   "kcal": 900,
+   "protein": 0.0,
+   "carbs": 0.0,
+   "fat": 100.0,
+   "fiber": 0.0,
+   "sugar": 0.0,
+   "satFat": 60.0,
+   "salt": 0.0,
+   "iron": 0.0,
+   "calcium": 0,
+   "b12": null,
+   "vitD": null
+  },
+  "portions": [
+   [
+    "1 tsp (5 g)",
+    5
+   ]
+  ]
+ },
+ {
+  "id": "usda-171287",
+  "name": "Egg, raw",
+  "category": "Dairy & eggs",
+  "aliases": [
+   "egg",
+   "anda",
+   "guddu",
+   "ei"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 171287,
+   "description": "Egg, whole, raw, fresh"
+  },
+  "per100g": {
+   "kcal": 143,
+   "protein": 12.6,
+   "carbs": 0.7,
+   "fat": 9.5,
+   "fiber": 0.0,
+   "sugar": 0.4,
+   "satFat": 3.1,
+   "salt": 0.35,
+   "iron": 1.75,
+   "calcium": 56,
+   "b12": 0.89,
+   "vitD": 2.0
+  },
+  "portions": [
+   [
+    "1 large (50 g)",
+    50.0
+   ],
+   [
+    "1 extra large (56 g)",
+    56.0
+   ],
+   [
+    "1 jumbo (63 g)",
+    63.0
+   ],
+   [
+    "1 cup (243 g)",
+    243.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-173424",
+  "name": "Egg, boiled",
+  "category": "Dairy & eggs",
+  "aliases": [
+   "boiled egg",
+   "hard boiled egg",
+   "gekochtes ei"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 173424,
+   "description": "Egg, whole, cooked, hard-boiled"
+  },
+  "per100g": {
+   "kcal": 155,
+   "protein": 12.6,
+   "carbs": 1.1,
+   "fat": 10.6,
+   "fiber": 0.0,
+   "sugar": 1.1,
+   "satFat": 3.3,
+   "salt": 0.31,
+   "iron": 1.19,
+   "calcium": 50,
+   "b12": 1.11,
+   "vitD": 2.2
+  },
+  "portions": [
+   [
+    "1 cup, chopped (136 g)",
+    136.0
+   ],
+   [
+    "1 tbsp (8 g)",
+    8.5
+   ],
+   [
+    "1 large (50 g)",
+    50.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-173180",
+  "name": "Whey protein powder",
+  "category": "Dairy & eggs",
+  "aliases": [
+   "whey",
+   "protein powder",
+   "protein shake"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 173180,
+   "description": "Beverages, Protein powder whey based"
+  },
+  "per100g": {
+   "kcal": 352,
+   "protein": 78.1,
+   "carbs": 3.1,
+   "fat": 1.6,
+   "fiber": 3.1,
+   "sugar": 0.0,
+   "satFat": 0.8,
+   "salt": 0.39,
+   "iron": 1.13,
+   "calcium": 469,
+   "b12": 2.45,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 scoop (30 g)",
+    30
+   ],
+   [
+    "0.33 cup (32 g)",
+    32.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-172446",
+  "name": "Soy milk, unsweetened",
+  "category": "Dairy & eggs",
+  "aliases": [
+   "soy milk",
+   "sojamilch"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 172446,
+   "description": "Soymilk, original and vanilla, unfortified"
+  },
+  "per100g": {
+   "kcal": 54,
+   "protein": 3.3,
+   "carbs": 5.7,
+   "fat": 1.8,
+   "fiber": 0.6,
+   "sugar": 4.0,
+   "satFat": 0.2,
+   "salt": 0.13,
+   "iron": 0.64,
+   "calcium": 25,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 glass (250 g)",
+    250
+   ],
+   [
+    "1 cup (243 g)",
+    243.0
+   ],
+   [
+    "1 fl oz (31 g)",
+    30.6
+   ]
+  ]
+ },
+ {
+  "id": "usda-171077",
+  "name": "Chicken breast, raw",
+  "category": "Meat & fish",
+  "aliases": [
+   "chicken breast",
+   "chicken",
+   "hahnchenbrust"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 171077,
+   "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw"
+  },
+  "per100g": {
+   "kcal": 120,
+   "protein": 22.5,
+   "carbs": 0.0,
+   "fat": 2.6,
+   "fiber": 0.0,
+   "sugar": 0.0,
+   "satFat": 0.6,
+   "salt": 0.11,
+   "iron": 0.37,
+   "calcium": 5,
+   "b12": 0.21,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "4 oz (113 g)",
+    113.0
+   ],
+   [
+    "1 piece (272 g)",
+    272.0
+   ],
+   [
+    "1 package (926 g)",
+    926.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-171477",
+  "name": "Chicken breast, roasted",
+  "category": "Meat & fish",
+  "aliases": [
+   "roasted chicken",
+   "grilled chicken"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 171477,
+   "description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted"
+  },
+  "per100g": {
+   "kcal": 165,
+   "protein": 31.0,
+   "carbs": 0.0,
+   "fat": 3.6,
+   "fiber": 0.0,
+   "sugar": 0.0,
+   "satFat": 1.0,
+   "salt": 0.18,
+   "iron": 1.04,
+   "calcium": 15,
+   "b12": 0.34,
+   "vitD": 0.1
+  },
+  "portions": [
+   [
+    "1 cup, chopped or diced (140 g)",
+    140.0
+   ],
+   [
+    "1 unit (52 g)",
+    52.0
+   ],
+   [
+    "0.5 breast, bone and skin removed (86 g)",
+    86.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-173627",
+  "name": "Chicken thigh, raw",
+  "category": "Meat & fish",
+  "aliases": [
+   "chicken thigh",
+   "chicken curry cut",
+   "hahnchenschenkel"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 173627,
+   "description": "Chicken, broilers or fryers, dark meat, thigh, meat only, raw"
+  },
+  "per100g": {
+   "kcal": 121,
+   "protein": 19.7,
+   "carbs": 0.0,
+   "fat": 4.1,
+   "fiber": 0.0,
+   "sugar": 0.0,
+   "satFat": 1.1,
+   "salt": 0.24,
+   "iron": 0.81,
+   "calcium": 7,
+   "b12": 0.61,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "4 oz (113 g)",
+    113.0
+   ],
+   [
+    "1 thigh without skin (149 g)",
+    149.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-174370",
+  "name": "Lamb mince (keema), raw",
+  "category": "Meat & fish",
+  "aliases": [
+   "keema",
+   "mutton mince",
+   "lamb mince",
+   "lammhack"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 174370,
+   "description": "Lamb, ground, raw"
+  },
+  "per100g": {
+   "kcal": 282,
+   "protein": 16.6,
+   "carbs": 0.0,
+   "fat": 23.4,
+   "fiber": 0.0,
+   "sugar": 0.0,
+   "satFat": 10.2,
+   "salt": 0.15,
+   "iron": 1.55,
+   "calcium": 16,
+   "b12": 2.31,
+   "vitD": 0.1
+  },
+  "portions": [
+   [
+    "1 oz (28 g)",
+    28.4
+   ],
+   [
+    "4 oz (113 g)",
+    113.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-175167",
+  "name": "Salmon, raw",
+  "category": "Meat & fish",
+  "aliases": [
+   "salmon",
+   "lachs",
+   "fish"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 175167,
+   "description": "Fish, salmon, Atlantic, farmed, raw"
+  },
+  "per100g": {
+   "kcal": 208,
+   "protein": 20.4,
+   "carbs": 0.0,
+   "fat": 13.4,
+   "fiber": 0.0,
+   "sugar": 0.0,
+   "satFat": 3.0,
+   "salt": 0.15,
+   "iron": 0.34,
+   "calcium": 9,
+   "b12": 3.23,
+   "vitD": 11.0
+  },
+  "portions": [
+   [
+    "3 oz (85 g)",
+    85.0
+   ],
+   [
+    "0.5 fillet (198 g)",
+    198.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-173709",
+  "name": "Tuna, canned in water",
+  "category": "Meat & fish",
+  "aliases": [
+   "tuna",
+   "thunfisch"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 173709,
+   "description": "Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)"
+  },
+  "per100g": {
+   "kcal": 86,
+   "protein": 19.4,
+   "carbs": 0.0,
+   "fat": 1.0,
+   "fiber": 0.0,
+   "sugar": 0.0,
+   "satFat": 0.2,
+   "salt": 0.62,
+   "iron": 1.63,
+   "calcium": 17,
+   "b12": 2.55,
+   "vitD": 1.2
+  },
+  "portions": [
+   [
+    "1 small can, drained (120 g)",
+    120
+   ],
+   [
+    "1 oz (28 g)",
+    28.4
+   ],
+   [
+    "3 oz (85 g)",
+    85.0
+   ],
+   [
+    "1 can (165 g)",
+    165.0
+   ],
+   [
+    "1 cup, solid or chunks (154 g)",
+    154.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-175179",
+  "name": "Shrimp / prawns, raw",
+  "category": "Meat & fish",
+  "aliases": [
+   "prawns",
+   "shrimp",
+   "royyalu",
+   "garnelen"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 175179,
+   "description": "Crustaceans, shrimp, raw"
+  },
+  "per100g": {
+   "kcal": 85,
+   "protein": 20.1,
+   "carbs": 0.0,
+   "fat": 0.5,
+   "fiber": 0.0,
+   "sugar": null,
+   "satFat": 0.1,
+   "salt": 0.3,
+   "iron": 0.52,
+   "calcium": 64,
+   "b12": null,
+   "vitD": null
+  },
+  "portions": [
+   [
+    "3 oz (85 g)",
+    85.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-172430",
+  "name": "Peanuts, raw",
+  "category": "Nuts & seeds",
+  "aliases": [
+   "peanuts",
+   "palli",
+   "verusenaga",
+   "moongphali",
+   "erdnusse"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 172430,
+   "description": "Peanuts, all types, raw"
+  },
+  "per100g": {
+   "kcal": 567,
+   "protein": 25.8,
+   "carbs": 7.6,
+   "fat": 49.2,
+   "fiber": 8.5,
+   "sugar": 4.7,
+   "satFat": 6.3,
+   "salt": 0.04,
+   "iron": 4.58,
+   "calcium": 92,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 handful (30 g)",
+    30
+   ],
+   [
+    "1 oz (28 g)",
+    28.4
+   ],
+   [
+    "1 cup (146 g)",
+    146.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-173806",
+  "name": "Peanuts, roasted",
+  "category": "Nuts & seeds",
+  "aliases": [
+   "roasted peanuts"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 173806,
+   "description": "Peanuts, all types, dry-roasted, without salt"
+  },
+  "per100g": {
+   "kcal": 587,
+   "protein": 24.4,
+   "carbs": 12.9,
+   "fat": 49.7,
+   "fiber": 8.4,
+   "sugar": 4.9,
+   "satFat": 7.7,
+   "salt": 0.01,
+   "iron": 1.58,
+   "calcium": 58,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 handful (30 g)",
+    30
+   ],
+   [
+    "1 cup (146 g)",
+    146.0
+   ],
+   [
+    "1 oz (28 g)",
+    28.4
+   ],
+   [
+    "1 peanut (1 g)",
+    1.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-170567",
+  "name": "Almonds",
+  "category": "Nuts & seeds",
+  "aliases": [
+   "almonds",
+   "badam",
+   "mandeln"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 170567,
+   "description": "Nuts, almonds"
+  },
+  "per100g": {
+   "kcal": 579,
+   "protein": 21.1,
+   "carbs": 9.1,
+   "fat": 49.9,
+   "fiber": 12.5,
+   "sugar": 4.3,
+   "satFat": 3.8,
+   "salt": 0.0,
+   "iron": 3.71,
+   "calcium": 269,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "10 almonds (12 g)",
+    12
+   ],
+   [
+    "1 cup, whole (143 g)",
+    143.0
+   ],
+   [
+    "1 cup, sliced (92 g)",
+    92.0
+   ],
+   [
+    "1 cup, slivered (108 g)",
+    108.0
+   ],
+   [
+    "1 cup, ground (95 g)",
+    95.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-170162",
+  "name": "Cashews",
+  "category": "Nuts & seeds",
+  "aliases": [
+   "cashew",
+   "kaju",
+   "jeedipappu"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 170162,
+   "description": "Nuts, cashew nuts, raw"
+  },
+  "per100g": {
+   "kcal": 553,
+   "protein": 18.2,
+   "carbs": 26.9,
+   "fat": 43.9,
+   "fiber": 3.3,
+   "sugar": 5.9,
+   "satFat": 7.8,
+   "salt": 0.03,
+   "iron": 6.68,
+   "calcium": 37,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 oz (28 g)",
+    28.4
+   ]
+  ]
+ },
+ {
+  "id": "usda-170187",
+  "name": "Walnuts",
+  "category": "Nuts & seeds",
+  "aliases": [
+   "walnuts",
+   "akhrot",
+   "walnusse"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 170187,
+   "description": "Nuts, walnuts, english"
+  },
+  "per100g": {
+   "kcal": 654,
+   "protein": 15.2,
+   "carbs": 7.0,
+   "fat": 65.2,
+   "fiber": 6.7,
+   "sugar": 2.6,
+   "satFat": 6.1,
+   "salt": 0.01,
+   "iron": 2.91,
+   "calcium": 98,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup, chopped (117 g)",
+    117.0
+   ],
+   [
+    "1 cup, ground (80 g)",
+    80.0
+   ],
+   [
+    "1 cup, in shell, edible yield (28 g)",
+    28.0
+   ],
+   [
+    "1 cup shelled (100 g)",
+    100.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-172470",
+  "name": "Peanut butter",
+  "category": "Nuts & seeds",
+  "aliases": [
+   "peanut butter",
+   "erdnussbutter"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 172470,
+   "description": "Peanut butter, smooth style, without salt"
+  },
+  "per100g": {
+   "kcal": 598,
+   "protein": 22.2,
+   "carbs": 17.3,
+   "fat": 51.4,
+   "fiber": 5.0,
+   "sugar": 10.5,
+   "satFat": 10.3,
+   "salt": 0.04,
+   "iron": 1.74,
+   "calcium": 49,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "2 tbsp (32 g)",
+    32.0
+   ],
+   [
+    "1 cup (258 g)",
+    258.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-170554",
+  "name": "Chia seeds",
+  "category": "Nuts & seeds",
+  "aliases": [
+   "chia"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 170554,
+   "description": "Seeds, chia seeds, dried"
+  },
+  "per100g": {
+   "kcal": 486,
+   "protein": 16.5,
+   "carbs": 7.7,
+   "fat": 30.7,
+   "fiber": 34.4,
+   "sugar": null,
+   "satFat": 3.3,
+   "salt": 0.04,
+   "iron": 7.72,
+   "calcium": 631,
+   "b12": 0.0,
+   "vitD": null
+  },
+  "portions": [
+   [
+    "1 oz (28 g)",
+    28.4
+   ]
+  ]
+ },
+ {
+  "id": "usda-169414",
+  "name": "Flax seeds",
+  "category": "Nuts & seeds",
+  "aliases": [
+   "flax",
+   "alsi",
+   "leinsamen"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 169414,
+   "description": "Seeds, flaxseed"
+  },
+  "per100g": {
+   "kcal": 534,
+   "protein": 18.3,
+   "carbs": 1.6,
+   "fat": 42.2,
+   "fiber": 27.3,
+   "sugar": 1.6,
+   "satFat": 3.7,
+   "salt": 0.07,
+   "iron": 5.73,
+   "calcium": 255,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 tbsp, whole (10 g)",
+    10.3
+   ],
+   [
+    "1 cup, whole (168 g)",
+    168.0
+   ],
+   [
+    "1 tbsp, ground (7 g)",
+    7.0
+   ],
+   [
+    "1 tsp, whole (3 g)",
+    3.4
+   ]
+  ]
+ },
+ {
+  "id": "usda-170556",
+  "name": "Pumpkin seeds",
+  "category": "Nuts & seeds",
+  "aliases": [
+   "pumpkin seeds",
+   "kurbiskerne"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 170556,
+   "description": "Seeds, pumpkin and squash seed kernels, dried"
+  },
+  "per100g": {
+   "kcal": 559,
+   "protein": 30.2,
+   "carbs": 4.7,
+   "fat": 49.0,
+   "fiber": 6.0,
+   "sugar": 1.4,
+   "satFat": 8.7,
+   "salt": 0.02,
+   "iron": 8.82,
+   "calcium": 46,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup (129 g)",
+    129.0
+   ],
+   [
+    "1 oz (28 g)",
+    28.4
+   ]
+  ]
+ },
+ {
+  "id": "usda-170562",
+  "name": "Sunflower seeds",
+  "category": "Nuts & seeds",
+  "aliases": [
+   "sunflower seeds",
+   "sonnenblumenkerne"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 170562,
+   "description": "Seeds, sunflower seed kernels, dried"
+  },
+  "per100g": {
+   "kcal": 584,
+   "protein": 20.8,
+   "carbs": 11.4,
+   "fat": 51.5,
+   "fiber": 8.6,
+   "sugar": 2.6,
+   "satFat": 4.5,
+   "salt": 0.02,
+   "iron": 5.25,
+   "calcium": 78,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup, with hulls, edible yield (46 g)",
+    46.0
+   ],
+   [
+    "1 cup (140 g)",
+    140.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-171025",
+  "name": "Sunflower oil",
+  "category": "Oils & fats",
+  "aliases": [
+   "oil",
+   "sunflower oil",
+   "sonnenblumenol",
+   "nune"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 171025,
+   "description": "Oil, sunflower, linoleic, (approx. 65%)"
+  },
+  "per100g": {
+   "kcal": 884,
+   "protein": 0.0,
+   "carbs": 0.0,
+   "fat": 100.0,
+   "fiber": 0.0,
+   "sugar": 0.0,
+   "satFat": 10.3,
+   "salt": 0.0,
+   "iron": 0.0,
+   "calcium": 0,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 tsp (5 g)",
+    5
+   ],
+   [
+    "1 tbsp (14 g)",
+    14
+   ],
+   [
+    "1 cup (218 g)",
+    218.0
+   ],
+   [
+    "1 tsp (4 g)",
+    4.5
+   ]
+  ]
+ },
+ {
+  "id": "usda-172337",
+  "name": "Mustard oil",
+  "category": "Oils & fats",
+  "aliases": [
+   "mustard oil",
+   "sarson"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 172337,
+   "description": "Oil, mustard"
+  },
+  "per100g": {
+   "kcal": 884,
+   "protein": 0.0,
+   "carbs": 0.0,
+   "fat": 100.0,
+   "fiber": 0.0,
+   "sugar": null,
+   "satFat": 11.6,
+   "salt": 0.0,
+   "iron": 0.0,
+   "calcium": 0,
+   "b12": 0.0,
+   "vitD": null
+  },
+  "portions": [
+   [
+    "1 tsp (5 g)",
+    5
+   ],
+   [
+    "1 tbsp (14 g)",
+    14
+   ],
+   [
+    "1 cup (218 g)",
+    218.0
+   ],
+   [
+    "1 tsp (4 g)",
+    4.5
+   ]
+  ]
+ },
+ {
+  "id": "usda-171412",
+  "name": "Coconut oil",
+  "category": "Oils & fats",
+  "aliases": [
+   "coconut oil",
+   "kobbari nune"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 171412,
+   "description": "Oil, coconut"
+  },
+  "per100g": {
+   "kcal": 892,
+   "protein": 0.0,
+   "carbs": 0.0,
+   "fat": 99.1,
+   "fiber": 0.0,
+   "sugar": 0.0,
+   "satFat": 82.5,
+   "salt": 0.0,
+   "iron": 0.05,
+   "calcium": 1,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 tsp (5 g)",
+    5
+   ],
+   [
+    "1 tbsp (14 g)",
+    14
+   ],
+   [
+    "1 cup (218 g)",
+    218.0
+   ],
+   [
+    "1 tsp (4 g)",
+    4.5
+   ]
+  ]
+ },
+ {
+  "id": "usda-171413",
+  "name": "Olive oil",
+  "category": "Oils & fats",
+  "aliases": [
+   "olive oil",
+   "olivenol"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 171413,
+   "description": "Oil, olive, salad or cooking"
+  },
+  "per100g": {
+   "kcal": 884,
+   "protein": 0.0,
+   "carbs": 0.0,
+   "fat": 100.0,
+   "fiber": 0.0,
+   "sugar": 0.0,
+   "satFat": 13.8,
+   "salt": 0.01,
+   "iron": 0.56,
+   "calcium": 1,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 tsp (5 g)",
+    5
+   ],
+   [
+    "1 tbsp (14 g)",
+    14
+   ],
+   [
+    "1 tablespoon (14 g)",
+    13.5
+   ],
+   [
+    "1 cup (216 g)",
+    216.0
+   ],
+   [
+    "1 tsp (4 g)",
+    4.5
+   ]
+  ]
+ },
+ {
+  "id": "usda-172336",
+  "name": "Rapeseed / canola oil",
+  "category": "Oils & fats",
+  "aliases": [
+   "rapeseed oil",
+   "canola",
+   "rapsol"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 172336,
+   "description": "Oil, canola"
+  },
+  "per100g": {
+   "kcal": 884,
+   "protein": 0.0,
+   "carbs": 0.0,
+   "fat": 100.0,
+   "fiber": 0.0,
+   "sugar": 0.0,
+   "satFat": 7.4,
+   "salt": 0.0,
+   "iron": 0.0,
+   "calcium": 0,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 tsp (5 g)",
+    5
+   ],
+   [
+    "1 tbsp (14 g)",
+    14
+   ],
+   [
+    "1 cup (218 g)",
+    218.0
+   ],
+   [
+    "1 tsp (4 g)",
+    4.5
+   ]
+  ]
+ },
+ {
+  "id": "usda-169655",
+  "name": "Sugar",
+  "category": "Sweets, snacks & drinks",
+  "aliases": [
+   "sugar",
+   "chakkera",
+   "cheeni",
+   "zucker"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 169655,
+   "description": "Sugars, granulated"
+  },
+  "per100g": {
+   "kcal": 387,
+   "protein": 0.0,
+   "carbs": 100.0,
+   "fat": 0.0,
+   "fiber": 0.0,
+   "sugar": 99.8,
+   "satFat": 0.0,
+   "salt": 0.0,
+   "iron": 0.05,
+   "calcium": 1,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 tsp (4 g)",
+    4
+   ],
+   [
+    "1 serving packet (3 g)",
+    2.8
+   ],
+   [
+    "1 cup (200 g)",
+    200.0
+   ],
+   [
+    "1 serving 1 cube (2 g)",
+    2.3
+   ]
+  ]
+ },
+ {
+  "id": "usda-169640",
+  "name": "Honey",
+  "category": "Sweets, snacks & drinks",
+  "aliases": [
+   "honey",
+   "tene",
+   "shahad",
+   "honig"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 169640,
+   "description": "Honey"
+  },
+  "per100g": {
+   "kcal": 304,
+   "protein": 0.3,
+   "carbs": 82.2,
+   "fat": 0.0,
+   "fiber": 0.2,
+   "sugar": 82.1,
+   "satFat": 0.0,
+   "salt": 0.01,
+   "iron": 0.42,
+   "calcium": 6,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 tsp (7 g)",
+    7
+   ],
+   [
+    "1 cup (339 g)",
+    339.0
+   ],
+   [
+    "1 tbsp (21 g)",
+    21.0
+   ],
+   [
+    "1 packet (14 g)",
+    14.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-173227",
+  "name": "Black tea, no milk",
+  "category": "Sweets, snacks & drinks",
+  "aliases": [
+   "tea",
+   "black tea",
+   "chai plain",
+   "tee"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 173227,
+   "description": "Beverages, tea, black, brewed, prepared with tap water"
+  },
+  "per100g": {
+   "kcal": 1,
+   "protein": 0.0,
+   "carbs": 0.3,
+   "fat": 0.0,
+   "fiber": 0.0,
+   "sugar": 0.0,
+   "satFat": 0.0,
+   "salt": 0.01,
+   "iron": 0.02,
+   "calcium": 0,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup (240 g)",
+    240
+   ],
+   [
+    "1 fl oz (30 g)",
+    29.6
+   ],
+   [
+    "6 fl oz (178 g)",
+    178.0
+   ],
+   [
+    "1 cup (237 g)",
+    237.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-171890",
+  "name": "Coffee, black",
+  "category": "Sweets, snacks & drinks",
+  "aliases": [
+   "coffee",
+   "kaffee",
+   "filter coffee black"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 171890,
+   "description": "Beverages, coffee, brewed, prepared with tap water"
+  },
+  "per100g": {
+   "kcal": 1,
+   "protein": 0.1,
+   "carbs": 0.0,
+   "fat": 0.0,
+   "fiber": 0.0,
+   "sugar": 0.0,
+   "satFat": 0.0,
+   "salt": 0.01,
+   "iron": 0.01,
+   "calcium": 2,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 cup (240 g)",
+    240
+   ],
+   [
+    "1 fl oz (30 g)",
+    29.6
+   ],
+   [
+    "6 fl oz (178 g)",
+    178.0
+   ],
+   [
+    "1 cup (237 g)",
+    237.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-170273",
+  "name": "Dark chocolate (70-85%)",
+  "category": "Sweets, snacks & drinks",
+  "aliases": [
+   "dark chocolate",
+   "zartbitter"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 170273,
+   "description": "Chocolate, dark, 70-85% cacao solids"
+  },
+  "per100g": {
+   "kcal": 598,
+   "protein": 7.8,
+   "carbs": 35.0,
+   "fat": 42.6,
+   "fiber": 10.9,
+   "sugar": 24.0,
+   "satFat": 24.5,
+   "salt": 0.05,
+   "iron": 11.9,
+   "calcium": 73,
+   "b12": 0.28,
+   "vitD": null
+  },
+  "portions": [
+   [
+    "1 row (20 g)",
+    20
+   ],
+   [
+    "1 oz (28 g)",
+    28.4
+   ],
+   [
+    "1 bar (101 g)",
+    101.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-174950",
+  "name": "Butter biscuits",
+  "category": "Sweets, snacks & drinks",
+  "aliases": [
+   "biscuits",
+   "cookies",
+   "kekse"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 174950,
+   "description": "Cookies, butter, commercially prepared, enriched"
+  },
+  "per100g": {
+   "kcal": 467,
+   "protein": 6.1,
+   "carbs": 68.1,
+   "fat": 18.8,
+   "fiber": 0.8,
+   "sugar": 20.2,
+   "satFat": 11.1,
+   "salt": 0.7,
+   "iron": 0.29,
+   "calcium": 29,
+   "b12": 0.36,
+   "vitD": null
+  },
+  "portions": [
+   [
+    "1 oz (28 g)",
+    28.4
+   ],
+   [
+    "1 cookie (5 g)",
+    5.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-169677",
+  "name": "Potato chips",
+  "category": "Sweets, snacks & drinks",
+  "aliases": [
+   "chips",
+   "crisps"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 169677,
+   "description": "Snacks, potato chips, plain, salted"
+  },
+  "per100g": {
+   "kcal": 532,
+   "protein": 6.4,
+   "carbs": 50.7,
+   "fat": 34.0,
+   "fiber": 3.1,
+   "sugar": 0.3,
+   "satFat": 3.4,
+   "salt": 1.32,
+   "iron": 1.28,
+   "calcium": 21,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 small bag (40 g)",
+    40
+   ],
+   [
+    "1 oz (28 g)",
+    28.0
+   ],
+   [
+    "22 chips (28 g)",
+    28.0
+   ],
+   [
+    "1 oz (28 g)",
+    28.4
+   ],
+   [
+    "1 bag (227 g)",
+    227.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-170317",
+  "name": "Pizza, cheese",
+  "category": "Sweets, snacks & drinks",
+  "aliases": [
+   "pizza"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 170317,
+   "description": "Pizza, cheese topping, regular crust, frozen, cooked"
+  },
+  "per100g": {
+   "kcal": 268,
+   "protein": 10.4,
+   "carbs": 26.8,
+   "fat": 12.3,
+   "fiber": 2.2,
+   "sugar": 3.6,
+   "satFat": 4.3,
+   "salt": 1.12,
+   "iron": 2.27,
+   "calcium": 179,
+   "b12": 0.78,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 serving 9 servings per 24 oz package (81 g)",
+    81.0
+   ],
+   [
+    "1 serving 3 servings per 15.1 oz package (151 g)",
+    151.0
+   ],
+   [
+    "1 serving 2 servings per 9.8 oz package (146 g)",
+    146.0
+   ],
+   [
+    "1 serving 1 serving per 8 oz box (199 g)",
+    199.0
+   ]
+  ]
+ },
+ {
+  "id": "usda-168746",
+  "name": "Beer",
+  "category": "Sweets, snacks & drinks",
+  "aliases": [
+   "beer",
+   "bier"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 168746,
+   "description": "Alcoholic beverage, beer, regular, all"
+  },
+  "per100g": {
+   "kcal": 43,
+   "protein": 0.5,
+   "carbs": 3.5,
+   "fat": 0.0,
+   "fiber": 0.0,
+   "sugar": 0.0,
+   "satFat": 0.0,
+   "salt": 0.01,
+   "iron": 0.02,
+   "calcium": 4,
+   "b12": 0.02,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 bottle (500 ml, 500 g)",
+    500
+   ],
+   [
+    "1 fl oz (30 g)",
+    29.7
+   ],
+   [
+    "1 can (356 g)",
+    356.0
+   ]
+  ]
+ },
+ {
+  "id": "off-4056489423898",
+  "name": "Magerquark (Pilos, Lidl)",
+  "brand": "Pilos",
+  "category": "Dairy & eggs",
+  "aliases": [
+   "quark",
+   "magerquark",
+   "low fat quark"
+  ],
+  "barcode": "4056489423898",
+  "source": {
+   "type": "off",
+   "barcode": "4056489423898"
+  },
+  "per100g": {
+   "sugar": null,
+   "satFat": null,
+   "iron": null,
+   "calcium": null,
+   "b12": null,
+   "vitD": null,
+   "kcal": 66,
+   "protein": 12,
+   "carbs": 4.1,
+   "fat": 0.2,
+   "fiber": 0,
+   "salt": 0.1
+  },
+  "portions": [
+   [
+    "1 pack (250 g)",
+    250
+   ]
+  ]
+ },
+ {
+  "id": "off-20692230",
+  "name": "Skyr Natural (Milbona, Lidl)",
+  "brand": "Milbona",
+  "category": "Dairy & eggs",
+  "aliases": [
+   "skyr"
+  ],
+  "barcode": "20692230",
+  "source": {
+   "type": "off",
+   "barcode": "20692230"
+  },
+  "per100g": {
+   "sugar": null,
+   "satFat": null,
+   "iron": null,
+   "calcium": null,
+   "b12": null,
+   "vitD": null,
+   "kcal": 60,
+   "protein": 11,
+   "carbs": 4,
+   "fat": 0.2,
+   "fiber": 0,
+   "salt": 0.13
+  },
+  "portions": [
+   [
+    "1 cup (150 g)",
+    150
+   ]
+  ]
+ }
+]
