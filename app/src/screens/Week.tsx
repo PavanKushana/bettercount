@@ -1,6 +1,6 @@
 /**
  * Week.tsx - Monday to Sunday at a glance: 7 small dials, calories per day as columns with your target line,
- * how often protein and fibre reached the target, vitamins and minerals (average a day), and your weight.
+ * how often protein and fibre reached the target, vitamins and minerals (average a day), and your weight trend.
  *
  * Averages only count days where you logged something, so a forgotten day does not pull them down.
  * Note: every day is compared with your CURRENT targets (if you change your profile, old days move too).
@@ -20,6 +20,10 @@ import { ChevronLeft, ChevronRight, ScaleIcon } from "../components/Icons";
 import { MiniDial } from "../components/Dial";
 import { WeekMicros } from "./Micros";
 import { WeightSheet } from "./WeightSheet";
+import { WeightTrend } from "./WeightTrend";
+
+/** The weight chart looks back 12 weeks before the shown week. */
+const TREND_DAYS = 84;
 
 const NO_ENTRIES: LogEntry[] = [];
 const NO_WEIGHTS: WeightEntry[] = [];
@@ -40,7 +44,7 @@ export function Week({ onOpenDay }: { onOpenDay: (day: string) => void }) {
   const first = days[0];
   const last = days[6];
   const entries = useLiveQuery(() => entriesBetween(first, last), [first], NO_ENTRIES);
-  const weights = useLiveQuery(() => weightsBetween(addDays(first, -28), last), [first], NO_WEIGHTS);
+  const weights = useLiveQuery(() => weightsBetween(addDays(first, -TREND_DAYS), last), [first], NO_WEIGHTS);
   const supplementLogs = useLiveQuery(() => supplementLogsBetween(first, last), [first], NO_SUPPLEMENT_LOGS);
   if (!targets) return null;
 
@@ -187,6 +191,7 @@ export function Week({ onOpenDay }: { onOpenDay: (day: string) => void }) {
         ) : (
           <p className="empty">No weight logged this week. Weigh in the morning, before breakfast, for numbers you can compare.</p>
         )}
+        <WeightTrend key={first} weights={weights} endDay={last < today ? last : today} unit={weightUnit} />
       </section>
 
       {weighing && <WeightSheet onClose={() => setWeighing(false)} />}
