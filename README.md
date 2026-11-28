@@ -15,7 +15,7 @@ It works like a money budget, but for food:
 3. **What's left:** the app shows how much of each budget is used up, today and over the week.
 
 Every day is shown as a measuring instrument: a **dial** for calories (the needle points at what you have eaten,
-the red line starts at your target) and **four meters** for protein, fibre, fat and carbs.
+the red line starts at your target; it tilts in 3D with your finger, the mouse or the phone) and **four meters** for protein, fibre, fat and carbs.
 
 ## Features
 - Daily targets: healthy weight range (WHO BMI), calories (Mifflin-St Jeor), protein, fibre, fat and carbs,
@@ -23,10 +23,15 @@ the red line starts at your target) and **four meters** for protein, fibre, fat 
 - Your own targets, inside safe limits
 - Food logging: built-in foods, home-cooked dishes, your own foods from a pack label, your own version of a dish
 - Change or delete an entry (with Undo), "same as yesterday" for a meal
+- Clear a meal, a day or every day in one go, with Undo
+- Favourites: starred foods and dishes come first
+- Drinks: a glass that fills up, with the DGE amount as a guide
 - Today (dial and meters) and Week (seven small dials, calories per day, how often protein and fibre were reached)
 - Vitamins and minerals (iron, calcium, vitamin B12, vitamin D) and optional supplements
-- Weight log: the newest weight updates your targets
+- Weight log: the newest weight updates your targets; trend chart with the 7-day average and kg per week
+- Waist check: waist-to-height ratio with the NICE groups
 - Metric and imperial units (cm or ft + in, kg, lb or stone)
+- A real 3D dial on the welcome screen; all movement is off with "reduce motion"
 - Light and dark mode, works offline, installs on the phone's home screen
 - Export, import and delete all your data
 
@@ -46,8 +51,8 @@ On the phone over WiFi, start it with `HTTPS=1 npm run dev` (Git Bash) and accep
 ## Checks
 | Command | What it does |
 |---|---|
-| `npm test` (in `app/`) | 71 unit tests: target maths and safety rules, own targets, units, food maths, search, amounts, vitamins, database and backups |
-| `npm run e2e` (in `app/`) | opens Microsoft Edge and clicks through the main flow like a person: welcome, logging, editing, undo, week, dishes, settings, supplements |
+| `npm test` (in `app/`) | 90 unit tests: target maths and safety rules, own targets, units, food maths, search, amounts, vitamins, drinks, waist, weight trend, database, clear with Undo and backups |
+| `npm run e2e` (in `app/`) | opens Microsoft Edge and clicks through the app like a person (3 tests): welcome, logging, editing, undo, week, dishes, settings, supplements, clearing, drinks, favourites, weight trend, waist |
 | `npm run typecheck` (in `app/`) | TypeScript checks every file for type mistakes |
 | `npm run lint` (in `app/`) | oxlint looks for common bugs |
 | `npm run build` (in `app/`) | builds the finished app into `app/dist/` |
@@ -64,6 +69,9 @@ app/
     lib/                plain logic, no screens, easy to test
       targets.ts        body numbers -> daily targets (all health rules in RULES, with sources)
       micros.ts         vitamins and minerals: reference values, upper limits, supplements
+      water.ts          drinks (DGE guide amount)
+      waist.ts          waist-to-height ratio (NICE groups)
+      trend.ts          weight: 7-day average, kg per week
       nutrition.ts      per-100 g maths, adding up, dish per serving
       amount.ts         "how much did you eat" (portions, servings, labels)
       units.ts          cm / ft + in, kg / lb / stone
@@ -71,8 +79,10 @@ app/
       dates.ts          local day keys, Monday weeks
       catalog.ts        built-in + your own foods and dishes
       types.ts          the shape of every piece of data
+      tilt.ts           lets the dial lean in 3D
     state/AppData.tsx   shared data for all screens (profile, targets, catalog, supplements)
-    components/         Dial (the calories dial), Meters (the four nutrient meters), shared inputs, icons
+    components/         Dial (the calories dial), Dial3D (the three.js one), Meters (the four nutrient meters),
+                        shared inputs, icons
     screens/            Welcome, Today, Week, Library, Me and their pop-ups
     styles/             tokens.css (colours, fonts), app.css (layout)
     data/               foods.json, recipes.json
@@ -82,7 +92,8 @@ app/
 
 ## Tech
 - **App:** React + TypeScript, built as a PWA (a web app that installs on the phone) with Vite.
-  Data is stored on the phone (IndexedDB through Dexie). Animations with GSAP.
+  Data is stored on the phone (IndexedDB through Dexie). Animations with GSAP and CSS 3D;
+  the welcome dial is drawn with three.js, loaded only there.
 - **Cloud (planned):** Python (FastAPI) on AWS Lambda, API Gateway, DynamoDB and Cognito,
   infrastructure as code with Terraform, CI/CD with GitHub Actions, CloudWatch monitoring and budget alarms.
 - **Cost goal:** about 0 EUR a month (AWS free tier).
@@ -100,7 +111,8 @@ app/
 **Not medical advice.** Targets are estimates for healthy adults and stay inside safe limits: gentle
 weight-loss speeds, calorie floors, and no weight-loss target when you are already at the bottom of the
 healthy range. The health numbers come from official sources, for example WHO (BMI), NHS and NICE
-(weight-loss speed), the German Nutrition Society DGE (daily vitamin and mineral values) and EFSA (upper limits).
+(weight-loss speed), the German Nutrition Society DGE (daily vitamin and mineral values, drinks), EFSA (upper limits) and
+NICE NG246 (waist-to-height ratio).
 
 ## Privacy
 Weight and food are health data. In this version everything stays on your phone: no account, no tracking,
@@ -131,7 +143,7 @@ python -I tools/build_food_db.py <folder with the unzipped csv files>
 ```
 
 ## Libraries
-React, Dexie, GSAP, Vite, vite-plugin-pwa, Fontsource (Figtree, Bricolage Grotesque, JetBrains Mono),
+React, Dexie, GSAP, three.js, Vite, vite-plugin-pwa, Fontsource (Figtree, Bricolage Grotesque, JetBrains Mono),
 Vitest, Playwright.
 
 ## Dev log
@@ -140,3 +152,5 @@ Vitest, Playwright.
   dishes, logging with edit and undo, Today with the calories dial and the four meters, Week, dishes and your own
   foods, vitamins and supplements, weight log, backups, light and dark mode, offline app. 71 unit tests and
   1 browser test.
+- 28 Nov 2026: clear a meal, a day or every day with Undo; favourites; drinks; weight trend; waist check; round dial that
+  tilts in 3D, a three.js dial on the welcome screen, and movement across the app. 90 unit tests and 3 browser tests.
