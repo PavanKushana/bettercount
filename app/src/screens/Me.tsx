@@ -3,7 +3,7 @@
  *  - your daily targets and how they are made
  *  - edit your details (body, goal, units) and set your own targets (calories, protein, fat, fibre)
  *  - supplements (optional: tablets you take, counted with your food on Today)
- *  - weight, appearance (light/dark)
+ *  - weight, waist check, appearance (light/dark)
  *  - your data: export a backup, import one, delete everything (GDPR: it is your data)
  *  - about: data sources and licences
  */
@@ -22,6 +22,7 @@ import { NumberField, Segmented, Sheet } from "../components/ui";
 import { BodyFields, bodyErrors, draftFromProfile, draftToBody, GoalFields, type ProfileDraft } from "./ProfileFields";
 import { SupplementsCard } from "./Supplements";
 import { TargetsSummary } from "./TargetsSummary";
+import { WaistCard } from "./WaistCard";
 import { WeightSheet } from "./WeightSheet";
 
 export function Me() {
@@ -65,7 +66,7 @@ export function Me() {
   /** Deletes everything after a clear warning; the app goes back to the welcome steps. */
   async function deleteEverything() {
     const ok = window.confirm(
-      "Delete ALL your data on this phone: profile, food log, weights, your foods, dishes and supplements? This can not be undone. Export a backup first if you want to keep it.",
+      "Delete ALL your data on this phone: profile, food log, drinks, weights, waist, favourites, your foods, dishes and supplements? This can not be undone. Export a backup first if you want to keep it.",
     );
     if (!ok) return;
     await deleteAllData();
@@ -112,6 +113,8 @@ export function Me() {
           )}
         </p>
       </section>
+
+      <WaistCard />
 
       <section className="card stack-sm">
         <h2 className="h3">Appearance</h2>
@@ -178,6 +181,7 @@ export function Me() {
             e.target.value = "";
           }}
         />
+        <p className="small muted">Only want to clear logged food? Use "Clear" on Today: it keeps your profile.</p>
         <button type="button" className="btn btn-sm btn-danger" onClick={() => void deleteEverything()}>
           <TrashIcon size={18} /> Delete all my data
         </button>
