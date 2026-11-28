@@ -1,0 +1,21 @@
+# installed packages (rebuilt with "npm install")
+node_modules/
+
+# build output (rebuilt with "npm run build")
+dist/
+
+# test output
+test-results/
+playwright-report/
+coverage/
+
+# local settings and secrets (never commit these)
+.env
+.env.*
+*.local
+
+# editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
