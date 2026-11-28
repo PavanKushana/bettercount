@@ -6,9 +6,23 @@
  */
 import Dexie, { type EntityTable } from "dexie";
 import { supplementMicros } from "./lib/micros";
-import type { Food, LogEntry, Meal, Nutrients, Profile, Recipe, Supplement, SupplementLog, WeightEntry } from "./lib/types";
+import type {
+  Favourite,
+  Food,
+  LogEntry,
+  Meal,
+  Nutrients,
+  Profile,
+  Recipe,
+  Supplement,
+  SupplementLog,
+  WaistEntry,
+  WaterEntry,
+  WeightEntry,
+} from "./lib/types";
+import { addWater } from "./lib/water";
 
-/** The database with its 7 tables. */
+/** The database with its 10 tables. */
 class GramometerDatabase extends Dexie {
   profile!: EntityTable<Profile, "id">;
   entries!: EntityTable<LogEntry, "id">;
@@ -17,11 +31,14 @@ class GramometerDatabase extends Dexie {
   weights!: EntityTable<WeightEntry, "date">;
   supplements!: EntityTable<Supplement, "id">;
   supplementLogs!: EntityTable<SupplementLog, "id">;
+  water!: EntityTable<WaterEntry, "date">;
+  waists!: EntityTable<WaistEntry, "date">;
+  favourites!: EntityTable<Favourite, "refId">;
 
   constructor() {
     super("gramometer");
     // "version 1" of the layout. The text lists the key first, then the indexed fields.
-    // If we ever change this, we add version(2) below it, and Dexie upgrades old phones automatically.
+    // Later versions only list what is new; Dexie upgrades older phones by itself and keeps their data.
     this.version(1).stores({
       profile: "id",
       entries: "id, date, refId, updatedAt",
@@ -31,6 +48,8 @@ class GramometerDatabase extends Dexie {
       supplements: "id, updatedAt",
       supplementLogs: "id, date, supplementId, updatedAt",
     });
+    // version 2: drinks, waist and favourites
+    this.version(2).stores({ water: "date", waists: "date", favourites: "refId, addedAt" });
   }
 }
 
@@ -119,6 +138,101 @@ export async function copyMeal(fromDate: string, meal: Meal, toDate: string): Pr
   return source.length;
 }
 
+// ---------- clear in one go ----------
+
+/** What to clear: one meal of a day, a whole day, or every day. */
+export type ClearScope = { kind: "meal"; date: string; meal: Meal } | { kind: "day"; date: string } | { kind: "all" };
+
+/** Everything a clear removed, so Undo can put it back exactly. */
+export interface ClearedLogs {
+  entries: LogEntry[];
+  water: WaterEntry[];
+  supplementLogs: SupplementLog[];
+}
+
+/** The rows a scope covers. A meal is only its food; a day also has its drinks and supplement ticks. */
+async function logsInScope(scope: ClearScope): Promise<ClearedLogs> {
+  if (scope.kind === "all") {
+    return {
+      entries: await db.entries.toArray(),
+      water: await db.water.toArray(),
+      supplementLogs: await db.supplementLogs.toArray(),
+    };
+  }
+  const entries = await entriesForDay(scope.date);
+  if (scope.kind === "meal") return { entries: entries.filter((e) => e.meal === scope.meal), water: [], supplementLogs: [] };
+  return {
+    entries,
+    water: await db.water.where("date").equals(scope.date).toArray(),
+    supplementLogs: await supplementLogsForDay(scope.date),
+  };
+}
+
+/** Removes what you logged in a scope. Profile, weights, waist, favourites and your own foods stay. */
+export async function clearLogs(scope: ClearScope): Promise<ClearedLogs> {
+  return db.transaction("rw", db.entries, db.water, db.supplementLogs, async () => {
+    const found = await logsInScope(scope);
+    await db.entries.bulkDelete(found.entries.map((e) => e.id));
+    await db.water.bulkDelete(found.water.map((w) => w.date));
+    await db.supplementLogs.bulkDelete(found.supplementLogs.map((l) => l.id));
+    return found;
+  });
+}
+
+/**
+ * Undo for clearLogs. Anything logged between the clear and the Undo is kept: new drinks are added up,
+ * and a supplement ticked again in between is not counted twice.
+ */
+export async function restoreLogs(cleared: ClearedLogs): Promise<void> {
+  await db.transaction("rw", db.entries, db.water, db.supplementLogs, async () => {
+    await db.entries.bulkPut(cleared.entries);
+    for (const w of cleared.water) {
+      const since = (await db.water.get(w.date))?.ml ?? 0;
+      await db.water.put({ ...w, ml: addWater(w.ml, since) });
+    }
+    for (const l of cleared.supplementLogs) {
+      const again = (await supplementLogsForDay(l.date)).some((x) => x.supplementId === l.supplementId);
+      if (!again) await db.supplementLogs.put(l);
+    }
+  });
+}
+
+// ---------- drinks ----------
+
+/** How much you drank on a day, in ml (0 when nothing is logged). */
+export async function waterForDay(date: string): Promise<number> {
+  return (await db.water.get(date))?.ml ?? 0;
+}
+
+/** Adds (or with a minus takes away) drinks. Reads and writes in one step, so quick taps all count. */
+export async function changeWater(date: string, changeMl: number): Promise<void> {
+  await db.transaction("rw", db.water, async () => {
+    const ml = addWater(await waterForDay(date), changeMl);
+    if (ml === 0) await db.water.delete(date);
+    else await db.water.put({ date, ml, updatedAt: Date.now() });
+  });
+}
+
+// ---------- waist ----------
+
+/** Saves the waist for a day (one per day; saving again replaces it). */
+export async function logWaist(date: string, cm: number): Promise<void> {
+  await db.waists.put({ date, cm, updatedAt: Date.now() });
+}
+
+// ---------- favourites ----------
+
+/** Starred ids, newest star first. */
+export async function favouriteIds(): Promise<string[]> {
+  return (await db.favourites.orderBy("addedAt").reverse().toArray()).map((f) => f.refId);
+}
+
+/** Stars or un-stars a food or dish. */
+export async function setFavourite(refId: string, on: boolean): Promise<void> {
+  if (on) await db.favourites.put({ refId, addedAt: Date.now() });
+  else await db.favourites.delete(refId);
+}
+
 // ---------- your foods and dishes ----------
 
 /** Saves one of your own foods (new or edited). */
@@ -134,7 +248,10 @@ export async function dishesUsingFood(foodId: string): Promise<string[]> {
 
 /** Deletes one of your foods. Old log entries keep their snapshot, so past days do not change. */
 export async function deleteCustomFood(id: string): Promise<void> {
-  await db.foods.delete(id);
+  await db.transaction("rw", db.foods, db.favourites, async () => {
+    await db.foods.delete(id);
+    await db.favourites.delete(id);
+  });
 }
 
 /** Saves one of your own dishes (new or edited). */
@@ -144,7 +261,10 @@ export async function saveCustomRecipe(recipe: Omit<Recipe, "updatedAt">): Promi
 
 /** Deletes one of your dishes. */
 export async function deleteCustomRecipe(id: string): Promise<void> {
-  await db.recipes.delete(id);
+  await db.transaction("rw", db.recipes, db.favourites, async () => {
+    await db.recipes.delete(id);
+    await db.favourites.delete(id);
+  });
 }
 
 // ---------- weight ----------
@@ -214,7 +334,18 @@ export async function setSupplementTaken(date: string, supplement: Supplement, t
 
 /** Every table, for the jobs that touch all of them (import and delete all). */
 function allTables() {
-  return [db.profile, db.entries, db.foods, db.recipes, db.weights, db.supplements, db.supplementLogs];
+  return [
+    db.profile,
+    db.entries,
+    db.foods,
+    db.recipes,
+    db.weights,
+    db.supplements,
+    db.supplementLogs,
+    db.water,
+    db.waists,
+    db.favourites,
+  ];
 }
 
 /**
@@ -231,6 +362,10 @@ export interface BackupFile {
   weights: WeightEntry[];
   supplements: Supplement[];
   supplementLogs: SupplementLog[];
+  // added later, so older backup files do not have them
+  water?: WaterEntry[];
+  waists?: WaistEntry[];
+  favourites?: Favourite[];
 }
 
 /** Everything in the database as one object (for the Export button). */
@@ -246,6 +381,9 @@ export async function exportAll(): Promise<BackupFile> {
     weights: await db.weights.toArray(),
     supplements: await db.supplements.toArray(),
     supplementLogs: await db.supplementLogs.toArray(),
+    water: await db.water.toArray(),
+    waists: await db.waists.toArray(),
+    favourites: await db.favourites.toArray(),
   };
 }
 
@@ -277,6 +415,9 @@ export async function importAll(data: unknown): Promise<{ entries: number; foods
   const supplementLogs = (b.supplementLogs ?? []).filter(
     (l) => l && typeof l.id === "string" && typeof l.date === "string" && looksLikeMicros(l.micros),
   );
+  const water = (b.water ?? []).filter((w) => w && typeof w.date === "string" && typeof w.ml === "number");
+  const waists = (b.waists ?? []).filter((w) => w && typeof w.date === "string" && typeof w.cm === "number");
+  const favourites = (b.favourites ?? []).filter((f) => f && typeof f.refId === "string" && typeof f.addedAt === "number");
   await db.transaction("rw", allTables(), async () => {
     if (b.profile) await db.profile.put({ ...b.profile, id: "me" });
     await db.entries.bulkPut(entries);
@@ -285,6 +426,9 @@ export async function importAll(data: unknown): Promise<{ entries: number; foods
     await db.weights.bulkPut(weights);
     await db.supplements.bulkPut(supplements);
     await db.supplementLogs.bulkPut(supplementLogs);
+    await db.water.bulkPut(water);
+    await db.waists.bulkPut(waists);
+    await db.favourites.bulkPut(favourites);
   });
   return { entries: entries.length, foods: foods.length, recipes: recipes.length, supplements: supplements.length };
 }

@@ -161,3 +161,23 @@ export interface SupplementLog {
   createdAt: number;
   updatedAt: number;
 }
+
+/** How much you drank on one day (one row per day). */
+export interface WaterEntry {
+  date: string; // "YYYY-MM-DD", also the key
+  ml: number;
+  updatedAt: number;
+}
+
+/** One waist measurement per day. */
+export interface WaistEntry {
+  date: string; // "YYYY-MM-DD", also the key
+  cm: number;
+  updatedAt: number;
+}
+
+/** A food or dish you starred. */
+export interface Favourite {
+  refId: string; // the food's or dish's id, also the key
+  addedAt: number;
+}

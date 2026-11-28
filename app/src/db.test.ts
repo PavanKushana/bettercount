@@ -2,25 +2,34 @@
  * db.test.ts - checks the database functions against a pretend IndexedDB (fake-indexeddb).
  * Run with: npm test
  */
+import Dexie from "dexie";
 import { beforeEach, describe, expect, it } from "vitest";
 import {
   addEntry,
+  changeWater,
+  clearLogs,
   copyMeal,
   db,
   deleteAllData,
+  deleteCustomFood,
   entriesBetween,
   entriesForDay,
   exportAll,
+  favouriteIds,
   getProfile,
   importAll,
+  logWaist,
   logWeight,
   recentRefIds,
+  restoreLogs,
   saveProfile,
   deleteSupplement,
   saveSupplement,
+  setFavourite,
   setSupplementTaken,
   supplementLogsBetween,
   supplementLogsForDay,
+  waterForDay,
   type NewEntry,
 } from "./db";
 import { NO_OVERRIDES } from "./lib/types";
@@ -139,5 +148,115 @@ describe("database", () => {
   it("refuses a file that is not a Gramometer backup", async () => {
     await expect(importAll({ hello: "world" })).rejects.toThrow("not a Gramometer backup");
     await expect(importAll({ app: "gramometer", version: 99 })).rejects.toThrow("not a Gramometer backup");
+  });
+});
+
+describe("clear in one go", () => {
+  const iron = {
+    id: "sup-9", name: "Iron", doseLabel: "1 capsule", usualDoses: 1, updatedAt: 1,
+    perDose: { iron: 14, calcium: 0, b12: 0, vitD: 0 },
+  };
+
+  /** Two days with food, drinks and a supplement, plus things a clear must never touch. */
+  async function twoDays() {
+    await saveProfile(profile, "2026-11-25");
+    await addEntry(entry("2026-11-24"));
+    await addEntry(entry("2026-11-25", { meal: "breakfast" }));
+    await addEntry(entry("2026-11-25", { meal: "dinner" }));
+    await changeWater("2026-11-24", 250);
+    await changeWater("2026-11-25", 500);
+    await setSupplementTaken("2026-11-25", iron, true);
+    await setFavourite("r-idli", true);
+    await logWaist("2026-11-25", 85);
+  }
+
+  it("clears one meal and nothing else", async () => {
+    await twoDays();
+    await clearLogs({ kind: "meal", date: "2026-11-25", meal: "breakfast" });
+    expect((await entriesForDay("2026-11-25")).map((e) => e.meal)).toEqual(["dinner"]);
+    expect(await waterForDay("2026-11-25")).toBe(500);
+    expect(await supplementLogsForDay("2026-11-25")).toHaveLength(1);
+  });
+
+  it("clears one day, keeps the other day, and Undo brings back the very same rows", async () => {
+    await twoDays();
+    const before = await exportAll();
+    const cleared = await clearLogs({ kind: "day", date: "2026-11-25" });
+    expect(await entriesForDay("2026-11-25")).toHaveLength(0);
+    expect(await waterForDay("2026-11-25")).toBe(0);
+    expect(await supplementLogsForDay("2026-11-25")).toHaveLength(0);
+    expect(await entriesForDay("2026-11-24")).toHaveLength(1);
+    expect(await waterForDay("2026-11-24")).toBe(250);
+    await restoreLogs(cleared);
+    expect({ ...(await exportAll()), exportedAt: "" }).toEqual({ ...before, exportedAt: "" });
+  });
+
+  it("clears all days but keeps profile, weight, waist and favourites", async () => {
+    await twoDays();
+    await clearLogs({ kind: "all" });
+    const after = await exportAll();
+    expect([after.entries, after.water, after.supplementLogs]).toEqual([[], [], []]);
+    expect(after.profile?.heightCm).toBe(175);
+    expect(after.weights).toHaveLength(1);
+    expect(after.waists).toHaveLength(1);
+    expect(after.favourites).toHaveLength(1);
+  });
+
+  it("Undo keeps what was logged after the clear", async () => {
+    await twoDays();
+    const cleared = await clearLogs({ kind: "day", date: "2026-11-25" });
+    await changeWater("2026-11-25", 250);
+    await setSupplementTaken("2026-11-25", iron, true);
+    await addEntry(entry("2026-11-25", { meal: "snack" }));
+    await restoreLogs(cleared);
+    expect(await waterForDay("2026-11-25")).toBe(750);
+    expect(await supplementLogsForDay("2026-11-25")).toHaveLength(1);
+    expect(await entriesForDay("2026-11-25")).toHaveLength(3);
+  });
+});
+
+describe("drinks, waist and favourites", () => {
+  it("counts quick taps, and a day back at 0 leaves no row", async () => {
+    await Promise.all([1, 2, 3, 4].map(() => changeWater("2026-11-25", 250)));
+    expect(await waterForDay("2026-11-25")).toBe(1000);
+    await changeWater("2026-11-25", -2000);
+    expect(await db.water.count()).toBe(0);
+  });
+
+  it("lists the newest star first, and deleting your own food removes its star", async () => {
+    await db.favourites.bulkPut([{ refId: "a", addedAt: 1 }, { refId: "my-1", addedAt: 2 }]);
+    expect(await favouriteIds()).toEqual(["my-1", "a"]);
+    await deleteCustomFood("my-1");
+    expect(await favouriteIds()).toEqual(["a"]);
+  });
+
+  it("they are in the backup, and a backup from before them still imports", async () => {
+    await changeWater("2026-11-25", 750);
+    await logWaist("2026-11-25", 84);
+    await setFavourite("r-idli", true);
+    const backup = JSON.parse(JSON.stringify(await exportAll()));
+    await deleteAllData();
+    expect(await waterForDay("2026-11-25")).toBe(0);
+    await importAll(backup);
+    expect(await waterForDay("2026-11-25")).toBe(750);
+    expect((await db.waists.get("2026-11-25"))?.cm).toBe(84);
+    expect(await favouriteIds()).toEqual(["r-idli"]);
+    for (const key of ["water", "waists", "favourites"]) delete backup[key];
+    await expect(importAll(backup)).resolves.toMatchObject({ entries: 0 });
+  });
+
+  it("a phone with the first database version keeps its data after the update", async () => {
+    db.close();
+    await Dexie.delete("gramometer");
+    const old = new Dexie("gramometer");
+    old.version(1).stores({
+      profile: "id", entries: "id, date, refId, updatedAt", foods: "id, name, updatedAt", recipes: "id, name, updatedAt",
+      weights: "date", supplements: "id, updatedAt", supplementLogs: "id, date, supplementId, updatedAt",
+    });
+    await old.table("weights").put({ date: "2026-11-20", kg: 78, updatedAt: 1 });
+    old.close();
+    await db.open();
+    expect((await db.weights.get("2026-11-20"))?.kg).toBe(78);
+    expect(await db.water.count()).toBe(0);
   });
 });

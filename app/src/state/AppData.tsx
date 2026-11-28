@@ -29,7 +29,7 @@ interface AppDataValue {
   catalog: Catalog;
   supplements: Supplement[]; // empty for people who take none: then the app hides everything about them
   microTargets: MicroTargets | undefined;
-  showToast: (text: string, action?: { label: string; run: () => void }) => void;
+  showToast: (text: string, action?: { label: string; run: () => void }, ms?: number) => void;
 }
 
 const AppDataContext = createContext<AppDataValue | null>(null);
@@ -72,10 +72,10 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
 
   const [toast, setToast] = useState<Toast | null>(null);
   const timer = useRef<number | undefined>(undefined);
-  const showToast = useCallback((text: string, action?: { label: string; run: () => void }) => {
+  const showToast = useCallback((text: string, action?: { label: string; run: () => void }, ms = 5000) => {
     window.clearTimeout(timer.current);
     setToast({ id: Date.now(), text, actionLabel: action?.label, onAction: action?.run });
-    timer.current = window.setTimeout(() => setToast(null), 5000);
+    timer.current = window.setTimeout(() => setToast(null), ms);
   }, []);
 
   const value = useMemo<AppDataValue>(
