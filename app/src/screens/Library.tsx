@@ -12,6 +12,7 @@ import { nutrientsForGrams } from "../lib/nutrition";
 import { searchItems } from "../lib/search";
 import type { Food, Nutrients, Recipe } from "../lib/types";
 import { useAppData } from "../state/AppData";
+import { FavouriteButton } from "../components/FavouriteButton";
 import { PlusIcon, SearchIcon } from "../components/Icons";
 import { MacroLine, Segmented, Sheet } from "../components/ui";
 import { FoodForm } from "./FoodForm";
@@ -276,6 +277,7 @@ function RecipeDetail(props: {
     <Sheet
       title={recipe.name}
       onClose={onClose}
+      headerExtra={<FavouriteButton refId={recipe.id} name={recipe.name} />}
       footer={
         <>
           {custom ? (
@@ -337,6 +339,7 @@ function FoodDetail(props: { food: Food; onClose: () => void; onLog: () => void;
     <Sheet
       title={food.name}
       onClose={onClose}
+      headerExtra={<FavouriteButton refId={food.id} name={food.name} />}
       footer={
         <>
           {custom && (

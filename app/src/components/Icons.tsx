@@ -131,3 +131,9 @@ export const ScaleIcon = (p: IconProps) => (
     <path d="M8.5 9.5a5 5 0 0 1 7 0L12 12" />
   </Svg>
 );
+/** A star: favourites (filled by CSS when it is on). */
+export const StarIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.6Z" />
+  </Svg>
+);

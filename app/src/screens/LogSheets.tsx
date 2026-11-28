@@ -6,7 +6,7 @@
  */
 import { useLiveQuery } from "dexie-react-hooks";
 import { useMemo, useState } from "react";
-import { addEntry, deleteEntry, recentRefIds, updateEntry } from "../db";
+import { addEntry, deleteEntry, favouriteIds, recentRefIds, updateEntry } from "../db";
 import {
   amountFromEntry,
   amountGrams,
@@ -14,6 +14,7 @@ import {
   defaultAmount,
   entryFields,
   GRAMS,
+  pickableId,
   pickableName,
   pickableSubtitle,
   servingStep,
@@ -25,6 +26,7 @@ import { fmtG, fmtQty } from "../lib/format";
 import { searchItems } from "../lib/search";
 import type { Food, LogEntry, Meal } from "../lib/types";
 import { useAppData } from "../state/AppData";
+import { FavouriteButton } from "../components/FavouriteButton";
 import { ChevronLeft, SearchIcon, TrashIcon } from "../components/Icons";
 import { Chips, MacroLine, NumberField, Sheet, Stepper } from "../components/ui";
 import { FoodForm } from "./FoodForm";
@@ -130,6 +132,7 @@ export function AddFoodSheet({ day, initialMeal, onClose, preselectId }: AddFood
   const [meal, setMeal] = useState<Meal>(initialMeal);
   const [creating, setCreating] = useState(false);
   const recentIds = useLiveQuery(() => recentRefIds(), [], [] as string[]);
+  const starredIds = useLiveQuery(() => favouriteIds(), [], [] as string[]);
 
   const allItems: Pickable[] = useMemo(
     () => [
@@ -158,7 +161,9 @@ export function AddFoodSheet({ day, initialMeal, onClose, preselectId }: AddFood
     return searchItems(searchable, query).map((s) => s.item);
   }, [allItems, filter, query]);
 
-  const recent = recentIds.map((id) => findPickable(catalog, id)).filter((p): p is Pickable => p !== null);
+  const inCatalog = (ids: string[]) => ids.map((id) => findPickable(catalog, id)).filter((p): p is Pickable => p !== null);
+  const favourites = inCatalog(starredIds);
+  const recent = inCatalog(recentIds.filter((id) => !starredIds.includes(id))); // a starred one is already in the list above
 
   /** Opens the amount step for an item. */
   function pick(item: Pickable) {
@@ -199,6 +204,7 @@ export function AddFoodSheet({ day, initialMeal, onClose, preselectId }: AddFood
       <Sheet
         title={pickableName(picked)}
         onClose={onClose}
+        headerExtra={<FavouriteButton refId={pickableId(picked)} name={pickableName(picked)} />}
         footer={
           <button type="button" className="btn btn-primary btn-block" onClick={add} disabled={amount.quantity <= 0}>
             Add to {mealLabel(meal).toLowerCase()}
@@ -219,7 +225,7 @@ export function AddFoodSheet({ day, initialMeal, onClose, preselectId }: AddFood
   }
 
   // Step 1: search
-  const showRecent = !query.trim() && filter === "all" && recent.length > 0;
+  const browsing = !query.trim() && filter === "all";
   return (
     <Sheet title={`Add to ${mealLabel(meal).toLowerCase()}`} onClose={onClose} tall>
       <label className="input-wrap">
@@ -249,7 +255,8 @@ export function AddFoodSheet({ day, initialMeal, onClose, preselectId }: AddFood
         ]}
         onChange={setFilter}
       />
-      {showRecent && <ItemList title="Recent" items={recent} onPick={pick} />}
+      {browsing && favourites.length > 0 && <ItemList title="Favourites" items={favourites} onPick={pick} />}
+      {browsing && recent.length > 0 && <ItemList title="Recent" items={recent} onPick={pick} />}
       <ItemList
         title={query.trim() ? `${shown.length} found` : filter === "all" ? "Everything" : undefined}
         items={shown.slice(0, query.trim() ? 50 : 200)}
