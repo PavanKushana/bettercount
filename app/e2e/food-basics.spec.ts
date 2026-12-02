@@ -4,32 +4,11 @@
  * and changing a built-in food with Reset while old days stay as they are.
  */
 import { expect, test, type Page } from "@playwright/test";
+import { pick, setUp } from "./helpers";
 
-/** Goes through the welcome steps quickly. */
-async function setUp(page: Page) {
-  await page.goto("/");
-  await page.getByRole("checkbox").check();
-  await page.getByRole("button", { name: "Start", exact: true }).click();
-  await page.getByLabel("Age", { exact: true }).fill("26");
-  await page.getByLabel("Height", { exact: true }).fill("175");
-  await page.getByLabel("Weight", { exact: true }).fill("78");
-  await page.getByRole("button", { name: "Next" }).click();
-  await page.getByRole("button", { name: "See my targets" }).click();
-  await page.getByRole("button", { name: "Start logging" }).click();
-  await expect(page.getByRole("heading", { name: "Today" })).toBeVisible();
-}
-
-/** Opens the Foods tab of the library. */
+/** Opens the food list. */
 async function openFoods(page: Page) {
-  await page.getByRole("button", { name: "Dishes", exact: true }).click();
-  await page.getByRole("radio", { name: "Foods", exact: true }).click();
-}
-
-/** Opens "add food" for a meal and picks a search result. */
-async function pick(page: Page, meal: string, query: string, name: RegExp) {
-  await page.getByRole("button", { name: `Add to ${meal}` }).click();
-  await page.getByPlaceholder(/Search: dal/).fill(query);
-  await page.getByRole("dialog").getByRole("button", { name }).first().click();
+  await page.getByRole("button", { name: "Foods", exact: true }).click();
 }
 
 test("categories and the vegetarian, vegan and no eggs filters", async ({ page }) => {
@@ -54,18 +33,15 @@ test("categories and the vegetarian, vegan and no eggs filters", async ({ page }
   await expect(page.getByRole("button", { name: /^Ghee/ })).toHaveCount(0);
   await expect(page.getByRole("button", { name: /^Tofu/ })).toBeVisible();
 
-  // Dishes follow, and so does "add food", also after a restart
-  await page.getByRole("radio", { name: "Home dishes" }).click();
-  await expect(page.getByRole("button", { name: /^Chicken curry/ })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: /^Rajma/ })).toBeVisible();
+  // "Add food" follows, also after a restart
   await page.reload();
   await page.getByRole("button", { name: "Add to lunch" }).click();
   await expect(page.getByRole("dialog").getByRole("radio", { name: "Vegan" })).toHaveAttribute("aria-checked", "true");
-  await page.getByPlaceholder(/Search: dal/).fill("chicken");
+  await page.getByPlaceholder(/Search: apple/).fill("chicken");
   await expect(page.getByText("Nothing found.")).toBeVisible();
   await expect(page.getByText(/hidden by the filter/)).toBeVisible();
-  await page.getByRole("dialog").getByRole("radio", { name: "All food" }).click();
-  await expect(page.getByRole("dialog").getByRole("button", { name: /^Chicken curry/ })).toBeVisible();
+  await page.getByRole("dialog").getByRole("radio", { name: "Any diet" }).click();
+  await expect(page.getByRole("dialog").getByRole("button", { name: /^Chicken breast, roasted/ })).toBeVisible();
 });
 
 test("eggs by piece and milk in ml", async ({ page }) => {
@@ -85,7 +61,7 @@ test("eggs by piece and milk in ml", async ({ page }) => {
   // 200 ml of milk: 200 x 1.031 g x 61 kcal per 100 g = 126 kcal
   await pick(page, "lunch", "milk", /^Milk, whole/);
   await expect(sheet.getByText("= 250 ml")).toBeVisible();
-  await sheet.getByRole("radio", { name: "Millilitres" }).click();
+  await sheet.getByRole("button", { name: "Exact amount (grams or ml)" }).click();
   await sheet.getByLabel("Amount", { exact: true }).fill("200");
   await sheet.screenshot({ path: "test-results/milk-ml.png" });
   await sheet.getByRole("button", { name: "Add to lunch" }).click();

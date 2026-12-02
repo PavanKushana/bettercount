@@ -1,0 +1,545 @@
+/*
+ * parts.css - the parts many screens share: cards, lists, notes, tables, food stacks, scales and bars.
+ */
+
+/* ---------- cards ---------- */
+.card {
+  --behind: var(--card);
+  padding: 18px;
+  border-radius: var(--r-lg);
+  background: var(--card);
+  box-shadow: 0 2px 0 var(--page), 0 6px 0 var(--edge);
+  margin-bottom: 6px;
+}
+.card.flat {
+  --behind: var(--page);
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--line);
+  margin-bottom: 0;
+}
+.sheet .card.flat {
+  background: color-mix(in srgb, var(--page-2) 60%, transparent);
+  box-shadow: none;
+}
+
+/* ---------- food stacks and nut drawings ---------- */
+.food-stack {
+  flex: none;
+}
+.food-stack path {
+  transition: transform 0.5s var(--spring);
+}
+/* the plates of a stack slide apart when its row is pointed at or pressed */
+@media (hover: hover) {
+  :is(.list-row, .entry-row, .quick-food, .idea-pair):hover .food-stack path:nth-of-type(odd) {
+    transform: translateX(-3px);
+  }
+  :is(.list-row, .entry-row, .quick-food, .idea-pair):hover .food-stack path:nth-of-type(even) {
+    transform: translateX(3px);
+  }
+}
+:is(.list-row, .entry-row, .quick-food, .idea-pair):active .food-stack path:nth-of-type(odd) {
+  transform: translateX(-4px);
+}
+:is(.list-row, .entry-row, .quick-food, .idea-pair):active .food-stack path:nth-of-type(even) {
+  transform: translateX(4px);
+}
+.nut-dot {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--page-2);
+}
+.card .nut-dot,
+.plate .nut-dot {
+  background: var(--card-2);
+}
+.nut-art {
+  flex: none;
+  overflow: visible;
+}
+
+/* ---------- lists ---------- */
+.list {
+  list-style: none;
+  padding: 0;
+}
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 64px;
+  padding: 9px 4px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.4s var(--spring);
+}
+@media (hover: hover) {
+  button.list-row:hover {
+    background: var(--shade);
+  }
+}
+button.list-row:active {
+  transform: scale(0.985);
+}
+.list > li + li {
+  border-top: 2px solid var(--line);
+}
+.list-row .title {
+  font-weight: 640;
+  overflow-wrap: anywhere;
+}
+.list-row .sub {
+  font-size: 14px;
+  color: var(--muted);
+}
+.list-row .end {
+  margin-left: auto;
+  text-align: right;
+  flex: none;
+}
+/* a stack slides together when its row scrolls into view */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .list-row .food-stack,
+    .list-row .nut-dot {
+      animation: stack-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 18%;
+    }
+  }
+}
+@keyframes stack-in {
+  from {
+    transform: translateX(-26px) scale(0.8);
+    opacity: 0.2;
+  }
+}
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--sun);
+  color: var(--on-sun);
+  font-size: 12.5px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+/* ---------- notes and tables ---------- */
+.note {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  padding: 13px 16px;
+  border-radius: var(--r-md);
+  background: var(--info-bg);
+  font-size: 15px;
+}
+.note svg {
+  flex: none;
+  margin-top: 1px;
+}
+.note.warn {
+  background: var(--warn-bg);
+}
+.note.block {
+  background: var(--block-bg);
+}
+.empty {
+  padding: 6px 2px;
+  color: var(--muted);
+}
+details summary {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 42px;
+  cursor: pointer;
+  font-weight: 650;
+  list-style: none;
+}
+details summary::-webkit-details-marker {
+  display: none;
+}
+/* three plates that slide apart when it opens */
+details summary::before {
+  content: "";
+  width: 15px;
+  height: 14px;
+  flex: none;
+  background:
+    linear-gradient(var(--ink) 0 0) var(--x1, 0) 0 / 11px 3.5px no-repeat,
+    linear-gradient(var(--ink) 0 0) var(--x2, 0) 5px / 11px 3.5px no-repeat,
+    linear-gradient(var(--ink) 0 0) var(--x1, 0) 10px / 11px 3.5px no-repeat;
+  transition: background-position 0.4s var(--spring);
+}
+details[open] > summary::before {
+  --x2: 4px;
+}
+details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size 0.4s var(--glide), content-visibility 0.4s allow-discrete;
+}
+details[open]::details-content {
+  block-size: auto;
+}
+.kv {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 7px 12px;
+  font-size: 15px;
+}
+.kv dt {
+  color: var(--ink-2);
+}
+.kv dd {
+  margin: 0;
+  font-weight: 640;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+table.data th,
+table.data td {
+  padding: 8px 4px;
+  border-bottom: 2px solid var(--line);
+  text-align: right;
+}
+table.data th:first-child,
+table.data td:first-child {
+  text-align: left;
+}
+
+/* ---------- nutrient keys are little plates ---------- */
+.macro-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.macro-line b {
+  color: var(--ink);
+}
+.key {
+  display: inline-block;
+  width: 15px;
+  height: 8px;
+  margin-right: 7px;
+  border-radius: 3px;
+  vertical-align: 0;
+}
+.key.protein { background: var(--protein); }
+.key.fiber { background: var(--fiber); }
+.key.fat { background: var(--fat); }
+.key.carbs { background: var(--carbs); }
+.key.other { background: var(--other); }
+/* a big one is a little stack of three */
+.key.big {
+  display: grid;
+  gap: 3px;
+  width: 34px;
+  height: auto;
+  margin: 0;
+  flex: none;
+  background: none;
+}
+.key.big i {
+  height: 8px;
+  border-radius: 3px;
+}
+.key.big.protein i { background: var(--protein); }
+.key.big.fiber i { background: var(--fiber); }
+.key.big.carbs i { background: var(--carbs); }
+.key.big i:nth-child(2) {
+  transform: translateX(4px);
+}
+
+/* ---------- number tiles ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.stat {
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--card);
+  box-shadow: 0 2px 0 var(--page), 0 6px 0 var(--edge);
+  margin-bottom: 6px;
+}
+.stat .label {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.stat .value {
+  font: 800 26px/1.25 var(--display);
+  font-stretch: 110%;
+  font-variant-numeric: tabular-nums;
+}
+.stat .value .small {
+  font: 500 14px var(--text);
+}
+.stat .sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- charts ---------- */
+.chart {
+  position: relative;
+}
+.chart svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.chart svg:focus-visible {
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+.chart .grid-line {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.chart .axis-label {
+  font-size: 12px;
+  font-weight: 500;
+  fill: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+.legend-dot,
+.legend-line {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--other);
+}
+.legend-line {
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--fiber);
+}
+.trend-dot {
+  fill: var(--other);
+  stroke: var(--card);
+  stroke-width: 2;
+}
+.trend-line {
+  fill: none;
+  stroke: var(--fiber);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: draw-line 1.4s var(--glide) backwards;
+}
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.trend-end {
+  fill: var(--sun);
+  stroke: var(--card);
+  stroke-width: 2.5;
+}
+.crosshair {
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+.tooltip {
+  position: absolute;
+  z-index: 5;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--page);
+  font-size: 14px;
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 10px));
+}
+.tooltip b {
+  font-size: 17px;
+}
+
+/* ---------- a result on a scale made of plates ---------- */
+.scale {
+  position: relative;
+  padding-top: 38px;
+}
+.scale.small {
+  padding-top: 0;
+}
+.scale-marker {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  transform: translateX(-50%);
+  transition: left 1s var(--spring);
+}
+.scale-marker span {
+  display: block;
+  padding: 4px 11px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--page);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.scale-bar {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 38px;
+}
+.scale.small .scale-bar {
+  height: 20px;
+}
+.scale-plate {
+  width: 6px;
+  flex: none;
+  border-radius: 2.5px;
+  transition: height 0.6s var(--spring);
+}
+.scale.small .scale-plate {
+  width: 4px;
+  border-radius: 2px;
+}
+.scale-plate.tone-low { background: var(--tone-low); }
+.scale-plate.tone-good { background: var(--tone-good); }
+.scale-plate.tone-mid { background: var(--tone-mid); }
+.scale-plate.tone-high { background: var(--tone-high); }
+.scale-plate.tone-plain { background: var(--tone-plain); }
+.scale-plate.in-band { box-shadow: 0 0 0 2px color-mix(in srgb, var(--ink) 30%, transparent); }
+.scale-pin {
+  position: absolute;
+  bottom: 0;
+  width: 9px;
+  height: 40px;
+  margin-left: -4.5px;
+  border-radius: 3px;
+  background: var(--ink);
+  box-shadow: 0 0 0 2.5px var(--page);
+  transition: left 1s var(--spring);
+}
+.card .scale-pin,
+.plate .scale-pin {
+  box-shadow: 0 0 0 2.5px var(--card);
+}
+.scale.small .scale-pin {
+  width: 6px;
+  height: 21px;
+  margin-left: -3px;
+  box-shadow: 0 0 0 2px var(--card);
+}
+.scale-labels {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 640;
+  color: var(--ink-2);
+}
+.scale-labels span {
+  flex-basis: 0;
+  min-width: 0;
+  text-align: center;
+  line-height: 1.25;
+}
+.scale-labels small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* ---------- vitamins and minerals ---------- */
+.micro-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.micro-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 15px;
+}
+.micro-name {
+  font-weight: 640;
+}
+.micro-value {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.micro-value b {
+  color: var(--ink);
+}
+.micro-status {
+  color: var(--good-text);
+  font-weight: 700;
+}
+.micro-status.over {
+  color: var(--critical);
+}
+.micro-bar {
+  margin-top: 6px;
+  height: 9px;
+  border-radius: 3px;
+  background: var(--card-2);
+  overflow: hidden;
+}
+.micro-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--ink-2);
+  animation: bar-in 0.8s var(--spring) backwards;
+}
+@keyframes bar-in {
+  from {
+    transform: translateX(-101%);
+  }
+}
+.micro-row.over .micro-bar span {
+  background: var(--critical);
+}
+.micro-sub {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}

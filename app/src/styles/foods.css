@@ -1,0 +1,416 @@
+/*
+ * foods.css - the Foods tab, a food's stack with its legend, the amount picture in the pop-ups,
+ * and the nuts and seeds screen.
+ */
+
+/* ---------- the way into nuts and seeds ---------- */
+.nut-hero {
+  --plate-edge: var(--deep-edge);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 20px 16px 18px 20px;
+  border-radius: var(--r-lg);
+  background: var(--deep);
+  color: var(--on-deep);
+  text-align: left;
+  overflow: hidden;
+}
+.nut-hero-words > span {
+  display: block;
+}
+.nut-hero .h2 {
+  font-size: 23px;
+}
+.nut-hero .small {
+  margin-top: 6px;
+  color: var(--on-deep-2);
+}
+.nut-hero-words > .nut-hero-go {
+  display: inline-block;
+  margin-top: 13px;
+  padding: 7px 14px;
+  border-radius: var(--r-sm);
+  background: var(--sun);
+  color: var(--on-sun);
+  font-weight: 700;
+}
+.nuts-hero {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  flex: none;
+}
+.nuts-hero-row {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 1px;
+  padding-bottom: 8px;
+}
+.nuts-hero-row .nut-art {
+  width: 33px;
+  height: 33px;
+  transition: transform 0.5s var(--spring);
+}
+/* the plate they stand on */
+.nuts-hero-row i {
+  position: absolute;
+  left: -7px;
+  right: -7px;
+  bottom: 0;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--deep-2);
+}
+@media (hover: hover) {
+  .nut-hero:hover .nut-art {
+    transform: translateY(-5px) rotate(8deg);
+  }
+  .nut-hero:hover .nut-art:nth-child(even) {
+    transform: translateY(-8px) rotate(-10deg);
+  }
+}
+.nut-hero:active .nut-art {
+  transform: translateY(-9px) rotate(-8deg);
+}
+.nut-hero:active .nut-art:nth-child(even) {
+  transform: translateY(-5px) rotate(10deg);
+}
+
+/* ---------- a food ---------- */
+.food-mix {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 0 0 6px;
+  padding: 18px;
+  border-radius: var(--r-lg);
+  background: var(--card);
+  box-shadow: 0 2px 0 var(--page), 0 6px 0 var(--edge);
+}
+.food-mix-picture {
+  position: relative;
+  flex: none;
+}
+.food-mix-picture > .food-stack path {
+  animation: plate-in 0.7s var(--spring) backwards;
+}
+.food-mix-picture > .food-stack path:nth-of-type(even) {
+  --dx: 30px;
+  animation-delay: 90ms;
+}
+.food-mix-nut {
+  position: absolute;
+  right: -10px;
+  bottom: -8px;
+}
+.food-mix-nut:not(:has(.nut-dot)) {
+  display: none;
+}
+.food-mix-nut .nut-dot {
+  background: var(--page);
+  box-shadow: 0 0 0 4px var(--card);
+}
+.food-mix-list {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* ---------- how much: the picture grows with the amount ---------- */
+.amount-stage {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 18px;
+  border-radius: var(--r-lg);
+  background: var(--card);
+  box-shadow: 0 2px 0 var(--page), 0 6px 0 var(--edge);
+  margin-bottom: 6px;
+}
+.amount-picture {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 96px;
+  height: 96px;
+}
+.amount-picture > * {
+  transform: scale(var(--grown));
+  transition: transform 0.6s var(--spring);
+}
+.amount-picture .nut-dot {
+  background: var(--card-2);
+}
+.amount-number {
+  font-size: 40px;
+}
+.amount-words {
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+/* ---------- nuts and seeds ---------- */
+.nut-plate {
+  width: 100%;
+  aspect-ratio: 1.08;
+  max-height: 460px;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.nuts-hint {
+  margin-top: -6px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.nuts-shelf {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  margin-inline: -18px;
+  padding: 3px 18px 8px;
+}
+.nuts-shelf::-webkit-scrollbar {
+  display: none;
+}
+.shelf-nut {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 5px;
+  flex: none;
+  width: 84px;
+  padding: 11px 6px 9px;
+  border: none;
+  border-radius: var(--r-md);
+  background: var(--card);
+  box-shadow: 0 2px 0 var(--page), 0 5px 0 var(--edge);
+  font-size: 13px;
+  font-weight: 620;
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+  scroll-snap-align: center;
+  transition: transform 0.4s var(--spring), box-shadow 0.4s var(--spring), background 0.25s, color 0.25s;
+}
+.shelf-nut svg {
+  transition: transform 0.6s var(--spring);
+}
+@media (hover: hover) {
+  .shelf-nut:hover svg {
+    transform: translateY(-4px) rotate(-12deg);
+  }
+}
+.shelf-nut:active,
+.shelf-nut[aria-checked="true"] {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--page), 0 2px 0 var(--primary-edge);
+}
+.shelf-nut[aria-checked="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.shelf-nut[aria-checked="true"] svg {
+  transform: scale(1.14);
+}
+.nuts-title {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.nuts-amount {
+  text-align: right;
+  flex: none;
+}
+.nuts-kcal {
+  font-size: 36px;
+}
+.measure-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 8px;
+}
+.measure {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 10px 4px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: var(--card);
+  box-shadow: 0 2px 0 var(--page), 0 5px 0 var(--edge);
+  margin-bottom: 5px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+  cursor: pointer;
+  transition: transform 0.4s var(--spring), box-shadow 0.4s var(--spring), background 0.25s, color 0.25s;
+}
+.measure small {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.measure:active,
+.measure[aria-checked="true"] {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--page), 0 2px 0 var(--primary-edge);
+}
+.measure[aria-checked="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.measure[aria-checked="true"] small {
+  color: color-mix(in srgb, var(--on-primary) 80%, transparent);
+}
+.nut-numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 10px;
+}
+.nut-number {
+  padding: 12px 13px 10px;
+  border-radius: var(--r-md);
+  background: var(--card);
+  box-shadow: 0 2px 0 var(--page), 0 5px 0 var(--edge);
+  margin-bottom: 5px;
+}
+.nut-number .value {
+  white-space: nowrap;
+  font: 800 21px/1.2 var(--display);
+  font-stretch: 104%;
+  font-variant-numeric: tabular-nums;
+}
+.nut-number .value small {
+  font: 600 14px var(--text);
+}
+.nut-number .label {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+/* the ranking: rows glide to their new place */
+.rank-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.rank-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 11px;
+  width: 100%;
+  min-height: 48px;
+  padding: 5px 8px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .rank-row:hover {
+    background: var(--shade);
+  }
+}
+.rank-row[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--sun) 34%, transparent);
+}
+.rank-name {
+  font-size: 15px;
+  font-weight: 620;
+  line-height: 1.2;
+}
+.rank-value {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.rank-bar {
+  grid-column: 2 / -1;
+  height: 8px;
+  margin-top: 4px;
+  border-radius: 3px;
+  background: var(--card-2);
+  overflow: hidden;
+}
+.rank-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--fiber);
+  transition: width 0.7s var(--spring);
+}
+.rank-row[aria-pressed="true"] .rank-bar i {
+  background: var(--protein);
+}
+.know-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.know-list li {
+  padding: 13px 16px;
+  border-radius: var(--r-md);
+  background: var(--info-bg);
+  font-size: 15px;
+}
+@media (min-width: 1000px) {
+  .screen.nuts {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+    gap: 18px 36px;
+    align-items: start;
+  }
+  .screen.nuts > .screen-header,
+  .screen.nuts > .nuts-pick {
+    grid-column: 1 / -1;
+  }
+  .nuts-left {
+    position: sticky;
+    top: 24px;
+  }
+  .foods-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+.nuts-left,
+.nuts-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.nuts-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.foods-grid {
+  display: grid;
+  gap: 18px;
+}
+.foods-grid > section {
+  scroll-margin-top: 20px;
+}

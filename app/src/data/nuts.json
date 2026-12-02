@@ -1,0 +1,868 @@
+[
+ {
+  "art": "chia",
+  "name": "Chia seeds",
+  "group": "seeds",
+  "variants": [
+   {
+    "label": "Dried",
+    "foodId": "usda-170554",
+    "tsp": 3.5,
+    "tbsp": 10.5,
+    "spoonFrom": "fndds",
+    "extras": {
+     "magnesium": 335,
+     "zinc": 4.6,
+     "vitE": 0.5,
+     "omega3": 17.83
+    }
+   }
+  ]
+ },
+ {
+  "art": "almond",
+  "name": "Almonds",
+  "group": "nuts",
+  "variants": [
+   {
+    "label": "Raw",
+    "foodId": "usda-170567",
+    "tsp": 3.0,
+    "tbsp": 8.9,
+    "spoonFrom": "usda",
+    "piece": {
+     "one": "almond",
+     "many": "almonds",
+     "grams": 1.2
+    },
+    "extras": {
+     "magnesium": 270,
+     "zinc": 3.1,
+     "vitE": 25.6,
+     "omega3": 0.0
+    }
+   },
+   {
+    "label": "Roasted",
+    "foodId": "usda-170158",
+    "tsp": 2.9,
+    "tbsp": 8.6,
+    "spoonFrom": "usda",
+    "piece": {
+     "one": "almond",
+     "many": "almonds",
+     "grams": 1.29
+    },
+    "extras": {
+     "magnesium": 279,
+     "zinc": 3.3,
+     "vitE": 23.9,
+     "omega3": 0.01
+    }
+   }
+  ]
+ },
+ {
+  "art": "cashew",
+  "name": "Cashews",
+  "group": "nuts",
+  "variants": [
+   {
+    "label": "Raw",
+    "foodId": "usda-170162",
+    "tsp": 2.9,
+    "tbsp": 8.6,
+    "spoonFrom": "twin",
+    "extras": {
+     "magnesium": 292,
+     "zinc": 5.8,
+     "vitE": 0.9,
+     "omega3": 0.06
+    },
+    "omega3All": true
+   },
+   {
+    "label": "Roasted",
+    "foodId": "usda-170571",
+    "tsp": 2.9,
+    "tbsp": 8.6,
+    "spoonFrom": "usda",
+    "extras": {
+     "magnesium": 260,
+     "zinc": 5.6,
+     "vitE": 0.9,
+     "omega3": 0.16
+    },
+    "omega3All": true
+   }
+  ]
+ },
+ {
+  "art": "pumpkin",
+  "name": "Pumpkin seeds",
+  "group": "seeds",
+  "variants": [
+   {
+    "label": "Dried",
+    "foodId": "usda-170556",
+    "tsp": 2.7,
+    "tbsp": 8.1,
+    "spoonFrom": "usda",
+    "extras": {
+     "magnesium": 592,
+     "zinc": 7.8,
+     "vitE": 2.2,
+     "omega3": 0.12
+    }
+   },
+   {
+    "label": "Roasted",
+    "foodId": "usda-170557",
+    "tsp": 2.5,
+    "tbsp": 7.4,
+    "spoonFrom": "usda",
+    "extras": {
+     "magnesium": 550,
+     "zinc": 7.6,
+     "vitE": 0.6,
+     "omega3": 0.11
+    }
+   }
+  ]
+ },
+ {
+  "art": "sunflower",
+  "name": "Sunflower seeds",
+  "group": "seeds",
+  "variants": [
+   {
+    "label": "Dried",
+    "foodId": "usda-170562",
+    "tsp": 2.9,
+    "tbsp": 8.8,
+    "spoonFrom": "usda",
+    "extras": {
+     "magnesium": 325,
+     "zinc": 5.0,
+     "vitE": 35.2,
+     "omega3": 0.06
+    },
+    "omega3All": true
+   },
+   {
+    "label": "Roasted",
+    "foodId": "usda-170563",
+    "tsp": 2.7,
+    "tbsp": 8.0,
+    "spoonFrom": "usda",
+    "extras": {
+     "magnesium": 129,
+     "zinc": 5.3,
+     "vitE": 26.1,
+     "omega3": 0.07
+    },
+    "omega3All": true
+   }
+  ]
+ },
+ {
+  "art": "flax",
+  "name": "Flax seeds",
+  "group": "seeds",
+  "variants": [
+   {
+    "label": "Whole",
+    "foodId": "usda-169414",
+    "tsp": 3.4,
+    "tbsp": 10.3,
+    "spoonFrom": "usda",
+    "extras": {
+     "magnesium": 392,
+     "zinc": 4.3,
+     "vitE": 0.3,
+     "omega3": 22.81
+    },
+    "omega3All": true
+   },
+   {
+    "label": "Ground",
+    "foodId": "usda-169414",
+    "tsp": 2.5,
+    "tbsp": 7.0,
+    "spoonFrom": "usda",
+    "extras": {
+     "magnesium": 392,
+     "zinc": 4.3,
+     "vitE": 0.3,
+     "omega3": 22.81
+    },
+    "omega3All": true
+   }
+  ]
+ },
+ {
+  "art": "walnut",
+  "name": "Walnuts",
+  "group": "nuts",
+  "variants": [
+   {
+    "label": "Dried",
+    "foodId": "usda-170187",
+    "tsp": 2.4,
+    "tbsp": 7.3,
+    "spoonFrom": "usda",
+    "piece": {
+     "one": "half",
+     "many": "halves",
+     "grams": 2.02
+    },
+    "extras": {
+     "magnesium": 158,
+     "zinc": 3.1,
+     "vitE": 0.7,
+     "omega3": 9.08
+    },
+    "omega3All": true
+   }
+  ]
+ },
+ {
+  "art": "sesame",
+  "name": "Sesame seeds",
+  "group": "seeds",
+  "variants": [
+   {
+    "label": "Whole",
+    "foodId": "usda-170150",
+    "tsp": 3.0,
+    "tbsp": 9.0,
+    "spoonFrom": "usda",
+    "extras": {
+     "magnesium": 351,
+     "zinc": 7.8,
+     "vitE": 0.2,
+     "omega3": 0.38
+    },
+    "omega3All": true
+   },
+   {
+    "label": "Hulled",
+    "foodId": "usda-169412",
+    "tsp": 2.7,
+    "tbsp": 8.0,
+    "spoonFrom": "usda",
+    "extras": {
+     "magnesium": 345,
+     "zinc": 6.7,
+     "vitE": 1.7,
+     "omega3": 0.26
+    },
+    "omega3All": true
+   }
+  ]
+ },
+ {
+  "art": "pistachio",
+  "name": "Pistachios",
+  "group": "nuts",
+  "variants": [
+   {
+    "label": "Raw",
+    "foodId": "usda-170184",
+    "tsp": 2.6,
+    "tbsp": 7.7,
+    "spoonFrom": "usda",
+    "piece": {
+     "one": "kernel",
+     "many": "kernels",
+     "grams": 0.58
+    },
+    "extras": {
+     "magnesium": 121,
+     "zinc": 2.2,
+     "vitE": 2.9,
+     "omega3": 0.29
+    },
+    "omega3All": true
+   },
+   {
+    "label": "Roasted",
+    "foodId": "usda-170185",
+    "tsp": 2.6,
+    "tbsp": 7.7,
+    "spoonFrom": "usda",
+    "piece": {
+     "one": "kernel",
+     "many": "kernels",
+     "grams": 0.58
+    },
+    "extras": {
+     "magnesium": 109,
+     "zinc": 2.3,
+     "vitE": 2.2,
+     "omega3": 0.21
+    }
+   }
+  ]
+ },
+ {
+  "art": "hemp",
+  "name": "Hemp seeds",
+  "group": "seeds",
+  "variants": [
+   {
+    "label": "Hulled",
+    "foodId": "usda-170148",
+    "tsp": 3.3,
+    "tbsp": 10.0,
+    "spoonFrom": "usda",
+    "extras": {
+     "magnesium": 700,
+     "zinc": 9.9,
+     "vitE": 0.8,
+     "omega3": 8.68
+    }
+   }
+  ]
+ },
+ {
+  "art": "hazelnut",
+  "name": "Hazelnuts",
+  "group": "nuts",
+  "variants": [
+   {
+    "label": "Raw",
+    "foodId": "usda-170581",
+    "tsp": 2.4,
+    "tbsp": 7.2,
+    "spoonFrom": "usda",
+    "piece": {
+     "one": "nut",
+     "many": "nuts",
+     "grams": 1.4
+    },
+    "extras": {
+     "magnesium": 163,
+     "zinc": 2.5,
+     "vitE": 15.0,
+     "omega3": 0.09
+    },
+    "omega3All": true
+   }
+  ]
+ },
+ {
+  "art": "peanut",
+  "name": "Peanuts",
+  "group": "nuts",
+  "variants": [
+   {
+    "label": "Raw",
+    "foodId": "usda-172430",
+    "tsp": 3.0,
+    "tbsp": 9.1,
+    "spoonFrom": "usda",
+    "extras": {
+     "magnesium": 168,
+     "zinc": 3.3,
+     "vitE": 8.3,
+     "omega3": 0.0
+    },
+    "omega3All": true
+   },
+   {
+    "label": "Roasted",
+    "foodId": "usda-173806",
+    "tsp": 3.0,
+    "tbsp": 9.1,
+    "spoonFrom": "usda",
+    "piece": {
+     "one": "peanut",
+     "many": "peanuts",
+     "grams": 1.0
+    },
+    "extras": {
+     "magnesium": 178,
+     "zinc": 2.8,
+     "vitE": 4.9,
+     "omega3": 0.03
+    }
+   }
+  ]
+ },
+ {
+  "art": "poppy",
+  "name": "Poppy seeds",
+  "group": "seeds",
+  "variants": [
+   {
+    "label": "Dried",
+    "foodId": "usda-171330",
+    "tsp": 2.8,
+    "tbsp": 8.8,
+    "spoonFrom": "usda",
+    "extras": {
+     "magnesium": 347,
+     "zinc": 7.9,
+     "vitE": 1.8,
+     "omega3": 0.27
+    }
+   }
+  ]
+ },
+ {
+  "art": "pecan",
+  "name": "Pecans",
+  "group": "nuts",
+  "variants": [
+   {
+    "label": "Raw",
+    "foodId": "usda-170182",
+    "tsp": 2.3,
+    "tbsp": 6.8,
+    "spoonFrom": "usda",
+    "piece": {
+     "one": "half",
+     "many": "halves",
+     "grams": 1.49
+    },
+    "extras": {
+     "magnesium": 121,
+     "zinc": 4.5,
+     "vitE": 1.4,
+     "omega3": 0.99
+    },
+    "omega3All": true
+   }
+  ]
+ },
+ {
+  "art": "brazil",
+  "name": "Brazil nuts",
+  "group": "nuts",
+  "variants": [
+   {
+    "label": "Dried",
+    "foodId": "usda-170569",
+    "tsp": 2.8,
+    "tbsp": 8.3,
+    "spoonFrom": "usda",
+    "piece": {
+     "one": "nut",
+     "many": "nuts",
+     "grams": 5.0
+    },
+    "extras": {
+     "magnesium": 376,
+     "zinc": 4.1,
+     "vitE": 5.7,
+     "omega3": 0.02
+    }
+   }
+  ]
+ },
+ {
+  "art": "macadamia",
+  "name": "Macadamia nuts",
+  "group": "nuts",
+  "variants": [
+   {
+    "label": "Raw",
+    "foodId": "usda-170178",
+    "tsp": 2.8,
+    "tbsp": 8.4,
+    "spoonFrom": "usda",
+    "piece": {
+     "one": "nut",
+     "many": "nuts",
+     "grams": 2.58
+    },
+    "extras": {
+     "magnesium": 130,
+     "zinc": 1.3,
+     "vitE": 0.5,
+     "omega3": 0.21
+    },
+    "omega3All": true
+   }
+  ]
+ },
+ {
+  "art": "pine",
+  "name": "Pine nuts",
+  "group": "nuts",
+  "variants": [
+   {
+    "label": "Dried",
+    "foodId": "usda-170591",
+    "tsp": 2.8,
+    "tbsp": 8.4,
+    "spoonFrom": "usda",
+    "piece": {
+     "one": "nut",
+     "many": "nuts",
+     "grams": 0.17
+    },
+    "extras": {
+     "magnesium": 251,
+     "zinc": 6.5,
+     "vitE": 9.3,
+     "omega3": 0.11
+    }
+   }
+  ]
+ },
+ {
+  "art": "watermelon",
+  "name": "Watermelon seeds",
+  "group": "seeds",
+  "variants": [
+   {
+    "label": "Shelled",
+    "foodId": "usda-169407",
+    "tsp": 2.2,
+    "tbsp": 6.8,
+    "spoonFrom": "usda",
+    "extras": {
+     "magnesium": 515,
+     "zinc": 10.2,
+     "vitE": null,
+     "omega3": null
+    }
+   }
+  ]
+ },
+ {
+  "art": "lotus",
+  "name": "Lotus seeds",
+  "group": "seeds",
+  "variants": [
+   {
+    "label": "Dried",
+    "foodId": "usda-170149",
+    "tsp": 0.7,
+    "tbsp": 2.0,
+    "spoonFrom": "usda",
+    "piece": {
+     "one": "seed",
+     "many": "seeds",
+     "grams": 0.68
+    },
+    "extras": {
+     "magnesium": 210,
+     "zinc": 1.1,
+     "vitE": null,
+     "omega3": 0.1
+    },
+    "omega3All": true
+   }
+  ]
+ },
+ {
+  "art": "chestnut",
+  "name": "Chestnuts",
+  "group": "nuts",
+  "variants": [
+   {
+    "label": "Roasted",
+    "foodId": "usda-170190",
+    "tsp": 3.0,
+    "tbsp": 8.9,
+    "spoonFrom": "usda",
+    "piece": {
+     "one": "chestnut",
+     "many": "chestnuts",
+     "grams": 8.4
+    },
+    "extras": {
+     "magnesium": 33,
+     "zinc": 0.6,
+     "vitE": 0.5,
+     "omega3": 0.09
+    },
+    "omega3All": true
+   }
+  ]
+ },
+ {
+  "art": "coconut",
+  "name": "Coconut",
+  "group": "nuts",
+  "variants": [
+   {
+    "label": "Fresh",
+    "foodId": "usda-170169",
+    "tsp": 1.7,
+    "tbsp": 5.0,
+    "spoonFrom": "usda",
+    "extras": {
+     "magnesium": 32,
+     "zinc": 1.1,
+     "vitE": 0.2,
+     "omega3": 0.0
+    },
+    "omega3All": true
+   },
+   {
+    "label": "Desiccated",
+    "foodId": "usda-170170",
+    "tsp": 1.7,
+    "tbsp": 5.0,
+    "spoonFrom": "own",
+    "extras": {
+     "magnesium": 90,
+     "zinc": 2.0,
+     "vitE": 0.4,
+     "omega3": 0.0
+    },
+    "omega3All": true
+   }
+  ]
+ },
+ {
+  "art": "mixed",
+  "name": "Mixed nuts",
+  "group": "nuts",
+  "variants": [
+   {
+    "label": "Roasted, with peanuts",
+    "foodId": "usda-170585",
+    "tsp": 2.7,
+    "tbsp": 8.2,
+    "spoonFrom": "usda",
+    "extras": {
+     "magnesium": 227,
+     "zinc": 4.1,
+     "vitE": 6.1,
+     "omega3": 0.08
+    }
+   }
+  ]
+ },
+ {
+  "art": "peanutbutter",
+  "name": "Peanut butter",
+  "group": "butters",
+  "variants": [
+   {
+    "label": "Smooth",
+    "foodId": "usda-172470",
+    "tsp": 5.3,
+    "tbsp": 16.0,
+    "spoonFrom": "usda",
+    "extras": {
+     "magnesium": 168,
+     "zinc": 2.5,
+     "vitE": 9.1,
+     "omega3": 0.03
+    }
+   }
+  ]
+ },
+ {
+  "art": "almondbutter",
+  "name": "Almond butter",
+  "group": "butters",
+  "variants": [
+   {
+    "label": "Plain",
+    "foodId": "usda-168588",
+    "tsp": 5.3,
+    "tbsp": 16.0,
+    "spoonFrom": "usda",
+    "extras": {
+     "magnesium": 279,
+     "zinc": 3.3,
+     "vitE": 24.2,
+     "omega3": 0.01
+    },
+    "omega3All": true
+   }
+  ]
+ },
+ {
+  "art": "cashewbutter",
+  "name": "Cashew butter",
+  "group": "butters",
+  "variants": [
+   {
+    "label": "Plain",
+    "foodId": "usda-170163",
+    "tsp": 5.3,
+    "tbsp": 16.0,
+    "spoonFrom": "usda",
+    "extras": {
+     "magnesium": 258,
+     "zinc": 5.2,
+     "vitE": null,
+     "omega3": 0.17
+    },
+    "omega3All": true
+   }
+  ]
+ },
+ {
+  "art": "sunflowerbutter",
+  "name": "Sunflower seed butter",
+  "group": "butters",
+  "variants": [
+   {
+    "label": "Plain",
+    "foodId": "usda-170155",
+    "tsp": 5.3,
+    "tbsp": 16.0,
+    "spoonFrom": "usda",
+    "extras": {
+     "magnesium": 311,
+     "zinc": 4.9,
+     "vitE": 22.9,
+     "omega3": 0.05
+    }
+   }
+  ]
+ },
+ {
+  "art": "tahini",
+  "name": "Tahini",
+  "group": "butters",
+  "variants": [
+   {
+    "label": "Roasted sesame",
+    "foodId": "usda-170189",
+    "tsp": 5.0,
+    "tbsp": 15.0,
+    "spoonFrom": "usda",
+    "extras": {
+     "magnesium": 95,
+     "zinc": 4.6,
+     "vitE": 0.2,
+     "omega3": 0.41
+    },
+    "omega3All": true
+   }
+  ]
+ },
+ {
+  "art": "cumin",
+  "name": "Cumin (jeera)",
+  "group": "spices",
+  "variants": [
+   {
+    "label": "Seeds",
+    "foodId": "usda-170923",
+    "tsp": 2.1,
+    "tbsp": 6.0,
+    "spoonFrom": "usda",
+    "extras": {
+     "magnesium": 366,
+     "zinc": 4.8,
+     "vitE": 3.3,
+     "omega3": 0.18
+    },
+    "omega3All": true
+   }
+  ]
+ },
+ {
+  "art": "fennel",
+  "name": "Fennel (saunf)",
+  "group": "spices",
+  "variants": [
+   {
+    "label": "Seeds",
+    "foodId": "usda-171323",
+    "tsp": 2.0,
+    "tbsp": 5.8,
+    "spoonFrom": "usda",
+    "extras": {
+     "magnesium": 385,
+     "zinc": 3.7,
+     "vitE": null,
+     "omega3": null
+    }
+   }
+  ]
+ },
+ {
+  "art": "fenugreek",
+  "name": "Fenugreek (methi)",
+  "group": "spices",
+  "variants": [
+   {
+    "label": "Seeds",
+    "foodId": "usda-171324",
+    "tsp": 3.7,
+    "tbsp": 11.1,
+    "spoonFrom": "usda",
+    "extras": {
+     "magnesium": 191,
+     "zinc": 2.5,
+     "vitE": null,
+     "omega3": null
+    }
+   }
+  ]
+ },
+ {
+  "art": "coriander",
+  "name": "Coriander (dhania)",
+  "group": "spices",
+  "variants": [
+   {
+    "label": "Seeds",
+    "foodId": "usda-170922",
+    "tsp": 1.8,
+    "tbsp": 5.0,
+    "spoonFrom": "usda",
+    "extras": {
+     "magnesium": 330,
+     "zinc": 4.7,
+     "vitE": null,
+     "omega3": null
+    }
+   }
+  ]
+ },
+ {
+  "art": "mustard",
+  "name": "Mustard (rai)",
+  "group": "spices",
+  "variants": [
+   {
+    "label": "Ground",
+    "foodId": "usda-170929",
+    "tsp": 2.0,
+    "tbsp": 6.3,
+    "spoonFrom": "usda",
+    "extras": {
+     "magnesium": 370,
+     "zinc": 6.1,
+     "vitE": 5.1,
+     "omega3": 3.79
+    },
+    "omega3All": true
+   }
+  ]
+ },
+ {
+  "art": "caraway",
+  "name": "Caraway",
+  "group": "spices",
+  "variants": [
+   {
+    "label": "Seeds",
+    "foodId": "usda-170918",
+    "tsp": 2.1,
+    "tbsp": 6.7,
+    "spoonFrom": "usda",
+    "extras": {
+     "magnesium": 258,
+     "zinc": 5.5,
+     "vitE": 2.5,
+     "omega3": 0.15
+    },
+    "omega3All": true
+   }
+  ]
+ }
+]

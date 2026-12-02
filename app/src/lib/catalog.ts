@@ -38,9 +38,9 @@ export interface RecipeWithNutrition extends Recipe {
 /** Everything in one object, built once per change of your own foods/dishes. */
 export interface Catalog {
   foods: Food[]; // what the lists and the search show: without retired foods
-  recipes: RecipeWithNutrition[];
+  recipes: RecipeWithNutrition[]; // your own dishes (the built-in home dishes are hidden for now)
   foodsById: Map<string, Food>; // all of them, so a dish with a retired food still works
-  recipesById: Map<string, RecipeWithNutrition>;
+  recipesById: Map<string, RecipeWithNutrition>; // all of them, so old days, favourites and saved meals still find a hidden dish
 }
 
 /** Joins built-in and custom items, puts your changes on top and works out every dish's nutrition and diet. */
@@ -55,10 +55,11 @@ export function buildCatalog(customFoods: Food[], customRecipes: Recipe[], edits
   ];
   const foods = all.filter((f) => !f.retired);
   const foodsById = new Map(all.map((f) => [f.id, f]));
-  const recipes = [...BUILTIN_RECIPES, ...customRecipes].map((r) => {
+  const allRecipes = [...BUILTIN_RECIPES, ...customRecipes].map((r) => {
     const { perServing, missingFoodIds } = recipeNutrition(r, foodsById);
     return { ...r, perServing, missingFoodIds, diet: dishDiet(r, foodsById) };
   });
-  const recipesById = new Map(recipes.map((r) => [r.id, r]));
+  const recipesById = new Map(allRecipes.map((r) => [r.id, r]));
+  const recipes = allRecipes.filter((r) => isCustomId(r.id));
   return { foods, recipes, foodsById, recipesById };
 }

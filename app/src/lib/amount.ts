@@ -176,3 +176,12 @@ export function foodSubtitle(food: Food): string {
   const brand = food.brand ? `${food.brand} · ` : "";
   return `${brand}100 ${unit} · ${Math.round(n.kcal)} kcal · ${fmtG(n.protein)} ${text.proteinWord}`;
 }
+
+/** The short line in "add food": one normal portion and what it has: "1 bowl (150 g) · 195 kcal · 4 g protein". */
+export function portionSubtitle(item: Pickable): string {
+  if (item.kind === "recipe" || item.food.portions.length === 0) return pickableSubtitle(item);
+  const amount = defaultAmount(item);
+  const n = amountNutrients(item, amount);
+  const brand = item.food.brand ? `${item.food.brand} · ` : "";
+  return `${brand}${amountLabel(item, amount)} · ${Math.round(n.kcal)} kcal · ${fmtG(n.protein)} ${text.proteinWord}`;
+}

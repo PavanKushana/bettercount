@@ -1,138 +1,111 @@
 /*
- * tokens.css - the design "tokens": every colour, font and size used in the app, as CSS variables.
- * Components never write a colour directly; they use these names. Light and dark mode only swap values here.
+ * tokens.css - the design "tokens": every colour, shape, font and movement used in the app, as CSS variables.
+ * The other style files never write a colour directly; they use these names.
+ * light-dark(a, b) is a in light mode and b in dark mode, so every colour has one line for both.
  *
- * The idea: Gramometer is a measuring instrument. Light mode is a printed instrument face (warm white,
- * ink black ticks), dark mode is a night panel (graphite, bright markings). The needle tip and the hub
- * use one signal colour. The four nutrients keep their own colours on the meters:
- *   protein = yellow, fibre = green, fat = red, carbs = violet.
- * The four nutrient colours passed a colour-blind check (every meter also has its name written next to it).
+ * The idea: a body made of 100 slices that stands in the light of its day.
+ *   slices  = calories (one slice is 1% of the day, its colour says which nutrient it comes from)
+ *   arms    = the two goals: fibre lifts the left one, protein the right one
+ *   ground  = the light of the hour: the whole app is tinted by --daylight, which Stage.tsx sets
+ *   plates  = everything to press is a thin plate with a second one under it; pressing closes the gap
+ * Colour is never the only signal: the name and the number always stand next to it.
+ *
+ * The nutrient colours were checked for colour blindness (every pair, protan and deutan) on every ground of the day.
  */
 
+@font-face {
+  font-family: "Anybody";
+  src: url("@fontsource-variable/anybody/files/anybody-latin-standard-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk Variable";
+  src: url("@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  color-scheme: light;
-  --font-ui: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Bricolage Grotesque Variable", var(--font-ui);
-  --font-num: "JetBrains Mono Variable", ui-monospace, "Cascadia Mono", Consolas, monospace; /* readouts */
+  color-scheme: light dark; /* follows the phone, unless the person picked one in Me > Appearance */
 
-  --bg: #f2f1ed; /* page: instrument face */
-  --surface: #fcfbf8; /* cards */
-  --surface-2: #e7e5df; /* inputs, chips, meter tracks */
-  --ink: #15171a; /* main text */
-  --ink-2: #464a50; /* secondary text */
-  --muted: #6e737a; /* hints, axis labels */
-  --line: rgba(21, 23, 26, 0.12); /* hairlines */
-  --line-strong: rgba(21, 23, 26, 0.24);
-  --focus: #2a78d6;
+  /* ---------- type: a wide, sporty one for names and numbers, a calm one for text ---------- */
+  --text: "Hanken Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Anybody", "Arial Black", system-ui, sans-serif;
 
-  /* the dial */
-  --dial-track: rgba(21, 23, 26, 0.09); /* the empty band */
-  --tick: #15171a;
-  --tick-minor: rgba(21, 23, 26, 0.42);
-  --needle: #15171a;
-  --signal: #e8501a; /* needle tip and hub: instrument orange */
-  --kcal: #15171a; /* calories eaten, up to the target */
-  --redline: rgba(208, 59, 59, 0.16); /* the zone past the target */
+  /* ---------- surfaces and ink ---------- */
+  --daylight: #b5e7f5; /* changes with the hour, see figure/light.ts */
+  --page: light-dark(var(--daylight), #0d231c); /* the dark one is NIGHT in figure/light.ts */
+  --page-2: light-dark(color-mix(in oklab, var(--daylight) 86%, #10281f), #1a3a30); /* tracks on the page */
+  --card: light-dark(color-mix(in oklab, #ffffff 76%, var(--daylight)), #18382e);
+  --card-2: light-dark(color-mix(in oklab, #ffffff 34%, var(--daylight)), #224a3e); /* fields and fills on a card */
+  --edge: light-dark(color-mix(in oklab, var(--daylight) 70%, #10281f), #2f6150); /* the plate under a plate */
+  --off: light-dark(color-mix(in oklab, var(--daylight) 80%, #10281f), #2a5144); /* a plate that is not filled */
+  --ink: light-dark(#10281f, #f3f1e2);
+  --ink-2: light-dark(color-mix(in oklab, #10281f 86%, var(--daylight)), #d4dccf);
+  --muted: light-dark(color-mix(in oklab, #10281f 80%, var(--daylight)), #b6c6bb);
+  --line: light-dark(rgba(16, 40, 31, 0.13), rgba(243, 241, 226, 0.14));
+  --line-strong: light-dark(rgba(16, 40, 31, 0.34), rgba(243, 241, 226, 0.36));
+  --shade: light-dark(rgba(16, 40, 31, 0.08), rgba(0, 0, 0, 0.28));
+  --focus: var(--ink);
+  --behind: var(--page); /* what is seen through the gap of a plate; cards set it to their own colour */
 
-  /* the metal rim, the light on the glass, and the drinks */
-  --rim-1: #565b61;
-  --rim-2: #d9dcdf;
-  --rim-3: #2c3035;
-  --glare: rgba(255, 255, 255, 0.5);
-  --glare-soft: rgba(255, 255, 255, 0.22);
-  --water: #2f86c9;
+  --primary: light-dark(#10281f, #f3f1e2); /* buttons, chosen things */
+  --on-primary: light-dark(#f6f5ea, #10281f);
+  --primary-edge: light-dark(color-mix(in oklab, #10281f 62%, var(--daylight)), #8fa89c);
+  --sun: light-dark(#ff8a1f, #f0ead0); /* the one bright accent: the plus button, the open tab, stars. At night the moon */
+  --on-sun: #10281f;
+  --sun-edge: light-dark(#c35f07, #b5ab85);
+  --deep: light-dark(#10281f, #1f483b); /* the dark cards and the tab bar */
+  --deep-2: light-dark(#1f4536, #2c5a4b);
+  --deep-edge: light-dark(color-mix(in oklab, #10281f 62%, var(--daylight)), #143127);
+  --on-deep: #f7f5ea;
+  --on-deep-2: #c6d4ca;
 
-  /* the four nutrients (categorical, fixed order: protein, fibre, fat, carbs) */
-  --protein: #eda100;
-  --fiber: #1baf7a;
-  --fat: #e34948;
-  --carbs: #6250d6;
+  /* ---------- nutrients ---------- */
+  --protein: light-dark(#a8165a, #d8206f);
+  --fiber: light-dark(#1f9b6c, #26b780);
+  --carbs: light-dark(#1f6fd0, #2f9ae0);
+  --fat: light-dark(#e0a21f, #cf8a10);
+  --other: light-dark(#8d8a80, #8fa39b);
+  --plaster: light-dark(#fdfdf8, #557f70); /* a slice without colour */
+  --water: light-dark(#2388c9, #57b4ea);
 
-  /* status: always shown with an icon and words, never colour alone */
-  --good-text: #006300;
-  --status-good: #0ca30c;
-  --status-warning: #fab219;
-  --serious: #ec835a;
-  --critical: #d03b3b;
-  --warn-bg: #fdf1dc;
-  --block-bg: #fbe4e1;
-  --info-bg: #e9e7e1;
+  /* ---------- results: low, good, in between, high. Always with words next to them ---------- */
+  --tone-low: light-dark(#3f86c4, #5d9fd6);
+  --tone-good: light-dark(#4f9a3c, #6cb64c);
+  --tone-mid: light-dark(#d99a18, #e5b04a);
+  --tone-high: light-dark(#cf5136, #e5724f);
+  --tone-plain: light-dark(#7d8580, #93a59c);
+  --tint-low: light-dark(#d3e6f6, #1d3a52);
+  --tint-good: light-dark(#d5ebc4, #26461d);
+  --tint-mid: light-dark(#fdeabf, #4c3910);
+  --tint-high: light-dark(#fad9cd, #55261a);
+  --tint-plain: light-dark(#e6ebe6, #2b463c);
+  --good-text: light-dark(#185722, #93d477);
+  --critical: light-dark(#9a1c0c, #ff9077);
+  --warn-bg: light-dark(#fdeabf, #4c3910);
+  --block-bg: light-dark(#fad9cd, #55261a);
+  --info-bg: var(--card-2);
 
-  --radius: 16px;
-  --radius-sm: 11px;
-  --shadow: 0 1px 2px rgba(21, 23, 26, 0.06), 0 8px 24px rgba(21, 23, 26, 0.06);
+  /* ---------- shapes ---------- */
+  --r-xl: 26px;
+  --r-lg: 20px;
+  --r-md: 15px;
+  --r-sm: 11px;
+  --r-xs: 7px;
   --tabbar-h: 68px;
-}
 
-/* Dark mode: follows the phone's setting, unless the person picked Light in Me > Appearance */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #0e1012;
-    --surface: #171a1e;
-    --surface-2: #24282d;
-    --ink: #eceef0;
-    --ink-2: #c2c7cd;
-    --muted: #8c929a;
-    --line: rgba(236, 238, 240, 0.12);
-    --line-strong: rgba(236, 238, 240, 0.24);
-    --focus: #6da7ec;
-    --dial-track: rgba(236, 238, 240, 0.1);
-    --tick: #eceef0;
-    --tick-minor: rgba(236, 238, 240, 0.45);
-    --needle: #eceef0;
-    --signal: #ff6a33;
-    --kcal: #eceef0;
-    --redline: rgba(230, 103, 103, 0.22);
-    --rim-1: #3a3f45;
-    --rim-2: #7d848c;
-    --rim-3: #15181b;
-    --glare: rgba(255, 255, 255, 0.16);
-    --glare-soft: rgba(255, 255, 255, 0.07);
-    --water: #3b93d6;
-    --protein: #c98500;
-    --fiber: #199e70;
-    --fat: #e66767;
-    --carbs: #9085e9;
-    --good-text: #0ca30c;
-    --warn-bg: #3a2e17;
-    --block-bg: #3d1f1c;
-    --info-bg: #23272b;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3);
-  }
+  /* ---------- movement: things slide, stack and stretch ---------- */
+  --spring: linear(0, 0.011 1%, 0.16 4.6%, 0.43 8.6%, 0.83 15%, 0.98 18.6%, 1.07 22.4%, 1.1 26%, 1.094 30%, 1.02 41%, 0.99 48%, 0.987 55%, 1.002 74%, 1);
+  --glide: cubic-bezier(0.2, 0.9, 0.25, 1);
 }
-/* the same dark values when the person picked Dark by hand */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0e1012;
-  --surface: #171a1e;
-  --surface-2: #24282d;
-  --ink: #eceef0;
-  --ink-2: #c2c7cd;
-  --muted: #8c929a;
-  --line: rgba(236, 238, 240, 0.12);
-  --line-strong: rgba(236, 238, 240, 0.24);
-  --focus: #6da7ec;
-  --dial-track: rgba(236, 238, 240, 0.1);
-  --tick: #eceef0;
-  --tick-minor: rgba(236, 238, 240, 0.45);
-  --needle: #eceef0;
-  --signal: #ff6a33;
-  --kcal: #eceef0;
-  --redline: rgba(230, 103, 103, 0.22);
-  --rim-1: #3a3f45;
-  --rim-2: #7d848c;
-  --rim-3: #15181b;
-  --glare: rgba(255, 255, 255, 0.16);
-  --glare-soft: rgba(255, 255, 255, 0.07);
-  --water: #3b93d6;
-  --protein: #c98500;
-  --fiber: #199e70;
-  --fat: #e66767;
-  --carbs: #9085e9;
-  --good-text: #0ca30c;
-  --warn-bg: #3a2e17;
-  --block-bg: #3d1f1c;
-  --info-bg: #23272b;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3);
 }

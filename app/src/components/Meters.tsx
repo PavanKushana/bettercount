@@ -1,18 +1,18 @@
 /**
- * Meters.tsx - protein, fibre, fat and carbs as four slim meters under the dial.
+ * Meters.tsx - protein, fibre, fat and carbs as four towers of plates.
  *
- * Each meter is a track with tick marks from 0 to 125% of your target. The small notch is the target:
- *  - protein and fibre are GOALS: reaching the notch is good (a check mark and "reached")
- *  - fat and carbs are LIMITS: the part after the notch is shaded red, and more than 10% over says "over"
- * Colour is never the only signal: every meter shows its name, its numbers and its status in words.
+ * A tower has ten plates up to your target (each is 10% of it), and one more on top when it goes over:
+ *  - protein and fibre are GOALS: a full tower is good (a check mark and "reached")
+ *  - fat and carbs are LIMITS: more than 10% over says "over"
+ * Colour is never the only signal: every tower shows its name, its numbers and its status in words.
+ * A tap on a tower lifts that nutrient out on the figure.
  *
- * When protein or fibre reaches its goal while you look at the day, a small spark and a short buzz say so.
- * The fills start at 0 and grow to their value (a CSS transition, switched off with "reduce motion").
+ * When protein or fibre reaches its goal while you look at the day, the plates of that tower cheer once.
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { motionAllowed } from "../lib/motion";
 
-/** One nutrient on its meter. */
+/** One nutrient on its tower. */
 export interface MeterMacro {
   key: "protein" | "fiber" | "fat" | "carbs";
   label: string;
@@ -21,8 +21,7 @@ export interface MeterMacro {
   goodWhenOver: boolean; // protein and fibre: reaching the target is good; fat and carbs: a limit
 }
 
-/** The track covers 0 to 125% of the target, so the target notch sits at 80% of the width. */
-const TRACK_MAX = 1.25;
+const TO_TARGET = 10; // plates up to the target
 
 /** Grams as the meters show them: whole numbers from 10 up, one decimal below (4.5, 62). */
 function grams(n: number): string {
@@ -30,7 +29,7 @@ function grams(n: number): string {
   return rounded.toLocaleString("en-GB");
 }
 
-/** The status line under a meter, and its style: "reached", "over", or how much is still to go / left. */
+/** The status line under a tower, and its style: "reached", "over", or how much is still to go / left. */
 function status(m: MeterMacro): { text: string; tone: "good" | "over" | "plain" } {
   if (m.goodWhenOver) {
     if (m.value >= m.target) return { text: "reached", tone: "good" };
@@ -41,7 +40,7 @@ function status(m: MeterMacro): { text: string; tone: "good" | "over" | "plain" 
   return { text: `${grams(m.target - m.value)} g left`, tone: "plain" };
 }
 
-/** False on the first frame, true right after: lets the fills grow from 0 when the screen opens. */
+/** False on the first frame, true right after: lets the plates slide in when the screen opens. */
 function useShownAfterFirstFrame(): boolean {
   const [shown, setShown] = useState(false);
   useEffect(() => {
@@ -52,15 +51,20 @@ function useShownAfterFirstFrame(): boolean {
 }
 
 /**
- * Which goals were reached just now, as a counter per nutrient (a new number starts a new spark).
+ * Which goals were reached just now, as a counter per nutrient (a new number starts a new cheer).
  * `day` is the day these numbers belong to, or null while they are still loading: opening a day whose goal
- * was already reached must not celebrate again, only a change you make on it.
+ * was already reached must not celebrate again, only a change you make on it. `onCheer` hears about it too.
  */
-function useGoalSparks(macros: MeterMacro[], day: string | null): Record<string, number> {
-  const [sparks, setSparks] = useState<Record<string, number>>({});
+function useGoalCheers(macros: MeterMacro[], day: string | null, onCheer?: (both: boolean) => void): Record<string, number> {
+  const [cheers, setCheers] = useState<Record<string, number>>({});
   const before = useRef<{ day: string; reached: string[] } | null>(null);
-  const reached = macros.filter((m) => m.goodWhenOver && m.value >= m.target).map((m) => m.key);
-  const reachedText = reached.join(",");
+  const tell = useRef(onCheer);
+  useEffect(() => {
+    tell.current = onCheer;
+  });
+  const goals = macros.filter((m) => m.goodWhenOver);
+  const reachedText = goals.filter((m) => m.value >= m.target).map((m) => m.key).join(",");
+  const goalCount = goals.length;
   useEffect(() => {
     if (day === null) return;
     const now = reachedText ? reachedText.split(",") : [];
@@ -69,43 +73,46 @@ function useGoalSparks(macros: MeterMacro[], day: string | null): Record<string,
     if (!old || old.day !== day) return;
     const fresh = now.filter((k) => !old.reached.includes(k));
     if (fresh.length === 0 || !motionAllowed()) return;
-    setSparks((s) => ({ ...s, ...Object.fromEntries(fresh.map((k) => [k, (s[k] ?? 0) + 1])) }));
-    navigator.vibrate?.(30); // a short buzz, on phones that can
-  }, [day, reachedText]);
-  return sparks;
+    setCheers((s) => ({ ...s, ...Object.fromEntries(fresh.map((k) => [k, (s[k] ?? 0) + 1])) }));
+    tell.current?.(now.length === goalCount);
+  }, [day, reachedText, goalCount]);
+  return cheers;
 }
 
-/** The four meters in a 2 x 2 grid. */
-export function NutrientMeters({ macros, day }: { macros: MeterMacro[]; day: string | null }) {
+interface Props {
+  macros: MeterMacro[];
+  day: string | null;
+  lifted: MeterMacro["key"] | null;
+  onLift: (key: MeterMacro["key"] | null) => void;
+  onCheer?: (both: boolean) => void;
+}
+
+/** The four towers next to each other. */
+export function NutrientMeters({ macros, day, lifted, onLift, onCheer }: Props) {
   const shown = useShownAfterFirstFrame();
-  const sparks = useGoalSparks(macros, day);
+  const cheers = useGoalCheers(macros, day, onCheer);
   return (
     <ul className="meters" aria-label="Protein, fibre, fat and carbs today">
       {macros.map((m) => {
         const share = m.target > 0 ? m.value / m.target : 0;
-        const fill = shown ? (Math.min(share, TRACK_MAX) / TRACK_MAX) * 100 : 0;
         const s = status(m);
         return (
           <li key={m.key} className={`meter ${m.key}`}>
-            {/* what you see; screen readers get the one sentence at the bottom instead */}
-            <div className="meter-head" aria-hidden="true">
-              <span className="meter-name">{m.label}</span>
-              <span className="meter-read num">
-                <b>{grams(m.value)}</b> / {grams(m.target)} g
+            <button type="button" className="meter-btn" aria-pressed={lifted === m.key} onClick={() => onLift(lifted === m.key ? null : m.key)}>
+              <span className="sr-only">{`${m.label}: ${grams(m.value)} of ${grams(m.target)} grams, ${s.text}.`}</span>
+              {/* what you see; screen readers get the one sentence above instead */}
+              <span className="meter-look" aria-hidden="true">
+                <span className="meter-name">{m.label}</span>
+                <span className="meter-value num">{grams(m.value)} g</span>
+                <span className="meter-of num">of {grams(m.target)} g</span>
+                <Tower key={cheers[m.key] ?? 0} share={shown ? share : 0} limit={!m.goodWhenOver} cheer={!!cheers[m.key]} />
+                <span className={`meter-status ${s.tone}`}>
+                  {s.tone === "good" && <CheckMark />}
+                  {s.tone === "over" && <OverMark />}
+                  {s.text}
+                </span>
               </span>
-            </div>
-            <div className={m.goodWhenOver ? "meter-track" : "meter-track limit"} aria-hidden="true">
-              <span className="meter-fill" style={{ width: `${fill}%` }} />
-              {sparks[m.key] && <Spark key={sparks[m.key]} />}
-            </div>
-            <span className={`meter-status ${s.tone}`} aria-hidden="true">
-              {s.tone === "good" && <CheckMark />}
-              {s.tone === "over" && <OverMark />}
-              {s.text}
-            </span>
-            <span className="sr-only">
-              {`${m.label}: ${grams(m.value)} of ${grams(m.target)} grams, ${s.text}.`}
-            </span>
+            </button>
           </li>
         );
       })}
@@ -113,11 +120,26 @@ export function NutrientMeters({ macros, day }: { macros: MeterMacro[]; day: str
   );
 }
 
+/** Ten plates that fill up from the bottom, the last one partly, and one on top for "over". */
+function Tower({ share, limit, cheer }: { share: number; limit: boolean; cheer: boolean }) {
+  const over = share > 1.001;
+  return (
+    <span className={`tower${limit ? " limit" : ""}${cheer ? " cheer" : ""}`}>
+      <i className={over ? "tower-plate over on" : "tower-plate over"} style={{ "--i": TO_TARGET, "--full": 1 } as CSSProperties} />
+      {Array.from({ length: TO_TARGET }, (_, k) => {
+        const i = TO_TARGET - 1 - k; // the first one is drawn at the bottom
+        const full = Math.min(Math.max(share * TO_TARGET - i, 0), 1);
+        return <i key={i} className="tower-plate" style={{ "--i": i, "--full": Number(full.toFixed(3)) } as CSSProperties} />;
+      })}
+    </span>
+  );
+}
+
 /** A small check mark for "reached". */
 function CheckMark() {
   return (
     <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true">
-      <path d="m3 8.5 3.2 3.2L13 4.8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M2.6 8.9l3.6 3.5 7.4-8.6" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -126,18 +148,7 @@ function CheckMark() {
 function OverMark() {
   return (
     <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M8 3v6.5M8 12.6v.4" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M8 3v6.5M8 12.6v.4" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" />
     </svg>
-  );
-}
-
-/** Ten short lines flying out from the target notch, once. */
-function Spark() {
-  return (
-    <span className="spark">
-      {Array.from({ length: 10 }, (_, i) => (
-        <i key={i} style={{ rotate: `${i * 36}deg` }} />
-      ))}
-    </span>
   );
 }

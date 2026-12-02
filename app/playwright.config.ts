@@ -13,6 +13,8 @@ export default defineConfig({
   use: {
     baseURL: "http://localhost:5199",
     channel: "msedge",
+    // on Windows: draw the 3D stage with the real graphics chip, so the tests are fast
+    launchOptions: { args: process.platform === "win32" ? ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist"] : [] },
     viewport: { width: 400, height: 860 },
     deviceScaleFactor: 2,
     hasTouch: true,

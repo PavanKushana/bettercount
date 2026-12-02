@@ -16,6 +16,7 @@ import type {
   Nutrients,
   Profile,
   Recipe,
+  SavedMeal,
   Supplement,
   SupplementLog,
   WaistEntry,
@@ -24,7 +25,7 @@ import type {
 } from "./lib/types";
 import { addWater } from "./lib/water";
 
-/** The database with its 11 tables. */
+/** The database with its 12 tables. */
 class GramometerDatabase extends Dexie {
   profile!: EntityTable<Profile, "id">;
   entries!: EntityTable<LogEntry, "id">;
@@ -37,6 +38,7 @@ class GramometerDatabase extends Dexie {
   waists!: EntityTable<WaistEntry, "date">;
   favourites!: EntityTable<Favourite, "refId">;
   foodEdits!: EntityTable<FoodEdit, "id">;
+  savedMeals!: EntityTable<SavedMeal, "id">;
 
   constructor() {
     super("gramometer");
@@ -55,6 +57,8 @@ class GramometerDatabase extends Dexie {
     this.version(2).stores({ water: "date", waists: "date", favourites: "refId, addedAt" });
     // version 3: your changes to built-in foods
     this.version(3).stores({ foodEdits: "id" });
+    // version 4: saved meals
+    this.version(4).stores({ savedMeals: "id, updatedAt" });
   }
 }
 
@@ -102,7 +106,7 @@ export async function addEntry(entry: NewEntry): Promise<string> {
 /** Changes the amount or meal of a logged entry (with a fresh nutrient snapshot). */
 export async function updateEntry(
   id: string,
-  changes: Partial<Pick<LogEntry, "meal" | "amountLabel" | "unit" | "quantity" | "grams" | "ml" | "servings" | "nutrients" | "date">>,
+  changes: Partial<Pick<LogEntry, "meal" | "amountLabel" | "unit" | "quantity" | "grams" | "ml" | "servings" | "nutrients" | "date" | "name">>,
 ): Promise<void> {
   await db.entries.update(id, { ...changes, updatedAt: Date.now() });
 }
@@ -291,6 +295,18 @@ export async function deleteCustomRecipe(id: string): Promise<void> {
   });
 }
 
+// ---------- saved meals ----------
+
+/** Saves a meal you want to log again (new, or put back by Undo). */
+export async function saveMeal(meal: Omit<SavedMeal, "updatedAt">): Promise<void> {
+  await db.savedMeals.put({ ...meal, updatedAt: Date.now() });
+}
+
+/** Deletes a saved meal. Days that were logged with it stay as they are. */
+export async function deleteSavedMeal(id: string): Promise<void> {
+  await db.savedMeals.delete(id);
+}
+
 // ---------- weight ----------
 
 /** Logs a weight for a day (one per day; logging again replaces it) and updates the profile. */
@@ -370,6 +386,7 @@ function allTables() {
     db.waists,
     db.favourites,
     db.foodEdits,
+    db.savedMeals,
   ];
 }
 
@@ -392,6 +409,7 @@ export interface BackupFile {
   waists?: WaistEntry[];
   favourites?: Favourite[];
   foodEdits?: FoodEdit[];
+  savedMeals?: SavedMeal[];
 }
 
 /** Everything in the database as one object (for the Export button). */
@@ -411,6 +429,7 @@ export async function exportAll(): Promise<BackupFile> {
     waists: await db.waists.toArray(),
     favourites: await db.favourites.toArray(),
     foodEdits: await db.foodEdits.toArray(),
+    savedMeals: await db.savedMeals.toArray(),
   };
 }
 
@@ -455,6 +474,7 @@ export async function importAll(data: unknown): Promise<{ entries: number; foods
   const waists = (b.waists ?? []).filter((w) => w && typeof w.date === "string" && typeof w.cm === "number");
   const favourites = (b.favourites ?? []).filter((f) => f && typeof f.refId === "string" && typeof f.addedAt === "number");
   const foodEdits = (b.foodEdits ?? []).filter(looksLikeFoodEdit);
+  const savedMeals = (b.savedMeals ?? []).filter((m) => m && typeof m.id === "string" && typeof m.name === "string" && Array.isArray(m.items));
   await db.transaction("rw", allTables(), async () => {
     if (b.profile) await db.profile.put({ ...b.profile, id: "me" });
     await db.entries.bulkPut(entries);
@@ -467,6 +487,7 @@ export async function importAll(data: unknown): Promise<{ entries: number; foods
     await db.waists.bulkPut(waists);
     await db.favourites.bulkPut(favourites);
     await db.foodEdits.bulkPut(foodEdits);
+    await db.savedMeals.bulkPut(savedMeals);
   });
   return { entries: entries.length, foods: foods.length, recipes: recipes.length, supplements: supplements.length };
 }

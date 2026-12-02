@@ -44,6 +44,7 @@ export function profileToBody(p: Profile, today: Date = new Date()): BodyInput {
     activity: p.activity,
     goal: p.goal,
     rateKgPerWeek: p.rateKgPerWeek,
+    measuredBurn: p.measuredBurn?.kcal ?? null,
     overrides: p.targets ?? NO_OVERRIDES, // ?? : a profile from an older backup may have no "targets"
   };
 }

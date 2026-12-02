@@ -1,0 +1,385 @@
+/*
+ * stage.css - the stage with the figure, and everything that lies over it: the sun and its path, the goals, labels,
+ * the measuring tape, and the arrows in the corners.
+ */
+
+/* ---------- the stage ---------- */
+.frame {
+  --stage-h: clamp(360px, 51svh, 560px);
+}
+.frame[data-scene="hello"] {
+  --stage-h: clamp(290px, 45svh, 520px);
+}
+.frame[data-scene="ask"] {
+  --stage-h: clamp(230px, 36svh, 440px);
+}
+.frame[data-scene="height"] {
+  --stage-h: clamp(270px, 45svh, 480px);
+}
+.frame[data-scene="body"] {
+  --stage-h: clamp(330px, 50svh, 540px);
+}
+.frame[data-small] {
+  --stage-h: clamp(190px, 30svh, 320px);
+}
+.stage {
+  position: relative;
+  height: calc(var(--stage-h) + env(safe-area-inset-top));
+  overflow: clip;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.frame[data-scene="none"] .stage {
+  display: none;
+}
+.stage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  outline-offset: -6px;
+}
+.stage-canvas[hidden] {
+  display: none;
+}
+.stage-canvas:active {
+  cursor: grabbing;
+}
+.stage-flat {
+  position: absolute;
+  inset: 90px 0 16px;
+  width: 100%;
+  height: calc(100% - 106px);
+}
+.safe-top {
+  position: absolute;
+  top: 0;
+  height: env(safe-area-inset-top);
+}
+.stage-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.stage-overlay > * {
+  animation: fade-in 0.5s ease backwards;
+}
+.stage-btn {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 6px);
+  z-index: 3;
+  pointer-events: auto;
+}
+.stage-btn.left {
+  left: 8px;
+}
+.stage-btn.right {
+  right: 8px;
+}
+
+/* ---------- the flat figure (cards, icons, browsers without 3D) ---------- */
+.figure-art {
+  overflow: visible;
+}
+.fill-protein { fill: var(--protein); }
+.fill-fiber { fill: var(--fiber); }
+.fill-carbs { fill: var(--carbs); }
+.fill-fat { fill: var(--fat); }
+.fill-other { fill: var(--other); }
+.fill-plaster { fill: var(--plaster); }
+.fill-off { fill: var(--off); }
+.fill-ink { fill: currentColor; }
+.fill-sun { fill: var(--sun); }
+.fill-eye { fill: #15130f; }
+.bg-protein { background: var(--protein); }
+.bg-fiber { background: var(--fiber); }
+.bg-carbs { background: var(--carbs); }
+.bg-fat { background: var(--fat); }
+.bg-other { background: var(--other); }
+
+/* ---------- the sun ---------- */
+.sun-disc {
+  display: block;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--sun);
+  -webkit-mask: repeating-linear-gradient(#000 0 7px, transparent 7px 9px);
+  mask: repeating-linear-gradient(#000 0 7px, transparent 7px 9px);
+}
+.sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sky-dot {
+  fill: var(--ink);
+  opacity: 0.34;
+}
+.sky-dot.later {
+  opacity: 0.16;
+}
+.sky-meal {
+  transition: opacity 0.35s;
+}
+.sky-meal.eaten {
+  opacity: 0.4;
+}
+.sun {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+}
+.sun .sun-disc {
+  transition: transform 0.45s var(--spring);
+}
+@media (hover: hover) {
+  .sun:hover .sun-disc {
+    transform: scale(1.1);
+  }
+}
+.sun.held .sun-disc {
+  transform: scale(1.24);
+}
+.sun-time {
+  position: absolute;
+  top: 55px;
+  padding: 3px 7px;
+  border-radius: var(--r-xs);
+  background: var(--page);
+  font: 700 13px/1 var(--display);
+  font-stretch: 104%;
+  font-variant-numeric: tabular-nums;
+}
+.sun-hint {
+  position: absolute;
+  top: 79px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--page);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1;
+  white-space: nowrap;
+  animation: nudge 1.6s ease-in-out infinite;
+}
+.sun:has(.sun-hint) .sun-disc {
+  animation: nudge 1.6s ease-in-out infinite;
+}
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateX(-6px);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+/* ---------- the goals next to the plinth ---------- */
+.goal {
+  position: absolute;
+  bottom: 8px;
+  width: 100px;
+  font-size: 14px;
+  line-height: 1.2;
+}
+.goal.left {
+  left: 18px;
+}
+.goal.right {
+  right: 18px;
+  text-align: right;
+}
+.goal i {
+  display: inline-block;
+  width: 24px;
+  height: 12px;
+  border: 4px solid var(--c);
+  border-radius: 50%;
+}
+.goal.fiber { --c: var(--fiber); }
+.goal.protein { --c: var(--protein); }
+.goal.done i {
+  animation: hoop 1.1s var(--spring);
+}
+@keyframes hoop {
+  40% {
+    transform: scale(1.7, 2.2) translateY(-3px);
+  }
+}
+.goal b {
+  display: block;
+  font: 800 21px/1.1 var(--display);
+  font-stretch: 106%;
+  font-variant-numeric: tabular-nums;
+}
+.goal span {
+  color: var(--ink-2);
+}
+
+/* ---------- the label of a slice ---------- */
+.stage-tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  max-width: 190px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--page);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.25;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.stage-tip.on {
+  opacity: 1;
+}
+.stage-tip small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+}
+.stage-tip .key {
+  box-shadow: 0 0 0 1.5px var(--page);
+}
+
+/* ---------- the measuring tape ---------- */
+.stage-tape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.stage-tape line {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.4;
+}
+.stage-tape line.big {
+  stroke-width: 3;
+  opacity: 0.85;
+}
+.stage-tape text {
+  fill: var(--ink);
+  font: 600 13px var(--text);
+}
+.stage-tape .reading {
+  font: 800 21px var(--display);
+  font-stretch: 106%;
+}
+.stage-tape .reading.waist {
+  font-size: 17px;
+}
+.height-slider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 110px;
+  cursor: ns-resize;
+  touch-action: none;
+  pointer-events: auto;
+  border-radius: 16px;
+  outline-offset: -5px;
+}
+
+/* ---------- the weight on the plinth ---------- */
+.plinth-read {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  padding: 4px 12px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--page);
+  font: 800 18px/1.2 var(--display);
+  font-stretch: 108%;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* ---------- wide screens: the stage stands on the left, as high as the window ---------- */
+@media (min-width: 1000px) {
+  .frame:not([data-scene="none"]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(390px, 37vw, 500px);
+    align-items: start;
+    gap: 0 12px;
+  }
+  .frame:not([data-scene="none"]):has(.tabbar) {
+    padding-left: 124px;
+  }
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    /* long shadows fade out instead of being cut off */
+    -webkit-mask: linear-gradient(90deg, #000 calc(100% - 100px), transparent);
+    mask: linear-gradient(90deg, #000 calc(100% - 100px), transparent);
+  }
+  .stage-btn {
+    top: 22px;
+  }
+  .stage-btn.right {
+    right: 104px;
+  }
+  .goal {
+    bottom: 34px;
+    width: 140px;
+    font-size: 16px;
+  }
+  .goal b {
+    font-size: 30px;
+  }
+  .goal.left {
+    left: 40px;
+  }
+  .goal.right {
+    right: 106px;
+  }
+  .sun {
+    width: 84px;
+    height: 84px;
+    margin: -42px 0 0 -42px;
+  }
+  .sun .sun-disc {
+    width: 62px;
+    height: 62px;
+    -webkit-mask: repeating-linear-gradient(#000 0 10px, transparent 10px 13px);
+    mask: repeating-linear-gradient(#000 0 10px, transparent 10px 13px);
+  }
+  .sun-time {
+    top: 75px;
+    font-size: 15px;
+  }
+  .sun-hint {
+    top: 103px;
+  }
+  .plinth-read {
+    bottom: 22px;
+    font-size: 24px;
+  }
+}

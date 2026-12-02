@@ -62,6 +62,7 @@ export interface Food {
   base?: "ml"; // values are per 100 ml
   gramsPerMl?: number; // built-in liquids: real weight of 1 ml, so they can be measured in ml too
   rennet?: boolean; // cheese: often made with animal rennet
+  raw?: boolean; // the numbers are for the raw or dry food (the app says so, and never suggests it as "eat this now")
   retired?: boolean; // no longer in the list, kept so dishes and old backups that use it still work
   edited?: boolean; // set by the catalog on a built-in food you changed (never saved)
   updatedAt?: number; // only on your own foods
@@ -156,6 +157,13 @@ export interface Profile {
   goal: Goal;
   rateKgPerWeek: number;
   targets: TargetOverrides;
+  planChosen?: boolean; // false = "just look" was picked, no plan yet (missing in older profiles = there is a plan)
+  activityKnown?: boolean; // false = the activity was not asked yet ("just look")
+  fatWaistCm?: number; // these three are only for the body fat estimate
+  neckCm?: number;
+  hipCm?: number;
+  measuredBurn?: { kcal: number; date: string }; // from the weekly check-in
+  dislikes?: string[]; // "foods I don't eat": category and food ids, left out of the food ideas
   acceptedNoticeAt: number;
   updatedAt: number;
 }
@@ -212,6 +220,14 @@ export interface WaterEntry {
 export interface WaistEntry {
   date: string; // "YYYY-MM-DD", also the key
   cm: number;
+  updatedAt: number;
+}
+
+/** A combination you saved ("my breakfast"): what to log with one tap. */
+export interface SavedMeal {
+  id: string; // "meal-<uuid>"
+  name: string;
+  items: { refId: string; unit: string; quantity: number; base?: number }[]; // base = grams or ml when it was saved
   updatedAt: number;
 }
 

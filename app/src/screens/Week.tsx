@@ -1,24 +1,27 @@
 /**
- * Week.tsx - Monday to Sunday at a glance: 7 small dials, calories per day as columns with your target line,
+ * Week.tsx - Monday to Sunday at a glance: seven figures on a carousel, the towers of calories against your target,
  * how often protein and fibre reached the target, vitamins and minerals (average a day), and your weight trend.
  *
  * Averages only count days where you logged something, so a forgotten day does not pull them down.
  * Note: every day is compared with your CURRENT targets (if you change your profile, old days move too).
  */
 import { useLiveQuery } from "dexie-react-hooks";
-import { useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { entriesBetween, supplementLogsBetween, weightsBetween } from "../db";
-import { addDays, formatDay, formatWeekRange, todayKey, weekDays, weekdayLetter } from "../lib/dates";
+import { addDays, formatDay, formatWeekRange, todayKey, weekdayLetter, weekDays } from "../lib/dates";
 import { fmtFiber, fmtG, fmtInt } from "../lib/format";
 import { dayMicros, upperLimitWarnings } from "../lib/micros";
 import { formatWeight, formatWeightChange } from "../lib/units";
 import { sumNutrients } from "../lib/nutrition";
-import type { Targets } from "../lib/targets";
 import type { LogEntry, NutrientTotals, SupplementLog, WeightEntry } from "../lib/types";
 import { unitsOf, useAppData } from "../state/AppData";
+import { CutNumber } from "../components/CutText";
 import { ChevronLeft, ChevronRight, ScaleIcon } from "../components/Icons";
-import { MiniDial } from "../components/Dial";
+import { kindsOfDay } from "../figure/mix";
+import { StageOverlay, useFrame, useScene, useStage } from "../figure/Stage";
+import { CheckinCard } from "./CheckinCard";
 import { WeekMicros } from "./Micros";
+import { WeekTowers, type DayTotal } from "./WeekTowers";
 import { WeightSheet } from "./WeightSheet";
 import { WeightTrend } from "./WeightTrend";
 
@@ -29,31 +32,49 @@ const NO_ENTRIES: LogEntry[] = [];
 const NO_WEIGHTS: WeightEntry[] = [];
 const NO_SUPPLEMENT_LOGS: SupplementLog[] = [];
 
-interface DayTotal {
-  day: string;
-  logged: boolean;
-  n: NutrientTotals;
-}
-
 export function Week({ onOpenDay }: { onOpenDay: (day: string) => void }) {
   const { targets, microTargets, profile } = useAppData();
   const { weightUnit } = unitsOf(profile);
   const [anchor, setAnchor] = useState(todayKey());
   const [weighing, setWeighing] = useState(false);
-  const days = weekDays(anchor);
+  const days = useMemo(() => weekDays(anchor), [anchor]);
   const first = days[0];
   const last = days[6];
+  const today = todayKey();
+  const start = days.includes(today) ? days.indexOf(today) : 6;
+  const [picked, setPicked] = useState(start);
   const entries = useLiveQuery(() => entriesBetween(first, last), [first], NO_ENTRIES);
   const weights = useLiveQuery(() => weightsBetween(addDays(first, -TREND_DAYS), last), [first], NO_WEIGHTS);
   const supplementLogs = useLiveQuery(() => supplementLogsBetween(first, last), [first], NO_SUPPLEMENT_LOGS);
-  if (!targets) return null;
 
-  const today = todayKey();
-  const totals: DayTotal[] = days.map((day) => {
-    const list = entries.filter((e) => e.date === day);
-    return { day, logged: list.length > 0, n: sumNutrients(list.map((e) => e.nutrients)) };
-  });
+  const totals: DayTotal[] = useMemo(
+    () =>
+      days.map((day) => {
+        const list = entries.filter((e) => e.date === day);
+        return { day, logged: list.length > 0, n: sumNutrients(list.map((e) => e.nutrients)) };
+      }),
+    [days, entries],
+  );
+  const kinds = useMemo(() => days.map((day) => kindsOfDay(entries.filter((e) => e.date === day), targets?.kcal ?? 1)), [days, entries, targets?.kcal]);
   const logged = totals.filter((t) => t.logged);
+
+  const world = useScene("week", {
+    label: `Seven figures on a carousel, one for each day. ${logged.length} of 7 days have food. The numbers are below.`,
+    handlers: {
+      day: setPicked,
+      open: (i) => days[i] <= today && onOpenDay(days[i]),
+    },
+  });
+  useEffect(() => {
+    if (!world || !targets) return;
+    world.setWeek(totals.map((t, i) => ({ kinds: kinds[i], left: t.n.fiber / Math.max(targets.fiber, 1), right: t.n.protein / Math.max(targets.protein, 1) })));
+  }, [world, totals, kinds, targets]);
+  useEffect(() => {
+    setPicked(start);
+    world?.faceDay(start);
+  }, [world, first, start]);
+
+  if (!targets) return null;
   const avg = (pick: (n: NutrientTotals) => number) => (logged.length ? logged.reduce((s, t) => s + pick(t.n), 0) / logged.length : 0);
   const proteinDays = logged.filter((t) => t.n.protein >= targets.protein).length;
   const fiberDays = logged.filter((t) => t.n.fiber >= targets.fiber).length;
@@ -69,46 +90,63 @@ export function Week({ onOpenDay }: { onOpenDay: (day: string) => void }) {
   const before = weights.filter((w) => w.date < first).at(-1);
   const latest = weekWeights.at(-1);
   const change = latest && before ? latest.kg - before.kg : null;
+  const chosen = totals[picked];
+
+  /** Chooses a day on the towers: the carousel turns it to the front. */
+  function pick(index: number) {
+    setPicked(index);
+    world?.turnTo(index);
+  }
 
   return (
-    <div className="screen">
-      <header className="screen-header">
-        <button type="button" className="icon-btn" aria-label="Previous week" onClick={() => setAnchor(addDays(first, -7))}>
+    <div className="screen week">
+      <StageOverlay>
+        <button type="button" className="icon-btn stage-btn left" aria-label="Previous week" onClick={() => setAnchor(addDays(first, -7))}>
           <ChevronLeft />
         </button>
-        <div style={{ textAlign: "center" }}>
-          <h1 className="h1">{days.includes(today) ? "This week" : "Week"}</h1>
-          <p className="small muted">{formatWeekRange(first)}</p>
-        </div>
-        <button type="button" className="icon-btn" aria-label="Next week" onClick={() => setAnchor(addDays(first, 7))} disabled={last >= today}>
+        <button type="button" className="icon-btn stage-btn right" aria-label="Next week" onClick={() => setAnchor(addDays(first, 7))} disabled={last >= today}>
           <ChevronRight />
+        </button>
+        <WeekLetters days={days} picked={picked} />
+      </StageOverlay>
+
+      <header className="week-head">
+        <div className="day-title">
+          <h1 className="h2">{days.includes(today) ? "This week" : "Week"}</h1>
+          <span className="small muted">{formatWeekRange(first)}</span>
+        </div>
+        <button type="button" className="btn btn-sm" onClick={() => world?.wave()}>
+          Wave
         </button>
       </header>
 
-      <div className="week-strip">
-        {totals.map((t) => (
-          <button
-            type="button"
-            key={t.day}
-            className="mini-day"
-            aria-current={t.day === today ? "date" : undefined}
-            aria-label={`${formatDay(t.day)}: ${t.logged ? `${fmtInt(t.n.kcal)} kcal` : "nothing logged"}. Open this day.`}
-            onClick={() => onOpenDay(t.day)}
-            disabled={t.day > today}
-          >
-            <span className="letter">{weekdayLetter(t.day)}</span>
-            <MiniDial kcal={t.n.kcal} kcalTarget={targets.kcal} empty={!t.logged} />
-            <span className="kcal">{t.logged ? fmtInt(t.n.kcal) : "-"}</span>
-          </button>
-        ))}
+      <section className="day-pick" aria-live="polite">
+        <div>
+          <p className="small">{chosen.day === today ? `${formatDay(chosen.day)}, today so far` : formatDay(chosen.day)}</p>
+          <CutNumber className="day-number" value={chosen.n.kcal} format={fmtInt} />
+          <p className="day-word">kcal</p>
+        </div>
+        <div className="day-left">
+          <b className="num">{Math.round((chosen.n.kcal / Math.max(targets.kcal, 1)) * 100)}%</b>
+          <span>of the target</span>
+          {chosen.day <= today && (
+            <button type="button" className="link-btn" onClick={() => onOpenDay(chosen.day)}>
+              Open this day
+            </button>
+          )}
+        </div>
+      </section>
+      <div className="stats">
+        <PickedGoal kind="protein" label="Protein" value={chosen.n.protein} target={targets.protein} />
+        <PickedGoal kind="fiber" label="Fibre" value={chosen.n.fiber} target={targets.fiber} />
       </div>
 
       <section className="card stack">
         <div>
           <h2 className="h3">Calories per day</h2>
-          <p className="small muted">The line is your target of {fmtInt(targets.kcal)} kcal. Tap a column for the numbers.</p>
+          <p className="small muted">Spin the stage or tap a tower. The arms on the stage show protein (right) and fibre (left).</p>
         </div>
-        <KcalColumns totals={totals} targets={targets} />
+        <WeekTowers totals={totals} kinds={kinds} targetKcal={targets.kcal} picked={picked} today={today} onPick={pick} onOpen={onOpenDay} />
         <details>
           <summary className="small">Show as a table</summary>
           <table className="data">
@@ -169,6 +207,8 @@ export function Week({ onOpenDay }: { onOpenDay: (day: string) => void }) {
         </div>
       </div>
 
+      <CheckinCard />
+
       <WeekMicros dayTotals={microDays} daysOverLimit={daysOverLimit} />
 
       <section className="card stack-sm">
@@ -183,7 +223,7 @@ export function Week({ onOpenDay }: { onOpenDay: (day: string) => void }) {
             <b className="num" style={{ fontSize: 22 }}>{formatWeight(latest.kg, weightUnit)}</b>{" "}
             <span className="muted small">on {formatDay(latest.date)}</span>
             {change !== null && (
-              <span className="small ink-2" style={{ display: "block" }}>
+              <span className="small ink-2 line">
                 {change === 0 ? "Same as" : `${change < 0 ? "Down" : "Up"} ${formatWeightChange(Math.abs(change), weightUnit)} from`} {formatWeight(before!.kg, weightUnit)} on {formatDay(before!.date)}
               </span>
             )}
@@ -199,90 +239,49 @@ export function Week({ onOpenDay }: { onOpenDay: (day: string) => void }) {
   );
 }
 
-/**
- * The column chart: one column per day, your target as a line.
- * Columns more than 10% over the target turn orange AND get the word "over" above them
- * (colour is never the only signal). Tap or focus a column to see its numbers.
- */
-function KcalColumns({ totals, targets }: { totals: DayTotal[]; targets: Targets }) {
-  const [active, setActive] = useState<number | null>(null);
-  const W = 340;
-  const H = 190;
-  const m = { top: 18, right: 8, bottom: 24, left: 40 };
-  const plotW = W - m.left - m.right;
-  const plotH = H - m.top - m.bottom;
-  const maxValue = Math.max(targets.kcal * 1.25, ...totals.map((t) => t.n.kcal * 1.1));
-  const step = maxValue > 4000 ? 1000 : 500;
-  const yMax = Math.ceil(maxValue / step) * step;
-  const y = (v: number) => m.top + plotH - (v / yMax) * plotH;
-  const slot = plotW / 7;
-  const barW = Math.min(24, slot * 0.55);
-  const ticks = Array.from({ length: Math.floor(yMax / step) + 1 }, (_, i) => i * step).filter((_value, i, all) => all.length <= 6 || i % 2 === 0); // at most about 6 axis labels
-
-  /** A column with a 4px rounded top and a square bottom on the baseline. */
-  const barPath = (x: number, top: number, bottom: number) => {
-    const r = Math.min(4, (bottom - top) / 2, barW / 2);
-    return `M${x} ${bottom}V${top + r}Q${x} ${top} ${x + r} ${top}H${x + barW - r}Q${x + barW} ${top} ${x + barW} ${top + r}V${bottom}Z`;
-  };
-
-  const tip = active !== null ? totals[active] : null;
+/** The weekday at the feet of every figure. Only for the eyes: the towers below say the same. */
+function WeekLetters({ days, picked }: { days: string[]; picked: number }) {
+  const { world } = useStage();
+  const letters = useRef<(HTMLSpanElement | null)[]>([]);
+  useFrame(() => {
+    if (!world) return;
+    letters.current.forEach((el, i) => {
+      if (!el) return;
+      const { x, y, near } = world.weekSpot(i);
+      el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%) scale(${(0.86 + near * 0.14).toFixed(2)})`;
+      el.style.opacity = String(Math.min(1, Math.max(0.25, 0.65 + near * 0.6)));
+    });
+  });
   return (
-    <div className="chart">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Calories per day this week, compared with your target">
-        {ticks.map((v) => (
-          <g key={v}>
-            <line className="grid-line" x1={m.left} x2={W - m.right} y1={y(v)} y2={y(v)} />
-            <text className="axis-label" x={m.left - 6} y={y(v) + 4} textAnchor="end">
-              {fmtInt(v)}
-            </text>
-          </g>
-        ))}
-        {totals.map((t, i) => {
-          const x = m.left + i * slot + (slot - barW) / 2;
-          const over = t.n.kcal > targets.kcal * 1.1;
-          const top = y(t.n.kcal);
-          return (
-            <g key={t.day}>
-              <rect
-                className="bar-hit"
-                x={m.left + i * slot}
-                y={m.top}
-                width={slot}
-                height={plotH}
-                tabIndex={0}
-                aria-label={`${formatDay(t.day)}: ${t.logged ? `${fmtInt(t.n.kcal)} kcal` : "nothing logged"}`}
-                onPointerEnter={() => setActive(i)}
-                onPointerLeave={() => setActive(null)}
-                onFocus={() => setActive(i)}
-                onBlur={() => setActive(null)}
-                onClick={() => setActive(active === i ? null : i)}
-              />
-              {t.logged && t.n.kcal > 0 && <path className={`bar${over ? " over" : ""}`} d={barPath(x, top, y(0))} pointerEvents="none" />}
-              {over && (
-                <text className="axis-label" x={x + barW / 2} y={top - 5} textAnchor="middle" style={{ fill: "var(--ink-2)", fontWeight: 700 }}>
-                  over
-                </text>
-              )}
-              <text className="axis-label" x={m.left + i * slot + slot / 2} y={H - 6} textAnchor="middle">
-                {weekdayLetter(t.day)}
-              </text>
-            </g>
-          );
-        })}
-        <line className="target-line" x1={m.left} x2={W - m.right} y1={y(targets.kcal)} y2={y(targets.kcal)} />
-        <line className="grid-line" x1={m.left} x2={W - m.right} y1={y(0)} y2={y(0)} style={{ stroke: "var(--line-strong)" }} />
-      </svg>
-      {tip && (
-        <div className="tooltip" style={{ left: `${((m.left + (active! + 0.5) * slot) / W) * 100}%`, top: `${(Math.max(y(tip.n.kcal), m.top + 30) / H) * 100}%` }}>
-          <b>{tip.logged ? `${fmtInt(tip.n.kcal)} kcal` : "Nothing logged"}</b>
-          <div>{formatDay(tip.day)}</div>
-          {tip.logged && (
-            <div>
-              {fmtG(tip.n.protein)} protein · {fmtFiber(tip.n)} fibre
-            </div>
-          )}
-        </div>
-      )}
+    <div className="week-letters" aria-hidden="true">
+      {days.map((day, i) => (
+        <span
+          key={day}
+          className={i === picked ? "on" : undefined}
+          ref={(el) => {
+            letters.current[i] = el;
+          }}
+        >
+          {weekdayLetter(day)}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** Protein or fibre of the chosen day. */
+function PickedGoal({ kind, label, value, target }: { kind: "protein" | "fiber"; label: string; value: number; target: number }) {
+  return (
+    <div className="stat">
+      <div className="label">
+        <i className={`key ${kind}`} />
+        {label}
+      </div>
+      <div className="value">{fmtG(value)}</div>
+      <div className="sub">
+        of {fmtG(target)}
+        {value >= target && ", reached"}
+      </div>
     </div>
   );
 }

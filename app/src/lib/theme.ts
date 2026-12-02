@@ -5,6 +5,8 @@
  * localStorage can be blocked (private mode, strict settings), so every access is inside try/catch
  * and the app simply falls back to System.
  */
+import { useSyncExternalStore } from "react";
+
 export type ThemeChoice = "system" | "light" | "dark";
 
 const KEY = "gramometer-theme";
@@ -34,4 +36,28 @@ export function setThemeChoice(choice: ThemeChoice): void {
     // storage blocked: the theme still changes for this visit
   }
   applyTheme(choice);
+}
+
+/** Is the page dark right now? (the choice of the person, otherwise the phone's) */
+export function isDark(): boolean {
+  const chosen = document.documentElement.dataset.theme;
+  if (chosen) return chosen === "dark";
+  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
+}
+
+/** Calls back whenever the page could have become light or dark. */
+function watchTheme(onChange: () => void): () => void {
+  const choice = new MutationObserver(onChange);
+  choice.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  const phone = window.matchMedia?.("(prefers-color-scheme: dark)");
+  phone?.addEventListener("change", onChange);
+  return () => {
+    choice.disconnect();
+    phone?.removeEventListener("change", onChange);
+  };
+}
+
+/** isDark() that keeps up to date. Drawings on a canvas need it, they do not see the style sheets. */
+export function useDark(): boolean {
+  return useSyncExternalStore(watchTheme, isDark);
 }

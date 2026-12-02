@@ -84,7 +84,7 @@ export function draftToBody(d: ProfileDraft, overrides = NO_OVERRIDES): BodyInpu
  * Height in cm, or in feet + inches. Keeps its own boxes while you type and reports centimetres.
  * The parent gives it a new `key` when the unit changes, so the boxes start fresh from the saved cm.
  */
-function HeightInput({ cm, unit, onChange, error }: { cm: number | null; unit: HeightUnit; onChange: (cm: number | null) => void; error?: string }) {
+export function HeightInput({ cm, unit, onChange, error }: { cm: number | null; unit: HeightUnit; onChange: (cm: number | null) => void; error?: string }) {
   const start = cm !== null ? cmToFtIn(cm) : null;
   const [feet, setFeet] = useState<number | null>(start?.feet ?? null);
   const [inches, setInches] = useState<number | null>(start?.inches ?? null);

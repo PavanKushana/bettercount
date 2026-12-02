@@ -26,8 +26,8 @@ export const RULES = {
   maxLossShareOfWeightPerWeek: 0.01, // at most 1% of body weight per week (Helms 2014)
   kcalFloor: { male: 1500, female: 1200 }, // Harvard Health minimums without supervision
   kcalMax: 5000, // a typing-mistake guard for your own calorie target
-  // WHO BMI classification (the one universal standard)
-  bmi: { healthyMin: 18.5, healthyMax: 24.9, overweightFrom: 25, obeseFrom: 30 },
+  // BMI groups (WHO, CDC): healthy is 18.5 to LESS than 25. healthyMax is only used to turn the range into kg.
+  bmi: { healthyMin: 18.5, healthyMax: 24.9, overweightFrom: 25, obeseFrom: 30, obese2From: 35, obese3From: 40 },
   proteinPerKgDefault: { lose: 1.6, maintain: 1.2, gain: 1.6 },
   proteinPerKgMinimum: 0.83, // ICMR-NIN 2020 RDA for adults
   proteinPerKgHigh: 2.2, // above this: warning (more than most studies use)
@@ -56,7 +56,7 @@ export const ACTIVITY: Record<Activity, { factor: number; label: string; hint: s
   very_active: { factor: 1.9, label: "Very active", hint: "Physical job plus training" },
 };
 
-export type BmiCategory = "underweight" | "healthy" | "overweight" | "obese";
+export type BmiCategory = "underweight" | "healthy" | "overweight" | "obese1" | "obese2" | "obese3";
 
 /** Everything the calculator needs. Age is in years (the app stores birth year and converts). */
 export interface BodyInput {
@@ -68,6 +68,7 @@ export interface BodyInput {
   goal: Goal;
   rateKgPerWeek: number;
   overrides: TargetOverrides;
+  measuredBurn?: number | null; // kcal a day worked out from your own log and weight (weekly check-in); replaces the formula
 }
 
 /** A message shown next to the targets. "block" means the app changed your choice to keep you safe. */
@@ -130,13 +131,25 @@ export function bmi(weightKg: number, heightCm: number): number {
   return weightKg / (m * m);
 }
 
-/** Which WHO BMI group a value falls into. */
+/** Which BMI group a value falls into. */
 export function bmiCategory(value: number): BmiCategory {
   const s = RULES.bmi;
   if (value < s.healthyMin) return "underweight";
   if (value < s.overweightFrom) return "healthy";
   if (value < s.obeseFrom) return "overweight";
-  return "obese";
+  if (value < s.obese2From) return "obese1";
+  if (value < s.obese3From) return "obese2";
+  return "obese3";
+}
+
+/**
+ * A BMI for the screen, with one decimal. When rounding would jump into the next group (24.96 is healthy,
+ * but "25.0" looks overweight), it shows two decimals, cut off instead of rounded up.
+ */
+export function formatBmi(value: number): string {
+  const one = value.toFixed(1);
+  if (bmiCategory(Number(one)) === bmiCategory(value)) return one;
+  return (Math.floor(value * 100 + 1e-9) / 100).toFixed(2);
 }
 
 /** The healthy weight range in kg for a height: BMI 18.5 to 24.9 turned back into kg. */
@@ -277,14 +290,15 @@ export function computeTargets(input: BodyInput): Targets {
   const bmiValue = bmi(weightKg, heightCm);
   const category = bmiCategory(bmiValue);
   const { minKg, maxKg } = healthyWeightRange(heightCm);
-  const healthyGapKg = weightKg > maxKg ? weightKg - maxKg : weightKg < minKg ? weightKg - minKg : 0;
+  // the group decides, not the kg: between BMI 24.9 and 25 you are still healthy, so there is no gap
+  const healthyGapKg = bmiValue >= RULES.bmi.overweightFrom ? weightKg - maxKg : category === "underweight" ? weightKg - minKg : 0;
   if (age > RULES.formulaTestedMaxAge) {
     notes.push({ level: "info", text: "The calorie formula was tested on people up to 78, so treat it as a rough guide." });
   }
 
   // 2. Burn
   const bmrValue = bmrMifflin(sex, weightKg, heightCm, age);
-  const tdeeValue = tdee(bmrValue, activity);
+  const tdeeValue = input.measuredBurn ?? tdee(bmrValue, activity);
 
   // 3. Suggested calories, with the safety rules
   const requestedGoal = input.goal;
@@ -331,7 +345,7 @@ export function computeTargets(input: BodyInput): Targets {
   } else if (goal === "gain") {
     rate = Math.min(Math.max(input.rateKgPerWeek, 0), Math.max(...RULES.gainRates));
     kcal = tdeeValue + rate * RULES.gainSurplusPerKgPerWeek;
-    if (category === "overweight" || category === "obese") {
+    if (bmiValue >= RULES.bmi.overweightFrom) {
       notes.push({
         level: "warn",
         text: "Your BMI is above the healthy range. Gaining weight is only a good idea if a coach or doctor suggested it (for example to build muscle).",
@@ -396,8 +410,8 @@ export function computeTargets(input: BodyInput): Targets {
 
   // 7. Where you could aim: the nearest edge of the healthy range, and how long that takes
   let goalWeightKg: number | null = null;
-  if (weightKg > maxKg) goalWeightKg = maxKg;
-  else if (weightKg < minKg) goalWeightKg = minKg;
+  if (healthyGapKg > 0) goalWeightKg = maxKg;
+  else if (healthyGapKg < 0) goalWeightKg = minKg;
   let weeksToGoal: number | null = null;
   if (goalWeightKg !== null && rate > 0) {
     const movingTowardGoal =

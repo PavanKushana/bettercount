@@ -1,8 +1,9 @@
 /**
- * Library.tsx - "Dishes & foods": browse the home dishes and the foods by category, filter by diet, see where
+ * Library.tsx - "Foods": browse the foods by category, filter by diet, see what they are made of and where
  * every number comes from, change any food (Reset brings the original back), and create your own foods and dishes.
+ * The way into the nuts and seeds screen is here too.
  */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { deleteCustomFood, deleteCustomRecipe, dishesUsingFood, resetFood, restoreFoodEdit } from "../db";
 import { foodSubtitle, nutrientsPer100, plainUnits } from "../lib/amount";
 import { isCustomId, type RecipeWithNutrition } from "../lib/catalog";
@@ -20,22 +21,30 @@ import { DietFilterBar, HiddenByFilter, useDietFilter } from "../components/Diet
 import { FavouriteButton } from "../components/FavouriteButton";
 import { PlusIcon, SearchIcon } from "../components/Icons";
 import { MacroLine, Segmented, Sheet } from "../components/ui";
+import { FoodMix } from "../pictures/FoodMix";
+import { FoodPicture, FoodStack } from "../pictures/FoodStack";
+import { NutsHero } from "../pictures/NutsHero";
 import { FoodForm } from "./FoodForm";
 import { AddFoodSheet } from "./LogSheets";
+import { NutsScreen } from "./NutsScreen";
 import { RecipeForm } from "./RecipeForm";
 
-type Tab = "dishes" | "foods" | "mine";
+type Tab = "foods" | "mine";
 type Editor = { type: "food"; food?: Food } | { type: "recipe"; recipe?: Recipe; copyOf?: boolean };
 
 export function Library() {
   const { catalog, showToast } = useAppData();
-  const [tab, setTab] = useState<Tab>("dishes");
+  const [tab, setTab] = useState<Tab>("foods");
   const [query, setQuery] = useState("");
   const [diet, setDiet] = useDietFilter();
   const [openRecipeId, setOpenRecipeId] = useState<string | null>(null);
   const [openFoodId, setOpenFoodId] = useState<string | null>(null);
   const [editor, setEditor] = useState<Editor | null>(null);
   const [logId, setLogId] = useState<string | null>(null);
+  const [nuts, setNuts] = useState(false);
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [nuts]);
 
   const foundRecipes = useMemo(() => (query.trim() ? searchItems(catalog.recipes, query) : catalog.recipes), [catalog.recipes, query]);
   const foundFoods = useMemo(() => (query.trim() ? searchItems(catalog.foods, query) : catalog.foods), [catalog.foods, query]);
@@ -74,75 +83,103 @@ export function Library() {
     showToast(`Deleted ${recipe.name}`);
   }
 
+  const browsing = tab === "foods" && !query.trim();
+  const shownCategories = CATEGORY_IDS.filter((cat) => foods.some((f) => f.category === cat));
+
   return (
-    <div className="screen">
-      <header className="screen-header">
-        <h1 className="h1">Dishes & foods</h1>
-      </header>
-      <Segmented
-        label="Show"
-        hideLabel
-        value={tab}
-        onChange={setTab}
-        options={[
-          { value: "dishes", label: "Home dishes" },
-          { value: "foods", label: "Foods" },
-          { value: "mine", label: "Mine" },
-        ]}
-      />
-      <label className="input-wrap">
-        <span className="sr-only">Search</span>
-        <input className="input" type="search" placeholder="Search" value={query} onChange={(e) => setQuery(e.target.value)} />
-        <span className="unit">
-          <SearchIcon size={20} />
-        </span>
-      </label>
+    <>
+      {nuts ? (
+        <NutsScreen onBack={() => setNuts(false)} onOpenFood={setOpenFoodId} />
+      ) : (
+        <div className="screen foods">
+          <header className="screen-header">
+            <h1 className="h1">Foods</h1>
+          </header>
+          <Segmented
+            label="Show"
+            hideLabel
+            value={tab}
+            onChange={setTab}
+            options={[
+              { value: "foods", label: "All foods" },
+              { value: "mine", label: "Mine" },
+            ]}
+          />
+          <label className="input-wrap">
+            <span className="sr-only">Search</span>
+            <input className="input" type="search" placeholder="Search" value={query} onChange={(e) => setQuery(e.target.value)} />
+            <span className="unit">
+              <SearchIcon size={20} />
+            </span>
+          </label>
 
-      <DietFilterBar filter={diet} onChange={setDiet} />
+          <DietFilterBar filter={diet} onChange={setDiet} />
 
-      {tab === "dishes" && (
-        <>
-          <RecipeList recipes={recipes} onOpen={setOpenRecipeId} />
-          <HiddenByFilter count={foundRecipes.length - recipes.length} />
-        </>
-      )}
+          {browsing && (
+            <button type="button" className="nut-hero plate" onClick={() => setNuts(true)}>
+              <span className="nut-hero-words">
+                <span className="h2">Nuts and seeds</span>
+                <span className="small">Chia, almonds, cashews and more: by the spoon, the handful or 100 g.</span>
+                <span className="nut-hero-go">Have a look</span>
+              </span>
+              <NutsHero />
+            </button>
+          )}
 
-      {tab === "foods" &&
-        (query.trim() ? (
-          <FoodList foods={foods} onOpen={setOpenFoodId} />
-        ) : (
-          CATEGORY_IDS.map((cat) => {
-            const inCat = foods.filter((f) => f.category === cat).sort((a, b) => a.name.localeCompare(b.name));
-            if (inCat.length === 0) return null;
-            return (
-              <section key={cat} className="card stack-sm">
-                <h2 className="eyebrow">{categoryLabel(cat)}</h2>
-                <FoodList foods={inCat} onOpen={setOpenFoodId} />
+          {browsing && shownCategories.length > 1 && (
+            <div className="chips slide" role="group" aria-label="Jump to a group">
+              {shownCategories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  className="chip"
+                  aria-label={`Jump to ${categoryLabel(cat)}`}
+                  onClick={() => document.getElementById(`cat-${cat}`)?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                >
+                  {categoryLabel(cat)}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {tab === "foods" &&
+            (query.trim() ? (
+              <section className="card">
+                <FoodList foods={foods} onOpen={setOpenFoodId} />
               </section>
-            );
-          })
-        ))}
-      {tab === "foods" && <HiddenByFilter count={foundFoods.length - foods.length} />}
+            ) : (
+              <div className="foods-grid">
+                {shownCategories.map((cat) => (
+                  <section key={cat} id={`cat-${cat}`} className="card stack-sm">
+                    <h2 className="h2">{categoryLabel(cat)}</h2>
+                    <FoodList foods={foods.filter((f) => f.category === cat).sort((a, b) => a.name.localeCompare(b.name))} onOpen={setOpenFoodId} />
+                  </section>
+                ))}
+              </div>
+            ))}
+          {tab === "foods" && <HiddenByFilter count={foundFoods.length - foods.length} />}
 
-      {tab === "mine" && (
-        <>
-          <div className="grid-2">
-            <button type="button" className="btn" onClick={() => setEditor({ type: "food" })}>
-              <PlusIcon size={18} /> New food
-            </button>
-            <button type="button" className="btn" onClick={() => setEditor({ type: "recipe" })}>
-              <PlusIcon size={18} /> New dish
-            </button>
-          </div>
-          <section className="card stack-sm">
-            <h2 className="eyebrow">My dishes</h2>
-            {myRecipes.length ? <RecipeList recipes={myRecipes} onOpen={setOpenRecipeId} bare /> : <p className="empty">None yet. Tip: open a home dish and tap "Make my version".</p>}
-          </section>
-          <section className="card stack-sm">
-            <h2 className="eyebrow">My foods</h2>
-            {myFoods.length ? <FoodList foods={myFoods} onOpen={setOpenFoodId} /> : <p className="empty">None yet. Add packs you buy often, from the label.</p>}
-          </section>
-        </>
+          {tab === "mine" && (
+            <>
+              <div className="grid-2">
+                <button type="button" className="btn" onClick={() => setEditor({ type: "food" })}>
+                  <PlusIcon size={18} /> New food
+                </button>
+                <button type="button" className="btn" onClick={() => setEditor({ type: "recipe" })}>
+                  <PlusIcon size={18} /> New dish
+                </button>
+              </div>
+              <section className="card stack-sm">
+                <h2 className="h2">My dishes</h2>
+                {myRecipes.length ? <RecipeList recipes={myRecipes} onOpen={setOpenRecipeId} bare /> : <p className="empty">None yet. Put in what you cook often: the ingredients, and how many servings the pot makes.</p>}
+              </section>
+              <section className="card stack-sm">
+                <h2 className="h2">My foods</h2>
+                {myFoods.length ? <FoodList foods={myFoods} onOpen={setOpenFoodId} /> : <p className="empty">None yet. Add packs you buy often, from the label.</p>}
+              </section>
+            </>
+          )}
+        </div>
       )}
 
       {openRecipe && (
@@ -205,7 +242,7 @@ export function Library() {
         </Sheet>
       )}
       {logId && <AddFoodSheet day={todayKey()} initialMeal={mealForTime()} preselectId={logId} onClose={() => setLogId(null)} />}
-    </div>
+    </>
   );
 }
 
@@ -217,9 +254,10 @@ function RecipeList({ recipes, onOpen, bare }: { recipes: RecipeWithNutrition[];
       {recipes.map((r) => (
         <li key={r.id}>
           <button type="button" className="list-row" onClick={() => onOpen(r.id)}>
+            <FoodStack n={r.perServing} />
             <span className="grow">
               <span className="title">{r.name}</span> {isCustomId(r.id) && !bare && <span className="badge">Mine</span>}
-              <span className="sub" style={{ display: "block" }}>
+              <span className="sub line">
                 1 {r.servingLabel} · {fmtInt(r.perServing.kcal)} kcal · {fmtG(r.perServing.protein)} protein
               </span>
             </span>
@@ -239,11 +277,10 @@ function FoodList({ foods, onOpen }: { foods: Food[]; onOpen: (id: string) => vo
       {foods.map((f) => (
         <li key={f.id}>
           <button type="button" className="list-row" onClick={() => onOpen(f.id)}>
+            <FoodPicture foodId={f.id} n={f.per100g} />
             <span className="grow">
               <span className="title">{f.name}</span> {f.edited && <span className="badge">{text.food.edited}</span>}
-              <span className="sub" style={{ display: "block" }}>
-                {foodSubtitle(f)}
-              </span>
+              <span className="sub line">{foodSubtitle(f)}</span>
             </span>
           </button>
         </li>
@@ -323,6 +360,7 @@ function RecipeDetail(props: {
         </>
       }
     >
+      <FoodMix n={recipe.perServing} />
       {recipe.note && <p className="ink-2">{recipe.note}</p>}
       <p className="small muted">{text.diets[recipe.diet]}</p>
       <div className="card stack-sm">
@@ -399,6 +437,7 @@ function FoodDetail(props: {
         {categoryLabel(food.category)} · {text.diets[food.diet ?? "unknown"]} {food.edited && <span className="badge">{text.food.edited}</span>}
       </p>
       {food.rennet && <p className="small muted">{text.rennetNote}</p>}
+      <FoodMix n={food.per100g} foodId={food.id} />
       <div className="card stack-sm">
         {units.length > 1 ? (
           <Segmented

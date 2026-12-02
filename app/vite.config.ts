@@ -17,6 +17,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import basicSsl from "@vitejs/plugin-basic-ssl";
 import { VitePWA } from "vite-plugin-pwa";
+import { APP } from "./src/lib/app";
 
 const useHttps = process.env.HTTPS === "1";
 
@@ -27,22 +28,27 @@ export default defineConfig({
   // relative base so the built app also works from a sub-folder (e.g. GitHub Pages or S3)
   base: "./",
   build: {
-    // The main file is ~540 kB (React, Dexie, GSAP and the 120-food list). It is stored on the phone
-    // after the first visit, so this size is fine for an installed app; the limit only stops Vite's warning.
-    chunkSizeWarningLimit: 700,
+    // One main file (React, Dexie, GSAP, the food list, the drawings and the 3D figure). It is stored on the phone after the
+    // first visit, so its size is fine for an installed app; the limit only stops Vite's warning.
+    chunkSizeWarningLimit: 900,
   },
   plugins: [
     react(),
+    // the name and description come from src/lib/app.ts, also in index.html
+    {
+      name: "app-name",
+      transformIndexHtml: (html: string) => html.replace("%APP_NAME%", APP.name).replace("%APP_DESCRIPTION%", APP.description),
+    },
     ...(useHttps ? [basicSsl()] : []),
     VitePWA({
       registerType: "autoUpdate",
       includeAssets: ["icons/*.png", "icons/*.svg"],
       manifest: {
-        name: "Gramometer - a meter for your grams",
-        short_name: "Gramometer",
-        description: "Calorie, protein and fibre tracker with home-cooked food built in.",
-        theme_color: "#15171a",
-        background_color: "#f2f1ed",
+        name: APP.name,
+        short_name: APP.name,
+        description: APP.description,
+        theme_color: "#b5e7f5",
+        background_color: "#b5e7f5",
         display: "standalone",
         orientation: "portrait",
         start_url: "./",
@@ -55,8 +61,6 @@ export default defineConfig({
       workbox: {
         // cache the app itself, so it opens without internet
         globPatterns: ["**/*.{js,css,html,png,svg,woff2,json}"],
-        // the 3D dial is only for the Welcome screen: not worth storing on every phone
-        globIgnores: ["**/Dial3D-*.js"],
       },
     }),
   ],

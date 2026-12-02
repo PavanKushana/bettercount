@@ -1,11 +1,12 @@
 /**
- * Today.tsx - the main screen: the day's dial and four meters, the limits line, drinks, the 4 meals with what you
- * logged, and (below the meals) vitamins and minerals with your supplements. "Clear" removes a meal or a day in one go.
- * The arrows at the top move to other days (not into the future).
+ * Today.tsx - the main screen: the figure with the day's food (on the stage), the calories, foods to add with one tap,
+ * four towers, the limits line, ideas, drinks, the 4 meals with what you logged, and (below the meals) vitamins and
+ * minerals with your supplements. "Clear" removes a meal or a day in one go.
+ * The arrows on the stage move to other days (not into the future). On wide screens the stage stays on the left.
  */
 import { useLiveQuery } from "dexie-react-hooks";
 import gsap from "gsap";
-import { useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { copyMeal, db, entriesForDay, supplementLogsForDay, waterForDay } from "../db";
 import { addDays, formatDay, mealForTime, todayKey } from "../lib/dates";
 import { fmtG, fmtInt } from "../lib/format";
@@ -14,14 +15,24 @@ import { motionAllowed } from "../lib/motion";
 import { sumNutrients } from "../lib/nutrition";
 import type { Targets } from "../lib/targets";
 import type { LogEntry, Meal, NutrientTotals, SupplementLog } from "../lib/types";
+import { isQuick } from "../lib/quick";
 import { text } from "../lib/text";
 import { useAppData } from "../state/AppData";
-import { ChevronLeft, ChevronRight, CopyIcon, PlusIcon, TrashIcon } from "../components/Icons";
-import { DayDial } from "../components/Dial";
+import { CopyIcon, PlusIcon, TrashIcon } from "../components/Icons";
 import { NutrientMeters, type MeterMacro } from "../components/Meters";
+import { eatenHour, homeHour } from "../figure/light";
+import { KINDS, type Arrangement } from "../figure/mix";
+import { useStage } from "../figure/Stage";
+import type { Focus } from "../figure/world";
+import { FoodPicture, FoodStack } from "../pictures/FoodStack";
 import { ClearSheet } from "./ClearSheet";
+import { DayNumber, SliceNote } from "./DayHero";
+import { DayStage, type Birth } from "./DayStage";
+import { IdeasCard } from "./Ideas";
 import { AddFoodSheet, EntrySheet, MEALS } from "./LogSheets";
 import { MicrosCard, MicroWarnings } from "./Micros";
+import { SaveMealSheet } from "./QuickMeals";
+import { QuickRow } from "./QuickRow";
 import { WaterCard } from "./WaterCard";
 
 /** The 4 meters for a day: the two goals first (protein, fibre), then the two limits (fat, carbs). */
@@ -38,7 +49,8 @@ const EMPTY: LogEntry[] = [];
 const NO_SUPPLEMENT_LOGS: SupplementLog[] = [];
 
 export function Today({ day, onDayChange }: { day: string; onDayChange: (d: string) => void }) {
-  const { targets, microTargets, showToast } = useAppData();
+  const { targets, microTargets, profile, showToast } = useAppData();
+  const { world, clock } = useStage();
   // The day comes back together with its entries, so we know which day they belong to while switching
   const loaded = useLiveQuery(async () => ({ day, entries: await entriesForDay(day) }), [day]);
   const entries = loaded?.entries ?? EMPTY;
@@ -53,18 +65,43 @@ export function Today({ day, onDayChange }: { day: string; onDayChange: (d: stri
   const [adding, setAdding] = useState<Meal | null>(null);
   const [editing, setEditing] = useState<LogEntry | null>(null);
   const [clearing, setClearing] = useState(false);
+  const [savingMeal, setSavingMeal] = useState<Meal | null>(null);
+  const [by, setBy] = useState<Arrangement>("eaten");
+  const [focus, setFocus] = useState<Focus | null>(null);
+  const [scrub, setScrub] = useState<number | null>(null); // the hour the sun is held at
+  const birth = useRef<Birth | null>(null);
   const meals = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    setFocus(null);
+    setScrub(null);
+  }, [day]);
 
-  if (!targets) return null;
   const today = todayKey();
   const isToday = day === today;
-  const totals = sumNutrients(entries.map((e) => e.nutrients));
+  const home = homeHour(isToday, clock);
+  // what is eaten at the sun's hour. Everything, while the sun rests.
+  const shown = useMemo(() => (scrub === null ? entries : entries.filter((e) => eatenHour(e.meal, home) <= scrub + 0.001)), [entries, scrub, home]);
+  const totals = useMemo(() => sumNutrients(entries.map((e) => e.nutrients)), [entries]);
+  const shownTotals = useMemo(() => (shown === entries ? totals : sumNutrients(shown.map((e) => e.nutrients))), [shown, entries, totals]);
+  const left = useMemo(
+    () => ({
+      kcal: (targets?.kcal ?? 0) - totals.kcal,
+      protein: Math.max((targets?.protein ?? 0) - totals.protein, 0),
+      fiber: Math.max((targets?.fiber ?? 0) - totals.fiber, 0),
+    }),
+    [targets, totals],
+  );
+
+  if (!targets) return null;
   const satOver = (totals.satFat ?? 0) > targets.satFatMax;
   const saltOver = (totals.salt ?? 0) > targets.saltMax;
   const micros = dayMicros(entries.map((e) => e.nutrients), supplementLogs);
   const microWarnings = microTargets ? upperLimitWarnings(micros, microTargets) : [];
-  const missingFibre = entries.filter((e) => e.nutrients.fiber === null || e.nutrients.fiberPartial).length;
+  const quickCount = entries.filter(isQuick).length;
+  const missingFibre = entries.filter((e) => !isQuick(e) && (e.nutrients.fiber === null || e.nutrients.fiberPartial)).length;
   const missingMicros = entries.filter((e) => !hasMicroData(e.nutrients)).length;
+  const title = isToday ? "Today" : day === addDays(today, -1) ? "Yesterday" : formatDay(day);
+  const lifted = focus && "kind" in focus ? (KINDS[focus.kind] as MeterMacro["key"]) : null;
 
   /** "Same as yesterday": copies yesterday's entries of one meal to this day. */
   async function repeatMeal(meal: Meal) {
@@ -76,26 +113,38 @@ export function Today({ day, onDayChange }: { day: string; onDayChange: (d: stri
   async function sweep(meal: Meal | null) {
     const rows = meals.current?.querySelectorAll(meal ? `[data-meal="${meal}"] .entry-row` : ".entry-row");
     if (!rows?.length || !motionAllowed()) return;
-    await gsap.to(rows, { x: 90, rotationY: 35, opacity: 0, duration: 0.32, ease: "power2.in", stagger: { amount: 0.3 } });
+    await gsap.to(rows, { x: (i: number) => (i % 2 ? -70 : 70), opacity: 0, duration: 0.34, ease: "power2.in", stagger: { amount: 0.3 } });
   }
 
   return (
-    <div className="screen has-fab">
-      <header className="screen-header">
-        <button type="button" className="icon-btn" aria-label="Previous day" onClick={() => onDayChange(addDays(day, -1))}>
-          <ChevronLeft />
-        </button>
-        <div style={{ textAlign: "center" }}>
-          <h1 className="h1">{isToday ? "Today" : day === addDays(today, -1) ? "Yesterday" : formatDay(day)}</h1>
-          <p className="small muted">{isToday || day === addDays(today, -1) ? formatDay(day) : " "}</p>
-        </div>
-        <button type="button" className="icon-btn" aria-label="Next day" onClick={() => onDayChange(addDays(day, 1))} disabled={day >= today}>
-          <ChevronRight />
-        </button>
-      </header>
-
-      <DayDial kcal={totals.kcal} kcalTarget={targets.kcal} />
-      <NutrientMeters macros={dayMacros(totals, targets)} day={loaded?.day === day ? day : null} />
+    <div className="screen today has-fab">
+      <DayStage
+        day={day}
+        isToday={isToday}
+        onDayChange={onDayChange}
+        entries={entries}
+        shown={shown}
+        totals={totals}
+        shownTotals={shownTotals}
+        targets={targets}
+        by={by}
+        focus={focus}
+        onFocus={setFocus}
+        home={home}
+        hour={scrub ?? home}
+        onScrub={setScrub}
+        birth={birth}
+      />
+      <DayNumber day={day} title={title} shownTotals={shownTotals} targets={targets} scrub={scrub} />
+      <QuickRow day={day} meal={isToday ? mealForTime() : "lunch"} left={left} birth={birth} />
+      <NutrientMeters
+        macros={dayMacros(shownTotals, targets)}
+        day={loaded?.day === day ? day : null}
+        lifted={lifted}
+        onLift={(key) => setFocus(key === null ? null : { kind: KINDS.indexOf(key) })}
+        onCheer={(both) => world?.cheer(both)}
+      />
+      <SliceNote shown={shown} targets={targets} focus={focus} by={by} onBy={setBy} />
 
       <div className="limits" aria-label="Daily limits">
         <span className={satOver ? "over" : undefined}>
@@ -110,10 +159,11 @@ export function Today({ day, onDayChange }: { day: string; onDayChange: (d: stri
           Sugar <b>{fmtG(totals.sugar ?? 0)}</b>
         </span>
       </div>
-
       {missingFibre > 0 && <p className="small muted">{text.fibreMissing(missingFibre)}</p>}
-
+      {quickCount > 0 && <p className="small muted">{text.quickMissing(quickCount)}</p>}
       <MicroWarnings warnings={microWarnings} />
+
+      {isToday && profile?.planChosen !== false && <IdeasCard day={day} meal={mealForTime()} left={left} />}
 
       <WaterCard day={day} ml={water} />
 
@@ -132,15 +182,14 @@ export function Today({ day, onDayChange }: { day: string; onDayChange: (d: stri
           const kcal = items.reduce((s, e) => s + e.nutrients.kcal, 0);
           const yesterdayCount = yesterday.filter((e) => e.meal === meal).length;
           return (
-            <section className="meal" key={meal} data-meal={meal} aria-label={label}>
+            <section className={items.length ? "meal plate has-food" : "meal plate"} key={meal} data-meal={meal} aria-label={label}>
               <div className="meal-header">
                 <h3 className="h3">{label}</h3>
                 {items.length > 0 && <span className="meal-kcal">{fmtInt(kcal)} kcal</span>}
                 <button
                   type="button"
-                  className="icon-btn"
+                  className="icon-btn meal-add"
                   aria-label={`Add to ${label.toLowerCase()}`}
-                  style={items.length === 0 ? { marginLeft: "auto" } : undefined}
                   onClick={() => setAdding(meal)}
                 >
                   <PlusIcon />
@@ -148,22 +197,24 @@ export function Today({ day, onDayChange }: { day: string; onDayChange: (d: stri
               </div>
               {items.map((e) => (
                 <button type="button" className="entry-row" key={e.id} onClick={() => setEditing(e)}>
+                  {e.kind === "food" ? <FoodPicture foodId={e.refId} n={e.nutrients} size={42} /> : <FoodStack n={e.nutrients} size={42} />}
                   <span className="grow">
-                    <span className="title" style={{ display: "block" }}>
-                      {e.name}
-                    </span>
+                    <span className="title">{e.name}</span>
                     <span className="sub">{e.amountLabel}</span>
                   </span>
                   <span className="end">
                     <b>{fmtInt(e.nutrients.kcal)}</b> kcal
-                    <span className="sub" style={{ display: "block" }}>
-                      {fmtG(e.nutrients.protein)} protein
-                    </span>
+                    <span className="sub">{fmtG(e.nutrients.protein)} protein</span>
                   </span>
                 </button>
               ))}
+              {items.some((e) => !isQuick(e)) && (
+                <button type="button" className="link-btn small save-meal" onClick={() => setSavingMeal(meal)}>
+                  Save as my meal
+                </button>
+              )}
               {items.length === 0 && yesterdayCount > 0 && (
-                <button type="button" className="btn btn-sm btn-ghost" style={{ marginBottom: 6, paddingLeft: 0 }} onClick={() => void repeatMeal(meal)}>
+                <button type="button" className="btn btn-sm btn-ghost repeat-meal" onClick={() => void repeatMeal(meal)}>
                   <CopyIcon size={18} /> Same as yesterday ({yesterdayCount})
                 </button>
               )}
@@ -174,9 +225,7 @@ export function Today({ day, onDayChange }: { day: string; onDayChange: (d: stri
 
       <MicrosCard day={day} micros={micros} logs={supplementLogs} missingCount={missingMicros} />
 
-      <p className="small muted" style={{ textAlign: "center" }}>
-        Estimates for healthy adults, not medical advice.
-      </p>
+      <p className="small muted today-note">Estimates for healthy adults, not medical advice.</p>
 
       <button type="button" className="fab" aria-label="Add food" onClick={() => setAdding(isToday ? mealForTime() : "lunch")}>
         <PlusIcon size={28} />
@@ -184,6 +233,13 @@ export function Today({ day, onDayChange }: { day: string; onDayChange: (d: stri
 
       {adding && <AddFoodSheet day={day} initialMeal={adding} onClose={() => setAdding(null)} />}
       {editing && <EntrySheet entry={editing} onClose={() => setEditing(null)} />}
+      {savingMeal && (
+        <SaveMealSheet
+          entries={entries.filter((e) => e.meal === savingMeal)}
+          suggestedName={`My ${MEALS.find((m) => m.value === savingMeal)!.label.toLowerCase()}`}
+          onClose={() => setSavingMeal(null)}
+        />
+      )}
       {clearing && (
         <ClearSheet
           day={day}

@@ -1,0 +1,118 @@
+/*
+ * week.css - the Week screen: the chosen day and the seven towers.
+ */
+.week-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.week-head .day-title {
+  margin: 0;
+}
+/* at the feet of the figures */
+.week-letters span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform, opacity; /* they move at every frame: the graphics chip moves them, the page is not painted again */
+  min-width: 25px;
+  padding: 2px 6px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+.week-letters .on {
+  background: var(--ink);
+  color: var(--page);
+}
+.towers {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+/* the target: ten plates of 8 px and their gaps, above the letters and numbers */
+.towers-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(52px + 10 * 10px);
+  border-top: 2px dashed var(--ink);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.towers-line span {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  font-size: 12px;
+  font-weight: 620;
+}
+.tower-day {
+  display: grid;
+  grid-template-rows: 144px 26px 22px;
+  justify-items: center;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  cursor: pointer;
+}
+.tower-pile {
+  align-self: end;
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  margin-bottom: 2px;
+}
+.tower-pile i {
+  height: 8px;
+  border-radius: 3px;
+  transition: transform 0.45s calc(var(--i) * 12ms) var(--spring);
+  animation: plate-in 0.5s calc(var(--i) * 22ms) var(--spring) backwards;
+}
+.tower-pile i:nth-child(even) {
+  --dx: 24px;
+}
+@keyframes plate-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--dx, -24px));
+  }
+}
+@media (hover: hover) {
+  .tower-day:hover .tower-pile i:nth-child(odd) {
+    transform: translateX(-2px);
+  }
+  .tower-day:hover .tower-pile i:nth-child(even) {
+    transform: translateX(2px);
+  }
+}
+.tower-day[aria-pressed="true"] .tower-pile i:nth-child(odd) {
+  transform: translateX(-3.5px);
+}
+.tower-day[aria-pressed="true"] .tower-pile i:nth-child(even) {
+  transform: translateX(3.5px);
+}
+.tower-letter {
+  min-width: 26px;
+  padding: 1px 6px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  transition: background 0.25s, color 0.25s;
+}
+.tower-day[aria-pressed="true"] .tower-letter {
+  background: var(--ink);
+  color: var(--card);
+}
+.tower-kcal {
+  font-size: 12px;
+  color: var(--ink-2);
+}

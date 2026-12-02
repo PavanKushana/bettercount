@@ -1,0 +1,490 @@
+/*
+ * today.css - the Today screen under the stage: the big number, foods to add with one tap, the four towers, limits,
+ * ideas, drinks and the meals.
+ */
+
+/* ---------- the number ---------- */
+.day-hero,
+.day-pick {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.day-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 9px;
+  margin-bottom: 5px;
+}
+.day-number {
+  font-size: clamp(44px, 13vw, 58px);
+  font-stretch: 122%;
+  font-variant-numeric: tabular-nums;
+}
+.day-word {
+  margin-top: 1px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.day-left {
+  flex: none;
+  text-align: right;
+  line-height: 1.25;
+}
+.day-left b {
+  display: block;
+  font: 800 25px/1.1 var(--display);
+  font-stretch: 110%;
+}
+.day-left span {
+  display: block;
+}
+.day-left .over {
+  color: var(--critical);
+  font-weight: 700;
+}
+
+/* ---------- add something: tap it, or carry it up to the body ---------- */
+.quick-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-anchor: none; /* when better foods come in front, the row stays at its start */
+  scrollbar-width: none;
+  margin: 8px -18px 0;
+  padding: 3px 18px 4px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.quick-row::-webkit-scrollbar {
+  display: none;
+}
+.quick-food {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  flex: 0 0 128px;
+  padding: 12px 12px 11px;
+  text-align: left;
+  line-height: 1.25;
+}
+button.plate.quick-food {
+  touch-action: pan-x; /* sideways scrolls the row, up carries the food */
+}
+.quick-food b {
+  font-size: 15px;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.quick-food .small {
+  margin-top: auto;
+  font-size: 13.5px;
+  text-wrap: balance;
+}
+.quick-picture {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+}
+.quick-picture > .food-stack + .food-stack {
+  display: none; /* no drawing of its own: the stack is enough */
+}
+/* the food in the finger */
+.carry {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  margin: -44px 0 0 -40px;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: var(--card);
+  box-shadow: 0 2px 0 var(--page), 0 6px 0 var(--edge);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+/* ---------- four towers ---------- */
+.meters {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.meter {
+  --c: var(--protein);
+}
+.meter.fiber { --c: var(--fiber); }
+.meter.fat { --c: var(--fat); }
+.meter.carbs { --c: var(--carbs); }
+.meter-btn {
+  width: 100%;
+  padding: 4px 0;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.meter-look,
+.meter-look > span {
+  display: block;
+}
+.meter-name {
+  font-weight: 700;
+  font-size: 15px;
+}
+.meter-btn[aria-pressed="true"] .meter-name {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--c);
+  text-underline-offset: 4px;
+}
+.meter-value {
+  font: 800 18px/1.15 var(--display);
+  font-stretch: 104%;
+}
+.meter-of {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.meter-look > .tower {
+  display: grid;
+  gap: 3px;
+  margin: 7px 0 6px;
+}
+.tower-plate {
+  position: relative;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--off);
+  overflow: hidden;
+  transition: transform 0.35s calc(var(--i) * 12ms) var(--spring);
+}
+.tower-plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  background: var(--c);
+  transform: translateX(calc((1 - var(--full)) * -101%));
+  transition: transform 0.55s calc(var(--i) * 22ms) var(--spring);
+}
+/* the plates slide in from both sides */
+.tower-plate:nth-child(even)::after {
+  transform: translateX(calc((1 - var(--full)) * 101%));
+}
+.tower-plate.over {
+  opacity: 0;
+  transform: translateY(-14px);
+  transition: opacity 0.3s, transform 0.5s var(--spring);
+}
+.tower-plate.over.on {
+  opacity: 1;
+  transform: none;
+  overflow: visible;
+  box-shadow: 0 0 0 1.5px var(--page), 0 0 0 3.5px var(--ink);
+}
+.tower.limit .tower-plate.over.on {
+  --c: var(--critical);
+}
+.meter-btn:is(:active, [aria-pressed="true"]) .tower-plate:not(.over):nth-child(odd) {
+  transform: translateX(-4px);
+}
+.meter-btn:is(:active, [aria-pressed="true"]) .tower-plate:not(.over):nth-child(even) {
+  transform: translateX(4px);
+}
+.tower.cheer .tower-plate {
+  animation: cheer 0.7s calc(var(--i) * 45ms) var(--spring);
+}
+@keyframes cheer {
+  30% {
+    transform: translateX(9px) scaleX(1.08);
+  }
+}
+.meter-look > .meter-status {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--ink-2);
+}
+.meter-status.good {
+  color: var(--good-text);
+  font-weight: 700;
+}
+.meter-status.over {
+  color: var(--critical);
+  font-weight: 700;
+}
+
+/* ---------- what the touched slice is ---------- */
+.slice-note-box {
+  display: grid;
+  gap: 10px;
+}
+.slice-note {
+  min-height: 1.5em;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.slice-note b {
+  color: var(--ink);
+}
+.limits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.limits b {
+  color: var(--ink);
+}
+.limits .over,
+.limits .over b {
+  color: var(--critical);
+  font-weight: 700;
+}
+
+/* ---------- what can I eat: the one dark card ---------- */
+.ideas-card {
+  --behind: var(--deep);
+  padding: 18px;
+  border-radius: var(--r-lg);
+  background: var(--deep);
+  color: var(--on-deep);
+  box-shadow: 0 2px 0 var(--page), 0 6px 0 var(--deep-edge);
+  margin-bottom: 6px;
+}
+.ideas-card .h2 {
+  font-size: 18px;
+}
+.ideas-card .btn {
+  --plate-edge: color-mix(in srgb, var(--deep-2) 55%, #000000);
+  background: var(--deep-2);
+}
+.ideas-card > .small {
+  color: var(--on-deep-2);
+}
+.idea-pair {
+  --plate-edge: var(--sun);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 13px;
+  width: 100%;
+  padding: 14px;
+  color: var(--ink);
+  text-align: left;
+  animation: idea-in 0.5s var(--spring);
+}
+@keyframes idea-in {
+  from {
+    opacity: 0;
+    transform: translateX(46px);
+  }
+}
+.idea-name {
+  line-height: 1.2;
+}
+.idea-numbers {
+  grid-column: 1 / -1;
+  color: var(--ink-2);
+}
+.idea-pictures {
+  display: flex;
+  flex: none;
+}
+.idea-pictures > * + * {
+  margin-left: 8px;
+}
+.idea-plus {
+  grid-column: 3;
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--sun);
+  color: var(--on-sun);
+}
+.idea-turn {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+.idea-turn svg {
+  transition: transform 0.6s var(--spring);
+}
+@media (hover: hover) {
+  .idea-turn:hover svg {
+    transform: rotate(180deg);
+  }
+}
+.idea-row {
+  display: flex;
+  align-items: center;
+}
+.idea-row .list-row {
+  min-width: 0;
+}
+
+/* ---------- drinks: six glasses of five plates ---------- */
+.water {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.water-read {
+  font: 800 19px var(--display);
+  font-stretch: 106%;
+}
+.glasses {
+  display: flex;
+  justify-content: space-between;
+  max-width: 340px;
+}
+.glass {
+  display: grid;
+  gap: 2px;
+  width: 38px;
+  justify-items: center;
+}
+.glass i {
+  position: relative;
+  width: calc(60% + var(--i) * 9%); /* a tumbler: wider at the top */
+  height: 8px;
+  border-radius: 2.5px;
+  background: var(--off);
+  overflow: hidden;
+}
+.glass i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 2.5px;
+  background: var(--water);
+  transform: translateX(-101%);
+  transition: transform 0.45s calc(var(--i) * 40ms) var(--spring);
+}
+.glass i:nth-child(even)::after {
+  transform: translateX(101%);
+}
+.glass i.on::after {
+  transform: none;
+}
+.glass.full {
+  animation: glass-full 0.6s 0.2s var(--spring);
+}
+@keyframes glass-full {
+  30% {
+    transform: translateY(-7px);
+  }
+}
+
+/* ---------- meals ---------- */
+.meals {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.meal {
+  --behind: var(--page);
+  padding: 4px 10px 6px 16px;
+  border-radius: var(--r-lg);
+}
+.meal-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 50px;
+}
+.meal-header .h3 {
+  font-size: 18px;
+}
+.meal-kcal {
+  margin-left: auto;
+  font-size: 15px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.meal-add {
+  background: var(--card-2);
+}
+.meal-header > .h3 + .meal-add {
+  margin-left: auto;
+}
+.entry-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 62px;
+  padding: 9px 2px;
+  border: none;
+  border-top: 2px solid var(--line);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  animation: row-in 0.55s var(--spring) backwards;
+}
+.entry-row:nth-of-type(even) {
+  --dx: 40px;
+}
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--dx, -40px));
+  }
+}
+.entry-row .title {
+  display: block;
+  font-weight: 620;
+}
+.entry-row .sub {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+}
+.entry-row .end {
+  margin-left: auto;
+  flex: none;
+  text-align: right;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.save-meal {
+  margin: 2px 0 4px;
+}
+.repeat-meal {
+  margin: 0 0 6px;
+  padding-left: 0;
+}
+
+@media (max-width: 359px) {
+  .quick-hint {
+    display: none;
+  }
+  .meters {
+    gap: 7px;
+  }
+  .meter-value {
+    font-size: 16px;
+  }
+}

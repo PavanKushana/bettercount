@@ -11,6 +11,8 @@ import {
   copyMeal,
   db,
   deleteAllData,
+  deleteSavedMeal,
+  saveMeal,
   deleteCustomFood,
   entriesBetween,
   entriesForDay,
@@ -324,5 +326,38 @@ describe("changes to built-in foods", () => {
     expect(await favouriteIds()).toEqual(["r-idli"]);
     expect((await entriesForDay("2026-11-20"))[0].nutrients).toEqual(nutrients);
     expect(await db.foodEdits.count()).toBe(0);
+  });
+});
+
+describe("saved meals", () => {
+  const meal = { id: "meal-1", name: "Porridge", items: [{ refId: "usda-173904", unit: "1 serving (40 g)", quantity: 1, base: 40 }] };
+
+  it("can be saved, deleted, and are in the backup; broken ones are skipped", async () => {
+    await saveMeal(meal);
+    const backup = JSON.parse(JSON.stringify(await exportAll()));
+    await deleteSavedMeal("meal-1");
+    expect(await db.savedMeals.count()).toBe(0);
+    backup.savedMeals.push({ id: "meal-2" }, null);
+    await importAll(backup);
+    expect((await db.savedMeals.toArray()).map((m) => m.name)).toEqual(["Porridge"]);
+    delete backup.savedMeals;
+    await expect(importAll(backup)).resolves.toMatchObject({ entries: 0 });
+  });
+
+  it("a phone with the third database version keeps its data after the update", async () => {
+    db.close();
+    await Dexie.delete("gramometer");
+    const old = new Dexie("gramometer");
+    old.version(1).stores({
+      profile: "id", entries: "id, date, refId, updatedAt", foods: "id, name, updatedAt", recipes: "id, name, updatedAt",
+      weights: "date", supplements: "id, updatedAt", supplementLogs: "id, date, supplementId, updatedAt",
+    });
+    old.version(2).stores({ water: "date", waists: "date", favourites: "refId, addedAt" });
+    old.version(3).stores({ foodEdits: "id" });
+    await old.table("foodEdits").put({ id: "usda-171265", changes: { per100g: { fat: 3.5 } }, updatedAt: 1 });
+    old.close();
+    await db.open();
+    expect(await db.foodEdits.count()).toBe(1);
+    expect(await db.savedMeals.count()).toBe(0);
   });
 });

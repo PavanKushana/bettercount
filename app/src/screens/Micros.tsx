@@ -6,7 +6,7 @@
  *  - MicroWarnings (Today, under the limits line): upper-limit warnings, so they are seen straight away.
  *  - WeekMicros (Week): the average a day for the week.
  *
- * It sits BELOW the meals on purpose: the dial stays the main picture, these are the extra details.
+ * It sits BELOW the meals on purpose: the figure stays the main picture, these are the extra details.
  * The bars use a neutral colour, not the four nutrient colours (those belong to the meters on top).
  */
 import { setSupplementTaken } from "../db";

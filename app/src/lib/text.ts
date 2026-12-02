@@ -48,7 +48,7 @@ export const text = {
 
   filter: {
     label: "Diet",
-    all: "All food",
+    all: "Any diet",
     vegetarian: "Vegetarian",
     vegan: "Vegan",
     noEggs: "No eggs",
@@ -120,6 +120,33 @@ export const text = {
     wasReset: (name: string) => `${name} is back to the original`,
     typedByYou: "Typed in by you.",
   },
+
+  amount: {
+    raw: "These numbers are for the raw or dry food: take the amount before cooking. Already cooked? Look for the cooked one.",
+    about: "Bowls, spoons and pieces differ from kitchen to kitchen, so this is an about number.",
+    useExact: "Exact amount (grams or ml)",
+    useMeasures: "Back to bowls, spoons and pieces",
+  },
+
+  slices: {
+    title: "The day as a body",
+    hint: "Touch a slice to see its food. One slice is 1% of your day.",
+    empty: "The body fills with slices as you eat: one for every 1% of your calories. Fibre lifts the left arm, protein the right one.",
+    count: (n: number) => `${n} slice${n === 1 ? "" : "s"}`,
+    free: "Still free",
+    freeSmall: (n: number) => `one of ${n} slices`,
+    arrange: "Arrange the slices",
+    byEaten: "As eaten",
+    byNutrient: "By nutrient",
+    from: "Where its calories come from",
+    kinds: { protein: "Protein", fiber: "Fibre", carbs: "Carbs", fat: "Fat", other: "Other" },
+    otherHint: "Other: calories the four nutrients do not explain, like alcohol.",
+    noCalories: "No calories, so no slices.",
+    rule: "Per gram: protein and carbs 4 kcal, fat 9, fibre 2.",
+  },
+
+  quickMissing: (n: number) =>
+    `${n} quick entr${n === 1 ? "y has" : "ies have"} only calories: fat, carbs, fibre (and often protein) are not counted.`,
 
   fibreMissing: (n: number) =>
     `Fibre is "at least": ${n} item${n === 1 ? " has" : "s have"} no full fibre number, so the total can be a little low.`,

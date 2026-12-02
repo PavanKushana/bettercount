@@ -7,6 +7,7 @@ What it checks:
                 no negative numbers; protein + carbs + fat + fibre is never more than 100 g in 100 g;
                 calories stay below 900 per 100 g (pure fat has about 900); every portion has grams.
   recipes.json  every dish has servings and ingredients, and every ingredient is a real food from foods.json.
+  nuts.json     every nut and seed points to a real food, a tablespoon is about three teaspoons, weights are believable.
 
 How to run (from the repository root):
   python -I tools/check_food_data.py
@@ -93,14 +94,36 @@ def check_recipes(recipes: list, food_ids: set) -> list:
     return problems
 
 
+def check_nuts(nuts: list, food_ids: set) -> list:
+    """Return a list of problems found in the nuts and seeds (empty list = all good)."""
+    problems = []
+    for nut in nuts:
+        for v in nut["variants"]:
+            name = f"{nut['name']} ({v['label']})"
+            if v["foodId"] not in food_ids:
+                problems.append(f"{name}: '{v['foodId']}' is not in foods.json")
+            if not 1 <= v["tbsp"] <= 20:  # 15 ml of seeds or nut butter
+                problems.append(f"{name}: a tablespoon of {v['tbsp']} g is not believable")
+            if not 2.4 <= v["tbsp"] / v["tsp"] <= 3.6:
+                problems.append(f"{name}: {v['tbsp']} g is not about three times {v['tsp']} g")
+            if "piece" in v and not 0.1 <= v["piece"]["grams"] <= 15:
+                problems.append(f"{name}: a piece of {v['piece']['grams']} g is not believable")
+            for key, value in v["extras"].items():
+                if value is not None and value < 0:
+                    problems.append(f"{name}: '{key}' is negative ({value})")
+    return problems
+
+
 def main() -> None:
-    """Load both files, run the checks, print a short report and exit with 1 if anything is wrong."""
+    """Load the files, run the checks, print a short report and exit with 1 if anything is wrong."""
     foods = json.loads((DATA / "foods.json").read_text(encoding="utf-8"))
     recipes = json.loads((DATA / "recipes.json").read_text(encoding="utf-8"))
+    nuts = json.loads((DATA / "nuts.json").read_text(encoding="utf-8"))
 
     usda = sum(1 for f in foods if f.get("source", {}).get("type") == "usda")
     print(f"Foods: {len(foods)} ({usda} from USDA, {len(foods) - usda} from Open Food Facts)")
     print(f"Home-cooked dishes: {len(recipes)}")
+    print(f"Nuts and seeds: {len(nuts)}")
 
     print("\nA few foods (per 100 g):")
     for fid in ("usda-171477", "usda-172421", "usda-168878", "usda-173904", "usda-168462"):
@@ -110,7 +133,8 @@ def main() -> None:
             print(f"  {food['name']:<26} {n['kcal']:>4} kcal  protein {n['protein']:>4} g  "
                   f"carbs {n['carbs']:>4} g  fat {n['fat']:>4} g  fibre {n['fiber']:>4} g")
 
-    problems = check_foods(foods) + check_recipes(recipes, {f["id"] for f in foods})
+    food_ids = {f["id"] for f in foods}
+    problems = check_foods(foods) + check_recipes(recipes, food_ids) + check_nuts(nuts, food_ids)
     if problems:
         print(f"\n{len(problems)} problem(s):")
         for p in problems:

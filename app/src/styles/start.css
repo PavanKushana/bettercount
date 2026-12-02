@@ -1,0 +1,264 @@
+/*
+ * start.css - the first start: the welcome, the questions under the stage, and the pages after them.
+ */
+
+.start {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 540px;
+  min-height: calc(100dvh - var(--stage-h));
+  margin: 0 auto;
+  padding: 8px 18px calc(env(safe-area-inset-bottom) + 20px);
+}
+
+/* ---------- hello ---------- */
+.wordmark {
+  margin: 0;
+  font: 800 19px/1 var(--display);
+  font-stretch: 120%;
+  animation: word-stretch 1s var(--spring) backwards;
+}
+/* the name stretches like a body in the morning */
+@keyframes word-stretch {
+  from {
+    opacity: 0;
+    font-stretch: 60%;
+  }
+}
+/* as big as the column allows, so the words always fit on one line */
+.hello-tagline {
+  container-type: inline-size;
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+.hello-tagline > span {
+  font-size: clamp(22px, 9cqi, 40px);
+  opacity: 0;
+}
+.hello-tagline > span.said {
+  opacity: 1;
+}
+.tries {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.tries li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 6px;
+  padding: 9px 4px 8px;
+  border-radius: var(--r-sm);
+  background: var(--card);
+  box-shadow: 0 2px 0 var(--page), 0 5px 0 var(--edge);
+  margin-bottom: 5px;
+  font-size: 13.5px;
+  font-weight: 620;
+  line-height: 1.15;
+  text-align: center;
+}
+.tries .sun-disc {
+  width: 20px;
+  height: 20px;
+  background: var(--off);
+  -webkit-mask: repeating-linear-gradient(#000 0 3.4px, transparent 3.4px 5px);
+  mask: repeating-linear-gradient(#000 0 3.4px, transparent 3.4px 5px);
+  transition: background 0.3s, transform 0.5s var(--spring);
+}
+.tries .done .sun-disc {
+  background: var(--sun);
+  transform: scale(1.25);
+}
+.hello-note {
+  text-align: center;
+}
+.start .btn-block {
+  min-height: 54px;
+  font-size: 17px;
+}
+
+/* ---------- the questions ---------- */
+/* the way: a sun that rises with every answer */
+.quiz-progress {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 8px);
+  left: 64px;
+  right: 64px;
+  height: 46px;
+}
+.quiz-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: 7px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0.3;
+}
+.quiz-progress .sun-disc {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  margin: -2px 0 0 -13px;
+  -webkit-mask: repeating-linear-gradient(#000 0 4.6px, transparent 4.6px 6.2px);
+  mask: repeating-linear-gradient(#000 0 4.6px, transparent 4.6px 6.2px);
+  transition: left 0.9s var(--spring), top 0.9s var(--spring);
+}
+.quiz-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+.quiz-title {
+  margin: 0;
+  font: 820 clamp(24px, 7.2vw, 34px) / 1.06 var(--display);
+  font-stretch: 114%;
+  letter-spacing: -0.01em;
+}
+.quiz-why {
+  color: var(--ink-2);
+}
+.stage-text {
+  margin-top: -8px;
+  font-weight: 620;
+}
+.quiz .input {
+  min-height: 62px;
+  font: 800 26px var(--display);
+  font-stretch: 112%;
+}
+.quiz .field-error {
+  padding: 9px 14px;
+  border-radius: var(--r-sm);
+  background: var(--block-bg);
+  color: var(--ink);
+  font-weight: 700;
+}
+.quiz-foot {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+.quiz-foot.column {
+  flex-direction: column;
+  align-items: stretch;
+}
+.welcome-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex: 1;
+}
+
+/* the two first answers */
+.sex-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.sex-card {
+  padding: 30px 12px;
+  font: 780 20px var(--display);
+  font-stretch: 110%;
+}
+.sex-card[aria-checked="true"] {
+  --plate-edge: var(--primary-edge);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+/* ---------- what would you like to know ---------- */
+.pick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pick-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 13px 15px;
+  text-align: left;
+}
+/* a picked card stays pressed */
+.pick-card[aria-checked="true"],
+.goal-card[aria-checked="true"] {
+  --plate-edge: var(--primary-edge);
+  background: var(--primary);
+  color: var(--on-primary);
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--behind), 0 2px 0 var(--plate-edge);
+}
+.pick-card[aria-checked="true"] .muted {
+  color: color-mix(in srgb, var(--on-primary) 80%, transparent);
+}
+.pick-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 50px;
+  height: 50px;
+  border-radius: var(--r-sm);
+  background: var(--card-2);
+  color: var(--ink);
+  transition: background 0.25s, color 0.25s;
+}
+.pick-card[aria-checked="true"] .pick-icon {
+  background: var(--sun);
+  color: var(--on-sun);
+}
+.pick-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 2px solid var(--line-strong);
+}
+.pick-card[aria-checked="true"] .pick-mark {
+  background: var(--sun);
+  border-color: var(--sun);
+  color: var(--on-sun);
+}
+.pick-card[aria-checked="true"] .pick-mark::after {
+  transform: none;
+  opacity: 1;
+}
+
+@media (min-width: 1000px) {
+  .start {
+    min-height: 100dvh;
+    justify-content: center;
+    padding: 48px 48px 48px 0;
+  }
+  .start.welcome {
+    justify-content: flex-start;
+  }
+  .quiz-body {
+    flex: none;
+  }
+  .quiz-foot {
+    margin-top: 0;
+  }
+  .wordmark {
+    font-size: 22px;
+  }
+  .hello-note {
+    text-align: left;
+  }
+  .quiz-progress {
+    top: 22px;
+    left: 20%;
+    right: calc(20% + 60px);
+    height: 70px;
+  }
+}

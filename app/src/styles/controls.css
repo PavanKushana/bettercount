@@ -1,0 +1,837 @@
+/*
+ * controls.css - everything people press, choose or type into: plates, buttons, chips, fields, the plate ruler,
+ * pop-up sheets, the short message (toast), the tab bar and the plus button.
+ * The signature: a thin plate with a second one under it. The gap between them closes when you press.
+ */
+
+/* ---------- plates ---------- */
+.plate,
+.btn,
+.chip {
+  --gap: 2px;
+  --deep-by: 4px; /* how thick the plate under it is */
+  box-shadow: 0 var(--gap) 0 var(--behind), 0 calc(var(--gap) + var(--deep-by)) 0 var(--plate-edge, var(--edge));
+  margin-bottom: calc(var(--gap) + var(--deep-by));
+  transition: transform 0.4s var(--spring), box-shadow 0.4s var(--spring), background 0.25s, color 0.25s;
+}
+.plate {
+  position: relative;
+  border: none;
+  border-radius: var(--r-md);
+  background: var(--card);
+}
+button.plate {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button.plate:active,
+.plate.down,
+.btn:active,
+.chip:active {
+  transform: translateY(var(--deep-by));
+  box-shadow: 0 0 0 var(--behind), 0 var(--gap) 0 var(--plate-edge, var(--edge));
+  transition-duration: 0.07s;
+}
+@media (hover: hover) {
+  button.plate:hover:not(:active, :disabled),
+  .btn:hover:not(:active, :disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 calc(var(--gap) + 2px) 0 var(--behind), 0 calc(var(--gap) + var(--deep-by) + 2px) 0 var(--plate-edge, var(--edge));
+  }
+}
+.plate:disabled,
+.btn:disabled,
+.chip:disabled {
+  transform: none;
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: none;
+  border-radius: var(--r-md);
+  background: var(--card);
+  font-family: var(--display);
+  font-weight: 720;
+  font-stretch: 106%;
+  font-size: 16px;
+  line-height: 1.15;
+  cursor: pointer;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+.card .btn,
+.plate .btn {
+  background: var(--card-2);
+}
+.btn-primary,
+.card .btn-primary,
+.plate .btn-primary {
+  --plate-edge: var(--primary-edge);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-danger {
+  color: var(--critical);
+}
+.btn-ghost,
+.card .btn-ghost,
+.plate .btn-ghost {
+  background: transparent;
+  box-shadow: none;
+  margin-bottom: 0;
+}
+@media (hover: hover) {
+  .btn-ghost:hover:not(:active, :disabled) {
+    transform: none;
+    box-shadow: none;
+    background: var(--shade);
+  }
+}
+.btn-ghost:active {
+  box-shadow: none;
+}
+.btn-block {
+  width: 100%;
+}
+.btn-sm {
+  --deep-by: 3px;
+  min-height: 38px;
+  white-space: nowrap;
+  padding: 0 14px;
+  font-size: 14px;
+  border-radius: var(--r-sm);
+}
+.grid-2 > .btn-sm {
+  padding: 6px 10px;
+  white-space: normal;
+}
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.2s, transform 0.4s var(--spring);
+}
+@media (hover: hover) {
+  .icon-btn:hover:not(:disabled) {
+    background: var(--shade);
+  }
+}
+.icon-btn:active {
+  transform: scale(0.84);
+}
+.icon-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+  transform: none;
+}
+.link-btn {
+  border: none;
+  background: none;
+  padding: 6px 0;
+  min-height: 32px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
+}
+@media (hover: hover) {
+  .link-btn:hover {
+    text-decoration-color: currentColor;
+  }
+}
+.link-btn.center {
+  align-self: center;
+  min-height: 44px;
+}
+
+/* ---------- chips ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  --deep-by: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: var(--card);
+  font-size: 15px;
+  font-weight: 620;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+.card .chip {
+  background: var(--card-2);
+}
+/* a chosen chip stays pressed */
+.chip[aria-pressed="true"],
+.chip[aria-checked="true"],
+.card .chip[aria-pressed="true"],
+.card .chip[aria-checked="true"],
+.chip.taken {
+  --plate-edge: var(--primary-edge);
+  background: var(--primary);
+  color: var(--on-primary);
+  transform: translateY(var(--deep-by));
+  box-shadow: 0 0 0 var(--behind), 0 var(--gap) 0 var(--plate-edge);
+}
+.chip.taken {
+  opacity: 0.7;
+  cursor: default;
+}
+.chip-sub {
+  font-weight: 480;
+  opacity: 0.85;
+}
+/* one row that scrolls sideways (long lists of choices) */
+.chips.slide {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-inline: -18px;
+  padding: 2px 18px 4px;
+  scroll-padding: 18px;
+}
+.chips.slide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- one choice out of a few: the thumb is three plates, the lower ones follow later ---------- */
+.segmented {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 4px;
+  border-radius: var(--r-md);
+  background: var(--page-2);
+}
+.card .segmented {
+  background: var(--card-2);
+}
+.segmented-thumb {
+  position: absolute;
+  z-index: -1;
+  inset: 11px auto 11px 4px;
+  width: calc((100% - 8px) / var(--n));
+  border-radius: 3px;
+  background: var(--primary);
+  transform: translateX(calc(var(--at) * 100%));
+  transition: transform 0.6s 0.05s var(--spring);
+}
+.segmented-thumb::before,
+.segmented-thumb::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--primary);
+}
+.segmented-thumb::before {
+  top: -7px;
+  border-radius: 9px 9px 2px 2px;
+}
+.segmented-thumb::after {
+  bottom: -7px;
+  border-radius: 2px 2px 9px 9px;
+}
+.segmented-thumb.none {
+  opacity: 0;
+}
+.segmented button {
+  min-height: 42px;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: transparent;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.15;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+.segmented button[aria-checked="true"] {
+  color: var(--on-primary);
+}
+
+/* ---------- fields ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.field > span,
+.field-label {
+  font-size: 15px;
+  font-weight: 620;
+  color: var(--ink-2);
+}
+.input,
+.select {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 15px;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--card);
+  font-size: 17px; /* 16 px and more stops iPhones from zooming in */
+  font-weight: 520;
+  transition: border-color 0.2s, background 0.2s;
+}
+.card:not(.flat) .input,
+.card:not(.flat) .select {
+  background: var(--card-2);
+  border-color: var(--line);
+}
+/* the small x that empties a search */
+.input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  background: var(--muted);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.input:focus,
+.select:focus,
+.card:not(.flat) .input:focus,
+.card:not(.flat) .select:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+.input[aria-invalid="true"] {
+  border-color: var(--critical);
+}
+.input::placeholder {
+  color: color-mix(in srgb, var(--muted) 80%, transparent);
+}
+.input-wrap {
+  position: relative;
+  display: block;
+}
+.input-wrap .unit {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+.input-wrap .input {
+  padding-right: 62px;
+}
+.field-error {
+  color: var(--critical);
+  font-size: 14px;
+  font-weight: 620;
+}
+.check {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+.check input {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  flex: none;
+  border: 2px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--card);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s;
+}
+/* three little plates slide in when it is checked */
+.check input::after,
+.pick-mark::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: repeating-linear-gradient(currentColor 0 4px, transparent 4px 6px);
+  border-radius: 2px;
+  transform: translateX(-14px);
+  opacity: 0;
+  transition: transform 0.45s var(--spring), opacity 0.2s;
+}
+.check input:checked {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.check input:checked::after {
+  transform: none;
+  opacity: 1;
+}
+.radio-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.radio-card {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  padding: 13px 16px;
+  border: none;
+  border-radius: var(--r-md);
+  background: var(--card);
+  box-shadow: 0 2px 0 var(--behind), 0 5px 0 var(--edge);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.4s var(--spring), box-shadow 0.4s var(--spring), background 0.25s, color 0.25s;
+}
+.card .radio-card {
+  background: var(--card-2);
+}
+.radio-card:active,
+.radio-card[aria-checked="true"] {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--behind), 0 2px 0 var(--edge);
+}
+.radio-card[aria-checked="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 0 0 var(--behind), 0 2px 0 var(--primary-edge);
+}
+.radio-card[aria-checked="true"] .muted {
+  color: color-mix(in srgb, var(--on-primary) 82%, transparent);
+}
+.radio-dot {
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  flex: none;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+  transition: background 0.25s, border-color 0.25s, transform 0.5s var(--spring);
+}
+.radio-card[aria-checked="true"] .radio-dot {
+  background: var(--sun);
+  border-color: var(--sun);
+  -webkit-mask: repeating-linear-gradient(#000 0 4px, transparent 4px 5.5px);
+  mask: repeating-linear-gradient(#000 0 4px, transparent 4px 5.5px);
+  transform: scale(1.14);
+}
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--r-md);
+  background: var(--card);
+}
+.card .stepper {
+  background: var(--card-2);
+}
+.stepper input {
+  width: 76px;
+  min-height: 50px;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font: 780 20px var(--display);
+  font-stretch: 108%;
+}
+.range {
+  width: 100%;
+  accent-color: var(--primary);
+}
+
+/* ---------- the plate ruler: drag it, or use the arrow keys ---------- */
+.ruler {
+  position: relative;
+  height: 104px;
+  border-radius: var(--r-md);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ruler:active {
+  cursor: grabbing;
+}
+.ruler canvas {
+  width: 100%;
+  height: 100%;
+}
+.ruler-read {
+  position: absolute;
+  inset: 2px 0 auto;
+  text-align: center;
+  font: 800 21px/1.2 var(--display);
+  font-stretch: 108%;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+/* ---------- pop-up sheets ---------- */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(8, 24, 18, 0.55);
+  animation: fade-in 0.25s ease;
+}
+.sheet {
+  --behind: var(--page);
+  width: 100%;
+  max-width: 560px;
+  max-height: 93dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--page);
+  border-radius: 24px 24px 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  animation: sheet-in 0.5s var(--spring);
+  outline: none;
+}
+.sheet.tall {
+  height: 93dvh;
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(70%);
+  }
+}
+.sheet-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 24px 10px 8px 22px;
+  cursor: grab;
+  touch-action: none;
+}
+/* three little plates to pull at */
+.sheet-head::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 40px;
+  height: 10px;
+  margin-left: -20px;
+  background: repeating-linear-gradient(var(--line-strong) 0 2px, transparent 2px 4px);
+}
+.sheet-head .h2 {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sheet-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px 18px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sheet-foot {
+  display: flex;
+  gap: 10px;
+  padding: 12px 18px 14px;
+}
+@media (min-width: 1000px) {
+  .sheet-backdrop {
+    align-items: center;
+  }
+  .sheet {
+    border-radius: 24px;
+    max-height: 88dvh;
+    animation-name: dialog-in;
+  }
+  .sheet.tall {
+    height: 88dvh;
+  }
+  .sheet-head::before {
+    display: none;
+  }
+  .sheet-head {
+    cursor: default;
+  }
+}
+@keyframes dialog-in {
+  from {
+    transform: translateY(40px) scale(0.94);
+    opacity: 0;
+  }
+}
+
+/* ---------- the short message at the bottom ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 26px);
+  z-index: 60;
+  width: min(calc(100% - 32px), 500px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 10px 18px;
+  border-radius: var(--r-md);
+  background: var(--sun);
+  color: var(--on-sun);
+  font-size: 15px;
+  font-weight: 620;
+  transform: translateX(-50%);
+  box-shadow: 0 2px 0 var(--page), 0 6px 0 var(--sun-edge);
+  animation: toast-in 0.6s var(--spring);
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-50% - 70px));
+  }
+}
+/* a toast must never cover a pop-up sheet, so it hides while one is open */
+body:has(.sheet-backdrop) .toast {
+  display: none;
+}
+.toast .grow {
+  overflow-wrap: anywhere;
+}
+.toast button {
+  border: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--r-sm);
+  background: var(--on-sun);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---------- the tab bar: the marker is three plates that follow each other ---------- */
+.tabbar {
+  position: fixed;
+  inset: auto 0 calc(env(safe-area-inset-bottom) + 10px);
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  padding: 0 12px;
+  pointer-events: none;
+}
+.tabbar-plate {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 440px);
+  height: var(--tabbar-h);
+  padding: 6px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-radius: 18px;
+  background: var(--deep);
+  color: var(--on-deep-2);
+  box-shadow: 0 2px 0 var(--page), 0 6px 0 var(--deep-edge);
+  pointer-events: auto;
+}
+.tabbar-marker {
+  position: absolute;
+  z-index: -1;
+  left: 6px;
+  width: calc((100% - 12px) / 5);
+  border-radius: 3px;
+  background: var(--sun);
+  transform: translateX(calc(var(--at) * 100%));
+  transition: transform 0.6s var(--spring);
+}
+.tabbar-marker:nth-of-type(1) {
+  top: 6px;
+  height: 6px;
+  border-radius: 10px 10px 2px 2px;
+}
+.tabbar-marker:nth-of-type(2) {
+  top: 14px;
+  bottom: 14px;
+  transition-delay: 55ms;
+}
+.tabbar-marker:nth-of-type(3) {
+  bottom: 6px;
+  height: 6px;
+  border-radius: 2px 2px 10px 10px;
+  transition-delay: 110ms;
+}
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: none;
+  border-radius: 13px;
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: inherit;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+.tab svg {
+  transition: transform 0.5s var(--spring);
+}
+@media (hover: hover) {
+  .tab:hover {
+    color: var(--on-deep);
+  }
+}
+.tab[aria-current="page"] {
+  color: var(--on-sun);
+}
+.tab:active svg {
+  transform: scale(0.8);
+}
+@media (min-width: 1000px) {
+  .tabbar {
+    inset: 0 auto 0 0;
+    align-items: center;
+    padding: 0 0 0 24px;
+  }
+  .tabbar-plate {
+    width: 88px;
+    height: min(500px, 84dvh);
+    grid-template-columns: none;
+    grid-template-rows: repeat(5, 1fr);
+  }
+  .tabbar-marker {
+    right: 6px;
+    width: auto;
+    transform: translateY(calc(var(--at) * var(--step)));
+    --step: calc((min(500px, 84dvh) - 12px) / 5);
+  }
+  .tabbar-marker:nth-of-type(1) {
+    top: 6px;
+    height: 7px;
+  }
+  .tabbar-marker:nth-of-type(2) {
+    top: 15px;
+    bottom: auto;
+    height: calc(var(--step) - 18px);
+  }
+  .tabbar-marker:nth-of-type(3) {
+    top: calc(var(--step) - 1px);
+    bottom: auto;
+    height: 7px;
+  }
+  .tab {
+    font-size: 13px;
+    gap: 5px;
+  }
+}
+
+/* ---------- the plus button: the sun ---------- */
+.fab {
+  position: fixed;
+  right: max(12px, calc(50vw - 220px));
+  bottom: calc(env(safe-area-inset-bottom) + 11px);
+  z-index: 31;
+  width: 66px;
+  height: 66px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--on-sun);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  animation: fab-in 0.7s 0.35s var(--spring) backwards;
+  transition: transform 0.45s var(--spring);
+}
+.fab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--sun);
+  -webkit-mask: repeating-linear-gradient(#000 0 14px, transparent 14px 16px);
+  mask: repeating-linear-gradient(#000 0 14px, transparent 14px 16px);
+}
+.fab svg {
+  position: relative;
+}
+@media (hover: hover) {
+  .fab:hover {
+    transform: scale(1.06);
+  }
+}
+.fab:active {
+  transform: scale(0.88);
+}
+@keyframes fab-in {
+  from {
+    transform: translateY(110px);
+  }
+}
+/* the tab bar makes room for it */
+@media (max-width: 999px) {
+  .tabbar-plate {
+    transition: width 0.55s var(--spring), margin 0.55s var(--spring);
+  }
+  body:has(.fab) .tabbar-plate {
+    width: min(calc(100% - 74px), 366px);
+    margin-right: 74px;
+  }
+}
+@media (min-width: 1000px) {
+  /* under the tabs, where it never covers anything; on low windows at the right */
+  .fab {
+    right: auto;
+    left: 34px;
+    bottom: 20px;
+    width: 68px;
+    height: 68px;
+  }
+  @media (max-height: 690px) {
+    .fab {
+      left: auto;
+      right: 14px;
+    }
+  }
+  .toast {
+    bottom: 34px;
+  }
+}
+
+/* ---------- stars ---------- */
+.star.on svg {
+  fill: var(--sun);
+  stroke: light-dark(#9c4c00, var(--sun));
+  animation: star-in 0.6s var(--spring);
+}
+@keyframes star-in {
+  from {
+    transform: scale(0.4);
+  }
+}

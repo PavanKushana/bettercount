@@ -1,0 +1,397 @@
+/*
+ * body.css - the body report: results, advice, goals, the plan, and the Body tab.
+ */
+
+/* ---------- a result ---------- */
+.result-hero,
+.plan-hero {
+  position: relative;
+  padding: 22px 22px 20px;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.result-hero {
+  color: var(--ink);
+}
+.plan-hero {
+  --plate-edge: var(--deep-edge);
+  background: var(--deep);
+  color: var(--on-deep);
+}
+.plan-hero .eyebrow {
+  color: var(--on-deep-2);
+}
+.tone-bg-low { background: var(--tint-low); }
+.tone-bg-good { background: var(--tint-good); }
+.tone-bg-mid { background: var(--tint-mid); }
+.tone-bg-high { background: var(--tint-high); }
+.tone-bg-plain { background: var(--tint-plain); }
+/* the figure in the corner */
+.result-figure {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  height: 190px;
+  opacity: 0.2;
+  animation: figure-in 0.9s var(--spring) backwards;
+}
+.result-figure .fill-sun {
+  fill: var(--ink);
+}
+.result-figure:has(.fill-sun) {
+  opacity: 0.42;
+}
+.result-figure:has(.fill-sun) .fill-ink {
+  opacity: 0.4;
+}
+@keyframes figure-in {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+}
+.result-number {
+  position: relative;
+  font: 820 clamp(44px, 14vw, 64px) / 1.05 var(--display);
+  font-stretch: 116%;
+  letter-spacing: -0.015em;
+}
+.result-unit {
+  font: 620 18px var(--text);
+  letter-spacing: 0;
+}
+.result-headline {
+  position: relative;
+  margin-top: 6px;
+  font: 760 21px/1.15 var(--display);
+  font-stretch: 110%;
+}
+
+/* ---------- what to do ---------- */
+.advice {
+  list-style: none;
+  padding: 0;
+  counter-reset: a;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.advice li {
+  position: relative;
+  counter-increment: a;
+  padding: 13px 15px 13px 56px;
+  border-radius: var(--r-md);
+  background: var(--card);
+  box-shadow: 0 2px 0 var(--page), 0 5px 0 var(--edge);
+  margin-bottom: 3px;
+}
+.advice li::before {
+  content: counter(a);
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font: 780 15px var(--display);
+}
+.source-chip {
+  display: inline-block;
+  margin: 2px 5px 0 0;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: var(--card-2);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 620;
+  text-decoration: none;
+}
+.know-list .source-chip {
+  background: var(--card);
+}
+@media (hover: hover) {
+  .source-chip:hover,
+  .know-list .source-chip:hover {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+}
+.source-list {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.formula {
+  padding: 11px 14px;
+  border-radius: var(--r-sm);
+  background: var(--card-2);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.check-view details {
+  border-top: 2px solid var(--line);
+  padding-top: 6px;
+}
+
+/* ---------- goal and plan ---------- */
+.goal-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 15px 16px;
+  text-align: left;
+}
+.goal-card .badge {
+  margin-left: 8px;
+}
+.goal-picture {
+  display: grid;
+  justify-items: center;
+  flex: none;
+  width: 66px;
+}
+.goal-picture .figure-art {
+  height: 74px;
+  transition: transform 0.5s var(--spring);
+}
+@media (hover: hover) {
+  .goal-card.down:hover .figure-art {
+    transform: scaleY(0.93);
+    transform-origin: 50% 100%;
+  }
+  .goal-card.up:hover .figure-art {
+    transform: translateY(-7px);
+  }
+  .goal-card.same:hover .figure-art {
+    transform: rotate(6deg);
+    transform-origin: 50% 100%;
+  }
+}
+.three-steps {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.three-steps li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--card);
+  box-shadow: 0 2px 0 var(--page), 0 5px 0 var(--edge);
+  margin-bottom: 3px;
+}
+.plan-card {
+  --plate-edge: var(--deep-edge);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 20px;
+  border-radius: var(--r-lg);
+  background: var(--deep);
+  color: var(--on-deep);
+  text-align: left;
+  overflow: hidden;
+}
+.plan-card > * {
+  position: relative;
+}
+.plan-card > .result-figure {
+  position: absolute;
+  height: 170px;
+}
+.plan-card .eyebrow {
+  color: var(--on-deep-2);
+}
+.plan-card .btn-primary {
+  --behind: var(--deep);
+  --plate-edge: var(--sun-edge);
+  background: var(--sun);
+  color: var(--on-sun);
+}
+.plan-macros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 18px;
+  font-size: 15px;
+  font-weight: 620;
+}
+.plan-card .key {
+  box-shadow: 0 0 0 1.5px var(--on-deep);
+}
+
+/* ---------- the Body tab ---------- */
+.check-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.check-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  min-height: 150px;
+  padding: 16px;
+  border-radius: var(--r-lg);
+  text-align: left;
+}
+.check-card:first-child {
+  grid-column: 1 / -1;
+}
+.check-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.check-value {
+  font: 820 32px/1 var(--display);
+  font-stretch: 112%;
+  font-variant-numeric: tabular-nums;
+}
+.check-value small {
+  display: block;
+  margin-top: 6px;
+  font: 600 14px/1.2 var(--text);
+  color: var(--ink-2);
+}
+.check-card:first-child .check-value {
+  font-size: 48px;
+}
+.check-card:first-child .check-value small {
+  display: inline;
+}
+.tone-word {
+  font-size: 15px;
+  font-weight: 620;
+  color: var(--ink-2);
+}
+.check-card .scale {
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+/* ---------- targets ---------- */
+.target-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.target-tile {
+  padding: 12px 15px;
+  border-radius: var(--r-md);
+  background: var(--card-2);
+}
+.target-tile .label {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.target-tile .value {
+  font: 800 22px/1.25 var(--display);
+  font-stretch: 108%;
+}
+.sheet-body > .stack .target-tile,
+.welcome .target-tile {
+  background: var(--card);
+}
+.big-number {
+  font: 820 40px/1 var(--display);
+  font-stretch: 116%;
+}
+.kcal-ladder {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.kcal-row {
+  padding: 12px 15px;
+  border-radius: 5px;
+  background: var(--card-2);
+}
+.sheet-body > .stack .kcal-row:not(.strong),
+.welcome .kcal-row:not(.strong) {
+  background: var(--card);
+}
+.kcal-row:first-child {
+  border-radius: var(--r-md) var(--r-md) 5px 5px;
+}
+.kcal-row.strong {
+  border-radius: 5px 5px var(--r-md) var(--r-md);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.kcal-row.strong .muted {
+  color: color-mix(in srgb, var(--on-primary) 82%, transparent);
+}
+.kcal-label {
+  font-weight: 640;
+}
+.kcal-value {
+  font: 780 18px var(--display);
+  font-stretch: 106%;
+}
+.checkin-progress {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* the older BMI bar inside "your targets" */
+.bmi-scale {
+  position: relative;
+  padding-top: 32px;
+}
+.bmi-bar {
+  display: flex;
+  gap: 3px;
+  height: 14px;
+}
+.bmi-bar span {
+  border-radius: 3px;
+}
+.bmi-labels {
+  display: flex;
+  gap: 3px;
+  margin-top: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.bmi-labels span {
+  flex-basis: 0;
+  min-width: 0;
+  text-align: center;
+  line-height: 1.25;
+}
+.bmi-labels small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.bmi-marker {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+}
+.bmi-marker span {
+  padding: 2px 9px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--page);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
