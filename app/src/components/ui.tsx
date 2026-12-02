@@ -6,9 +6,9 @@
  * Accessibility basics are built in: real buttons, labels on every input, the right ARIA roles,
  * Escape closes a sheet, and focus moves into the sheet when it opens and back when it closes.
  */
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { fmtG, fmtInt, fmtQty, parseNumber } from "../lib/format";
+import { fmtFiber, fmtG, fmtInt, fmtQty, parseNumber } from "../lib/format";
 import type { TargetNote } from "../lib/targets";
 import type { Nutrients } from "../lib/types";
 import { AlertIcon, CloseIcon, InfoIcon, MinusIcon, PlusIcon } from "./Icons";
@@ -38,13 +38,45 @@ interface SheetProps {
   headerExtra?: ReactNode;
 }
 
+/** Pulling the top of a sheet further down than this closes it (in pixels). */
+const PULL_TO_CLOSE = 110;
+
 /**
- * A panel that slides up from the bottom, over a dark backdrop (a "bottom sheet").
- * Tapping the backdrop or pressing Escape closes it.
+ * A panel that grows up from the bottom, over a dark backdrop (a "bottom sheet"; on wide screens a window in the middle).
+ * Tapping the backdrop, pressing Escape or pulling its top down closes it.
  */
 export function Sheet({ title, onClose, children, footer, tall, headerExtra }: SheetProps) {
   const titleId = useId();
   const panel = useRef<HTMLDivElement>(null);
+  const pull = useRef<number | null>(null); // where the finger started
+
+  /** Moves the panel with the finger, or back to its place. */
+  function movePanel(by: number, smooth: boolean) {
+    if (!panel.current) return;
+    panel.current.style.transition = smooth ? "transform 0.45s var(--spring)" : "none";
+    panel.current.style.transform = by > 0 ? `translateY(${by}px)` : "";
+  }
+  const onPull = {
+    onPointerDown: (e: PointerEvent<HTMLDivElement>) => {
+      if ((e.target as HTMLElement).closest("button, a") || e.pointerType === "mouse") return;
+      pull.current = e.clientY;
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+    },
+    onPointerMove: (e: PointerEvent<HTMLDivElement>) => {
+      if (pull.current !== null) movePanel(e.clientY - pull.current, false);
+    },
+    onPointerUp: (e: PointerEvent<HTMLDivElement>) => {
+      if (pull.current === null) return;
+      const far = e.clientY - pull.current > PULL_TO_CLOSE;
+      pull.current = null;
+      if (far) onClose();
+      else movePanel(0, true);
+    },
+    onPointerCancel: () => {
+      pull.current = null;
+      movePanel(0, true);
+    },
+  };
 
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
@@ -85,7 +117,7 @@ export function Sheet({ title, onClose, children, footer, tall, headerExtra }: S
         aria-labelledby={titleId}
         tabIndex={-1}
       >
-        <div className="sheet-head">
+        <div className="sheet-head" {...onPull}>
           <h2 className="h2" id={titleId}>
             {title}
           </h2>
@@ -110,7 +142,7 @@ interface Option<T extends string> {
   hint?: string;
 }
 
-/** One choice from 2 to 4 short options, shown as one connected bar. */
+/** One choice from 2 to 4 short options, shown as one connected bar with a thumb that slides to the chosen one. */
 export function Segmented<T extends string>(props: {
   label: string;
   value: T;
@@ -125,7 +157,13 @@ export function Segmented<T extends string>(props: {
       <span id={labelId} className={hideLabel ? "sr-only" : "field-label"}>
         {label}
       </span>
-      <div className="segmented" role="radiogroup" aria-labelledby={labelId}>
+      <div
+        className="segmented"
+        role="radiogroup"
+        aria-labelledby={labelId}
+        style={{ "--n": options.length, "--at": Math.max(options.findIndex((o) => o.value === value), 0) } as CSSProperties}
+      >
+        <i className={options.some((o) => o.value === value) ? "segmented-thumb" : "segmented-thumb none"} aria-hidden="true" />
         {options.map((o) => (
           <button key={o.value} type="button" role="radio" aria-checked={o.value === value} onClick={() => onChange(o.value)}>
             {o.label}
@@ -344,7 +382,7 @@ export function MacroLine({ n, compact }: { n: Nutrients; compact?: boolean }) {
       </span>
       <span>
         <i className="key fiber" />
-        Fibre <b>{fmtG(n.fiber)}</b>
+        Fibre <b>{fmtFiber(n)}</b>
       </span>
     </div>
   );

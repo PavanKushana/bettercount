@@ -1,39 +1,42 @@
 # Gramometer
 
-A meter for your grams. Gramometer is a calorie and nutrition tracker: it works out your daily targets,
-you log what you eat, and it shows how much of your calories, protein, fibre, fat and carbs you have used up.
+Know your body. Eat for it. An app that explains your body numbers (BMI and more) with the official source of every
+calculation, turns them into a plan, and shows what to eat for it.
 
 ## Why
-Most calorie apps only count. Logging is slow, home-cooked dishes are hard to log, and they don't tell you
-which foods give you the most protein for your money. Gramometer puts all of that in one place.
+Most calorie apps start with logging food. People who do not know what their numbers mean stop quickly. This app starts
+with understanding: what is it, how is it calculated, what does my result mean, what can I do.
 
 ## How it works
-It works like a money budget, but for food:
-1. **The budget:** from your height, weight, age, sex and activity, it works out what you can "spend" each day
-   (for example 2,000 kcal, 100 g protein, 30 g fibre).
-2. **The spending:** you log what you eat. Every food and dish carries its own numbers.
-3. **What's left:** the app shows how much of each budget is used up, today and over the week.
+1. **Know:** answer four questions, pick what to calculate. Every result comes with a short explanation, a scale, what it
+   means, what you can do, the calculation and a link to its source. "Just look" is always possible.
+2. **Plan:** lose, keep or gain. The app works out calories, protein, fibre, fat and carbs, inside safe limits.
+3. **Eat:** see foods that fit what is still missing, and log with one tap in bowls, glasses, spoons and pieces.
+4. **Check:** after some weeks the app compares your log with your weight and finds your real calorie number.
 
-Every day is shown as a measuring instrument: a **dial** for calories (the needle points at what you have eaten,
-the red line starts at your target; it tilts in 3D with your finger, the mouse or the phone) and **four meters** for protein, fibre, fat and carbs.
+Every day is a **flower**: one seed for every 10 kcal, coloured by the nutrient it comes from. Petals grow with protein,
+leaves grow with fibre. Every food is a small seed head of its own, so you see what it is made of before you read a number.
 
 ## Features
-- Daily targets: healthy weight range (WHO BMI), calories (Mifflin-St Jeor), protein, fibre, fat and carbs,
-  with the full working shown
-- Your own targets, inside safe limits
-- Food logging: built-in foods, home-cooked dishes, your own foods from a pack label, your own version of a dish
-- Change or delete an entry (with Undo), "same as yesterday" for a meal
-- Clear a meal, a day or every day in one go, with Undo
-- Favourites: starred foods and dishes come first
-- Drinks: a glass that fills up, with the DGE amount as a guide
-- Today (dial and meters) and Week (seven small dials, calories per day, how often protein and fibre were reached)
-- Vitamins and minerals (iron, calcium, vitamin B12, vitamin D) and optional supplements
-- Weight log: the newest weight updates your targets; trend chart with the 7-day average and kg per week
-- Waist check: waist-to-height ratio with the NICE groups
-- Metric and imperial units (cm or ft + in, kg, lb or stone)
-- A real 3D dial on the welcome screen; all movement is off with "reduce motion"
-- Light and dark mode, works offline, installs on the phone's home screen
-- Export, import and delete all your data
+- Body report: BMI with the healthy weight range, waist check, calories at rest, calories per day, body fat estimate
+- Advice for every result, with its source (WHO, CDC, NICE, NHS and others); a doctor first where that belongs
+- Guided plan with safe limits; your own targets inside these limits
+- Weekly check-in: your real burn from your own log and weights, used only when you tap it
+- "What can I eat?": ideas for what is missing, in normal portions, with diet filter and foods you do not eat
+- 212 foods, search in several languages, 16 categories, vegetarian and vegan filters with a "no eggs" switch
+- Nuts and seeds: 33 kinds by the teaspoon, tablespoon, piece, handful or 100 g, drawn one by one; a ranking by protein, fibre,
+  omega-3, iron, calcium, magnesium, zinc or vitamin E; allergens and official advice with their sources
+- Amounts in bowls, plates, glasses, spoons, pieces (eggs S to XL); exact grams or ml when you want
+- One-tap portions, saved meals, recent and favourite foods, "same as yesterday", quick entry for calories only (a guess)
+- Your own foods from a pack label and your own dishes from ingredients
+- Any built-in food can be changed; the original is kept and Reset brings it back. Days already logged stay the same
+- Change or delete an entry, clear a meal, a day or every day, always with Undo
+- Week: a field of seven flowers against your target line, protein and fibre days, weight trend with the 7-day average
+- Things to touch: seeds that tell which food they came from, a head that spins, rulers made of seeds, a flower to pull up to
+  your height, nuts to pour. Everything works with the keyboard and with plain boxes too
+- Drinks, vitamins and minerals (iron, calcium, vitamin B12, vitamin D), optional supplements
+- Metric and imperial units, light and dark mode, all movement off with "reduce motion"
+- Works offline, installs on the phone's home screen; export, import and delete all your data
 
 ## Run it
 Needs Node.js 20.19+ or 22.12+.
@@ -51,49 +54,80 @@ On the phone over WiFi, start it with `HTTPS=1 npm run dev` (Git Bash) and accep
 ## Checks
 | Command | What it does |
 |---|---|
-| `npm test` (in `app/`) | 90 unit tests: target maths and safety rules, own targets, units, food maths, search, amounts, vitamins, drinks, waist, weight trend, database, clear with Undo and backups |
-| `npm run e2e` (in `app/`) | opens Microsoft Edge and clicks through the app like a person (3 tests): welcome, logging, editing, undo, week, dishes, settings, supplements, clearing, drinks, favourites, weight trend, waist |
+| `npm test` (in `app/`) | 205 unit tests: body report and its advice, target maths and safety rules, check-in, food ideas, own targets, units, food maths, ml and pieces, diet tags, changed foods, the food form, search, vitamins, drinks, waist, weight trend, database, clear with Undo and backups, the seed maths, nuts and seeds |
+| `npm run e2e` (in `app/`) | opens Microsoft Edge and clicks through the app like a person (25 tests): the first start, body report, safety rules, plan, check-in, food ideas, quick entry, saved meals, logging, editing, undo, week, dishes, settings, supplements, clearing, drinks, favourites, weight trend, waist, food filters, ml and pieces, new food, change and Reset, the flower, the rulers, nuts and seeds, reduced motion |
 | `npm run typecheck` (in `app/`) | TypeScript checks every file for type mistakes |
 | `npm run lint` (in `app/`) | oxlint looks for common bugs |
 | `npm run build` (in `app/`) | builds the finished app into `app/dist/` |
-| `python -I tools/check_food_data.py` | checks the food list and the dishes |
+| `python -I tools/check_food_data.py` | checks the food list, the dishes, and the nuts and seeds |
 
 ## How the code is organised
 ```
 tools/                  build_food_db.py (food list from USDA data), check_food_data.py
 app/
   src/
-    main.tsx            start: fonts, styles, offline helper, <App />
-    App.tsx             first start -> Welcome, otherwise the 4 tabs
+    main.tsx            start: styles and font, offline helper, <App />
+    App.tsx             first start -> Start, otherwise the 5 tabs
     db.ts               the on-phone database (Dexie / IndexedDB): every read and write, backups
     lib/                plain logic, no screens, easy to test
+      app.ts            the app's name, in one place
+      body.ts           the body report: results, meaning, advice
+      sources.ts        the source and link of every calculation and advice
+      nuts.ts           nuts and seeds: spoons, pieces, ranking, notes
+      ideas.ts          "what can I eat?"
+      checkin.ts        the weekly check-in (your real burn)
+      quick.ts          entries with calories only
       targets.ts        body numbers -> daily targets (all health rules in RULES, with sources)
       micros.ts         vitamins and minerals: reference values, upper limits, supplements
       water.ts          drinks (DGE guide amount)
       waist.ts          waist-to-height ratio (NICE groups)
       trend.ts          weight: 7-day average, kg per week
       nutrition.ts      per-100 g maths, adding up, dish per serving
-      amount.ts         "how much did you eat" (portions, servings, labels)
+      amount.ts         "how much did you eat" (grams, ml, pieces, portions, servings)
+      categories.ts     the food categories
+      diet.ts           vegetarian and vegan filters, the diet of a dish
+      foodEdits.ts      changes to built-in foods (only the difference is saved)
+      foodForm.ts       checks for a typed-in pack label
+      text.ts           the words of the food screens, ready for a second language
       units.ts          cm / ft + in, kg / lb / stone
       search.ts         search in several languages
       dates.ts          local day keys, Monday weeks
       catalog.ts        built-in + your own foods and dishes
       types.ts          the shape of every piece of data
-      tilt.ts           lets the dial lean in 3D
     state/AppData.tsx   shared data for all screens (profile, targets, catalog, supplements)
-    components/         Dial (the calories dial), Dial3D (the three.js one), Meters (the four nutrient meters),
-                        shared inputs, icons
-    screens/            Welcome, Today, Week, Library, Me and their pop-ups
-    styles/             tokens.css (colours, fonts), app.css (layout)
-    data/               foods.json, recipes.json
+    seeds/              the pictures: golden.ts (where seeds sit), mix.ts (food -> seeds), DayFlower, SeedStory (welcome),
+                        SeedPrint (a food), NutRosette and nutDrawings (nuts and seeds), useCanvas (the moving drawings)
+    components/         Meters (the four pods), ScaleBar, SeedRuler, RollNumber, shared inputs, icons
+    screens/            Start (first start), Today, Week, Library (foods), NutsScreen, Body, Me and their pop-ups
+    styles/             tokens.css (colours, type, shapes, movement), base.css, controls.css, parts.css, one file per screen
+    data/               foods.json, recipes.json, nuts.json
   e2e/                  browser test (Playwright)
   scripts/              make-icons.mjs (draws the app icon)
 ```
 
+## Design
+One idea, carried through: the **seed head**. A sunflower puts every new seed 137.5 degrees further round than the last one,
+so any number of seeds fills a disc without gaps. The app uses the same rule everywhere (`src/seeds/golden.ts`).
+
+| Part | What it means |
+|---|---|
+| One seed | 10 kcal. Its colour is the nutrient it comes from (EU label factors: protein and carbs 4 kcal per gram, fat 9, fibre 2) |
+| Petals, leaves | protein and fibre, the two goals. They grow with every meal |
+| Ten seeds in a pod | one seed is 10% of a target, two more show what is over it |
+| Leaf corners | two big and two small ones. They turn when something is pressed or chosen |
+| Colours | pistachio and aubergine, with pollen yellow for the one thing to do next |
+| Type | one variable font (Recursive), from straight text to brush-painted numbers |
+| Movement | things grow, turn and follow. No movement with "reduce motion" |
+
+Checked, not guessed: the four nutrient colours were tested against each other for colour blindness (protanopia and
+deuteranopia, every pair, light and dark), every text colour has a contrast of at least 4.5 to 1, and colour is never the only
+signal. The screens stay at 58 to 60 frames a second, also with the processor slowed down 4 times (measured in Edge). The moving
+pictures draw less often while nothing important moves, and they stop when nobody can see them.
+
 ## Tech
 - **App:** React + TypeScript, built as a PWA (a web app that installs on the phone) with Vite.
-  Data is stored on the phone (IndexedDB through Dexie). Animations with GSAP and CSS 3D;
-  the welcome dial is drawn with three.js, loaded only there.
+  Data is stored on the phone (IndexedDB through Dexie). Drawings on canvas with their own small spring physics,
+  the rest with CSS and a little GSAP.
 - **Cloud (planned):** Python (FastAPI) on AWS Lambda, API Gateway, DynamoDB and Cognito,
   infrastructure as code with Terraform, CI/CD with GitHub Actions, CloudWatch monitoring and budget alarms.
 - **Cost goal:** about 0 EUR a month (AWS free tier).
@@ -103,7 +137,7 @@ app/
 |---|---|---|
 | 1. Core | targets, food logging, Today and Week, stored on the phone | done |
 | 2. Cloud | backend, login, sync, barcode scan (Open Food Facts), Terraform | planned |
-| 3. Smart | "what to eat next" tips, budget view (cost per gram of protein and fibre) | planned |
+| 3. Smart | "what can I eat" ideas and check-in done; budget view (cost per gram of protein and fibre) | planned |
 | 4. Type to log | "2 rotis and a bowl of dal" understood as text; AI photo logging, off by default | planned |
 | 5. DevOps | CI/CD, monitoring, budget alarms, privacy notes | planned |
 
@@ -112,7 +146,10 @@ app/
 weight-loss speeds, calorie floors, and no weight-loss target when you are already at the bottom of the
 healthy range. The health numbers come from official sources, for example WHO (BMI), NHS and NICE
 (weight-loss speed), the German Nutrition Society DGE (daily vitamin and mineral values, drinks), EFSA (upper limits) and
-NICE NG246 (waist-to-height ratio).
+NICE NG246 (waist-to-height ratio). The app lists them next to every result.
+
+Honest limits: BMI can not see muscle; the activity part of the calories is the weakest number (the app shows the FAO/WHO range
+next to its own); body fat is an estimate and the app does not judge it, because there is no official WHO scale.
 
 ## Privacy
 Weight and food are health data. In this version everything stays on your phone: no account, no tracking,
@@ -120,10 +157,22 @@ no ads. Fonts are bundled with the app, so nothing is loaded from outside server
 
 ## Food data
 The built-in food list is built by a script, so every number can be traced back to its source:
-- **118 basic foods** from USDA FoodData Central, SR Legacy (public domain), each with its USDA id
+- **210 basic foods** from USDA FoodData Central, SR Legacy (public domain), each with its USDA id
 - **2 German supermarket products** from Open Food Facts, Open Database License (ODbL).
   Barcode scanning for more packed products comes in Phase 2.
-- **22 home-cooked dishes**: typical home recipes, every ingredient in grams, editable in the app
+- 22 home-cooked dishes are in the data but hidden for now (days that used them keep working)
+- Bowl, plate, piece and handful sizes are our own normal sizes: there is no official one, so the app says "about"
+
+Every food has one diet tag (vegan, vegetarian, with egg, fish, meat, or "not sure" when it depends on the product; the
+filters never show "not sure" food). Liquids have their real weight per ml, worked out from the USDA portion table
+(milk: 244 g per US cup = 1.031 g per ml). Egg sizes follow the EU weight classes (Regulation (EU) 2023/2465), without
+the shell. A value the source does not have stays "not known" instead of 0. Fibre from such foods shows as "at least".
+
+**Nuts and seeds:** a level tablespoon comes from the food's own USDA portion rows ("1 tbsp", or a cup divided by 16). Three
+have none there: chia (USDA survey data: 168 g a cup, so 10.5 g a tablespoon), raw cashews (the spoon of the roasted ones) and
+desiccated coconut (our own estimate). Pieces are counted only where USDA gives their weight (an almond is 1.2 g). Omega-3 is the
+measured ALA; where USDA lists all 18:3 fats together, the app says so. Advice comes from the DGE, BfR and BfS, allergens from
+Regulation (EU) 1169/2011.
 
 Carbs are stored the EU way (without fibre) and salt is sodium x 2.5, so the numbers match German pack labels.
 For vitamins and minerals, US foods that are enriched or fortified (rice, pasta, milk) use the values of the
@@ -132,9 +181,10 @@ plain version instead, because food in Germany usually is not enriched.
 | File | What it is |
 |---|---|
 | `tools/build_food_db.py` | builds the food list from the USDA files |
-| `tools/check_food_data.py` | checks both files: no missing or negative values, no impossible numbers, every dish ingredient is a real food |
+| `tools/check_food_data.py` | checks the files: no missing or negative values, no impossible numbers, every dish ingredient and every nut is a real food |
 | `app/src/data/foods.json` | the food list (nutrients per 100 g, home-size portions) |
-| `app/src/data/recipes.json` | the home-cooked dishes |
+| `app/src/data/recipes.json` | the hidden home-cooked dishes |
+| `app/src/data/nuts.json` | nuts and seeds: spoons, pieces, magnesium, zinc, vitamin E and omega-3 |
 
 To rebuild the food list, download the SR Legacy CSV files from
 [USDA FoodData Central](https://fdc.nal.usda.gov/download-datasets), unzip them and run (Python 3):
@@ -143,8 +193,8 @@ python -I tools/build_food_db.py <folder with the unzipped csv files>
 ```
 
 ## Libraries
-React, Dexie, GSAP, three.js, Vite, vite-plugin-pwa, Fontsource (Figtree, Bricolage Grotesque, JetBrains Mono),
-Vitest, Playwright.
+React, Dexie, GSAP, Vite, vite-plugin-pwa, Fontsource (Recursive, SIL Open Font License), Vitest, Playwright.
+The drawings of the nuts and seeds, the icons and the animations were made for this app.
 
 ## Dev log
 - 28 Nov 2026: started the repository with this README.
@@ -154,3 +204,9 @@ Vitest, Playwright.
   1 browser test.
 - 28 Nov 2026: clear a meal, a day or every day with Undo; favourites; drinks; weight trend; waist check; round dial that
   tilts in 3D, a three.js dial on the welcome screen, and movement across the app. 90 unit tests and 3 browser tests.
+- 29 Nov 2026: food basics: categories, vegetarian and vegan filters, ml and pieces, changing any food with Reset, a food
+  form with the EU label fields (fibre optional). 120 unit tests and 7 browser tests.
+- 30 Nov 2026: new idea and new look: body report with sources, guided plan, food ideas, check-in, saved meals, quick entry,
+  185 foods in household measures, the poster design. 170 unit tests and 16 browser tests.
+- 1 Dec 2026: new design from the ground up: the seed head (flower of the day, field of the week, seed heads for foods, rulers,
+  a welcome made of 340 seeds), and the nuts and seeds screen. 212 foods, 205 unit tests and 25 browser tests.

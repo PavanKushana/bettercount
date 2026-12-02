@@ -3,9 +3,9 @@
  * Run with: npm test
  */
 import { describe, expect, it } from "vitest";
-import { checkFoodValues } from "../screens/FoodForm";
-import { amountGrams, amountLabel, defaultAmount, entryFields, servingStep, type Pickable } from "./amount";
+import { amountInBase, amountLabel, defaultAmount, entryFields, servingStep, type Pickable } from "./amount";
 import { buildCatalog } from "./catalog";
+import { checkFoodValues } from "./foodForm";
 
 const catalog = buildCatalog([], []);
 const rice: Pickable = { kind: "food", food: catalog.foodsById.get("usda-168878")! };
@@ -20,15 +20,15 @@ describe("amounts", () => {
 
   it("turns portions into grams", () => {
     if (rice.kind !== "food") throw new Error("rice should be a food");
-    expect(amountGrams(rice.food, { unit: "1 bowl (150 g)", quantity: 2 })).toBe(300);
-    expect(amountGrams(rice.food, { unit: "g", quantity: 80 })).toBe(80);
+    expect(amountInBase(rice.food, { unit: "1 bowl (150 g)", quantity: 2 })).toBe(300);
+    expect(amountInBase(rice.food, { unit: "g", quantity: 80 })).toBe(80);
   });
 
   it("writes readable labels", () => {
     expect(amountLabel(roti, { unit: "roti", quantity: 3 })).toBe("3 rotis");
     expect(amountLabel(pappu, { unit: "bowl", quantity: 1.5 })).toBe("1.5 bowls");
     expect(amountLabel(rice, { unit: "g", quantity: 120 })).toBe("120 g");
-    expect(amountLabel(rice, { unit: "1 bowl (150 g)", quantity: 2 })).toBe("2 x 1 bowl (150 g)");
+    expect(amountLabel(rice, { unit: "1 bowl (150 g)", quantity: 2 })).toBe("2 x bowl (150 g)");
   });
 
   it("counts rotis one by one but bowls in halves", () => {

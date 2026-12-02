@@ -1,33 +1,41 @@
 /**
- * App.tsx - the frame of the app: shows the Welcome steps on first start, otherwise the 4 tabs
- * (Today, Week, Dishes & foods, Me) with the tab bar at the bottom.
+ * App.tsx - the frame of the app: shows the first start, otherwise the 5 tabs
+ * (Today, Week, Foods, Body, Me) with the tab bar: a pod at the bottom, on wide screens at the left.
  *
- * There is no router library: 4 screens are just a value in React state.
+ * There is no router library: 5 screens are just a value in React state.
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { todayKey } from "./lib/dates";
 import { applyTheme, getThemeChoice } from "./lib/theme";
 import { AppDataProvider, useAppData } from "./state/AppData";
-import { BookIcon, GaugeIcon, UserIcon, WeekIcon } from "./components/Icons";
+import { BodyIcon, BowlIcon, FieldIcon, FlowerIcon, MeIcon } from "./components/Icons";
+import { Body } from "./screens/Body";
 import { Library } from "./screens/Library";
 import { Me } from "./screens/Me";
 import { Today } from "./screens/Today";
 import { Week } from "./screens/Week";
-import { Welcome } from "./screens/Welcome";
+import { Start } from "./screens/Start";
 
-type Tab = "today" | "week" | "library" | "me";
+type Tab = "today" | "week" | "library" | "body" | "me";
 
-const TABS: { id: Tab; label: string; Icon: typeof GaugeIcon }[] = [
-  { id: "today", label: "Today", Icon: GaugeIcon },
-  { id: "week", label: "Week", Icon: WeekIcon },
-  { id: "library", label: "Dishes", Icon: BookIcon },
-  { id: "me", label: "Me", Icon: UserIcon },
+const TABS: { id: Tab; label: string; Icon: typeof MeIcon }[] = [
+  { id: "today", label: "Today", Icon: FlowerIcon },
+  { id: "week", label: "Week", Icon: FieldIcon },
+  { id: "library", label: "Foods", Icon: BowlIcon },
+  { id: "body", label: "Body", Icon: BodyIcon },
+  { id: "me", label: "Me", Icon: MeIcon },
 ];
 
 /** Picks the screen to show. */
 function Shell() {
   const { loading, profile } = useAppData();
   const [tab, setTab] = useState<Tab>("today");
+  const at = TABS.findIndex((t) => t.id === tab);
+  const cameFrom = useRef(at); // so the seed in the tab bar knows which way it moves
+  const way = at >= cameFrom.current ? "right" : "left";
+  useEffect(() => {
+    cameFrom.current = at;
+  }, [at]);
   const [day, setDay] = useState(todayKey());
 
   // If the app stays open past midnight, "today" moves on when you come back to it
@@ -46,6 +54,17 @@ function Shell() {
     return () => document.removeEventListener("visibilitychange", onVisible);
   }, []);
 
+  // "Just look" on the first start: the app opens on the Body tab, where the results are
+  const noPlan = profile?.planChosen === false;
+  const placed = useRef(false);
+  useEffect(() => {
+    if (!profile) placed.current = false;
+    else if (!placed.current) {
+      placed.current = true;
+      setTab(noPlan ? "body" : "today");
+    }
+  }, [profile, noPlan]);
+
   // Each tab starts at the top of the page, and so does Today right after the welcome steps
   const hasProfile = !!profile;
   useEffect(() => {
@@ -53,7 +72,7 @@ function Shell() {
   }, [tab, hasProfile]);
 
   if (loading) return null; // the database answers within milliseconds; no spinner needed
-  if (!profile) return <Welcome />;
+  if (!profile) return <Start />;
 
   return (
     <>
@@ -68,10 +87,12 @@ function Shell() {
           />
         )}
         {tab === "library" && <Library />}
+        {tab === "body" && <Body />}
         {tab === "me" && <Me />}
       </main>
       <nav className="tabbar" aria-label="Main">
-        <div className="tabbar-inner">
+        <div className="tabbar-pod" style={{ "--at": at } as CSSProperties}>
+          <i className="tabbar-seed" data-to={way} aria-hidden="true" />
           {TABS.map(({ id, label, Icon }) => (
             <button
               key={id}

@@ -1,64 +1,55 @@
 /**
- * WaterCard.tsx - drinks on Today: a glass that fills up, +250 ml per tap.
+ * WaterCard.tsx - drinks on Today: six drops, one for every glass of the guide amount. A tap fills the next one.
  * The amount is a guide (DGE: about 1.5 litres a day), so there is no "failed" and no red.
  */
-import { useId } from "react";
+import { useId, type CSSProperties } from "react";
 import { changeWater } from "../db";
-import { fmtWater, glassLevel, WATER } from "../lib/water";
+import { fmtWater, WATER } from "../lib/water";
 import { MinusIcon, PlusIcon } from "../components/Icons";
+
+const DROPS = WATER.guideMl / WATER.glassMl;
+const DROP = "M20 2C30 14 38 24 38 35A18 18 0 0 1 2 35C2 24 10 14 20 2Z";
 
 export function WaterCard({ day, ml }: { day: string; ml: number }) {
   const full = ml >= WATER.guideMl;
+  const clip = useId();
   return (
     <section className="card water" aria-labelledby="water-title">
-      <Glass ml={ml} />
-      <div className="grow stack-sm">
+      <div className="spread">
         <h2 className="h3" id="water-title">
           Drinks
         </h2>
-        <p role="status">
-          <b className="mono water-read">{fmtWater(ml)}</b> <span className="small muted">of about {fmtWater(WATER.guideMl)}</span>
+        <p role="status" className="num">
+          <b className="water-read">{fmtWater(ml)}</b> <span className="small muted">of about {fmtWater(WATER.guideMl)}</span>
         </p>
-        <div className="row">
-          <button type="button" className="btn btn-sm" aria-label={`Add ${WATER.glassMl} ml`} onClick={() => void changeWater(day, WATER.glassMl)}>
-            <PlusIcon size={18} /> {WATER.glassMl} ml
-          </button>
-          <button type="button" className="icon-btn" aria-label={`Take away ${WATER.glassMl} ml`} disabled={ml === 0} onClick={() => void changeWater(day, -WATER.glassMl)}>
-            <MinusIcon />
-          </button>
-        </div>
-        <p className="small muted">{full ? "You are there. More in heat or with sport." : "A guide (DGE). More in heat or with sport."}</p>
+      </div>
+      <div className="drops" aria-hidden="true">
+        <svg width="0" height="0">
+          <clipPath id={clip}>
+            <path d={DROP} />
+          </clipPath>
+        </svg>
+        {Array.from({ length: DROPS }, (_, i) => {
+          const fill = Math.min(Math.max(ml / WATER.glassMl - i, 0), 1);
+          return (
+            <svg key={i} viewBox="0 0 40 54" className={fill >= 1 ? "drop full" : "drop"} style={{ "--i": i } as CSSProperties}>
+              <path className="drop-back" d={DROP} />
+              <g clipPath={`url(#${clip})`}>
+                <path className="drop-water" style={{ transform: `translateY(${fill > 0 ? (1 - fill) * 46 - 4 : 56}px)` }} d="M-40 4q10 -6 20 0t20 0t20 0t20 0t20 0V64H-40Z" />
+              </g>
+            </svg>
+          );
+        })}
+      </div>
+      <div className="row">
+        <button type="button" className="btn btn-sm" aria-label={`Add ${WATER.glassMl} ml`} onClick={() => void changeWater(day, WATER.glassMl)}>
+          <PlusIcon size={18} /> {WATER.glassMl} ml
+        </button>
+        <button type="button" className="icon-btn" aria-label={`Take away ${WATER.glassMl} ml`} disabled={ml === 0} onClick={() => void changeWater(day, -WATER.glassMl)}>
+          <MinusIcon />
+        </button>
+        <p className="small muted grow">{full ? "You are there. More in heat or with sport." : "A guide (DGE). More in heat or with sport."}</p>
       </div>
     </section>
-  );
-}
-
-/** A wave that repeats every 40 units: the CSS animation moves it 40 to the side, so it never seems to end. */
-function wave(y: number): string {
-  return `M-40 ${y}${"q10 -5 20 0t20 0".repeat(4)}V120H-40Z`;
-}
-
-/** The glass. The water stands at the share of the guide amount, with two waves moving against each other. */
-function Glass({ ml }: { ml: number }) {
-  const clip = useId();
-  const level = glassLevel(ml);
-  return (
-    <svg className="glass" viewBox="0 0 64 84" width="64" height="84" aria-hidden="true">
-      <defs>
-        <clipPath id={clip}>
-          <path d="M8 5h48l-6 68a6 6 0 0 1-6 5H20a6 6 0 0 1-6-5Z" />
-        </clipPath>
-      </defs>
-      <g clipPath={`url(#${clip})`}>
-        <rect className="glass-back" x="0" y="0" width="64" height="84" />
-        {/* empty: the water waits below the bottom; full: it stands just under the rim */}
-        <g className="glass-water" style={{ transform: `translateY(${86 - level * 70}px)` }}>
-          <path className="glass-wave back" d={wave(0)} />
-          <path className="glass-wave" d={wave(3)} />
-        </g>
-        <path className="glass-shine" d="M15 9h6l4 60h-4Z" />
-      </g>
-      <path className="glass-edge" d="M8 5h48l-6 68a6 6 0 0 1-6 5H20a6 6 0 0 1-6-5Z" />
-    </svg>
   );
 }

@@ -3,13 +3,14 @@
  *  - your daily targets and how they are made
  *  - edit your details (body, goal, units) and set your own targets (calories, protein, fat, fibre)
  *  - supplements (optional: tablets you take, counted with your food on Today)
- *  - weight, waist check, appearance (light/dark)
+ *  - weight, appearance (light/dark)
  *  - your data: export a backup, import one, delete everything (GDPR: it is your data)
  *  - about: data sources and licences
  */
 import { useLiveQuery } from "dexie-react-hooks";
 import { useEffect, useRef, useState } from "react";
 import { db, deleteAllData, exportAll, importAll, requestPersistentStorage, saveProfile, updateProfile } from "../db";
+import { APP } from "../lib/app";
 import { formatDay, todayKey } from "../lib/dates";
 import { fmtG, fmtInt } from "../lib/format";
 import { RULES, checkOverrides, computeTargets } from "../lib/targets";
@@ -22,7 +23,6 @@ import { NumberField, Segmented, Sheet } from "../components/ui";
 import { BodyFields, bodyErrors, draftFromProfile, draftToBody, GoalFields, type ProfileDraft } from "./ProfileFields";
 import { SupplementsCard } from "./Supplements";
 import { TargetsSummary } from "./TargetsSummary";
-import { WaistCard } from "./WaistCard";
 import { WeightSheet } from "./WeightSheet";
 
 export function Me() {
@@ -86,6 +86,7 @@ export function Me() {
           targets={targets}
           body={profileToBody(profile)}
           weightUnit={unitsOf(profile).weightUnit}
+          hideBody
           action={
             <button type="button" className="btn btn-sm" onClick={() => setEditingTargets(true)}>
               Change my targets
@@ -113,8 +114,6 @@ export function Me() {
           )}
         </p>
       </section>
-
-      <WaistCard />
 
       <section className="card stack-sm">
         <h2 className="h3">Appearance</h2>
@@ -189,9 +188,9 @@ export function Me() {
 
       <section className="card stack-sm small ink-2">
         <h2 className="h3" style={{ color: "var(--ink)" }}>
-          About Gramometer
+          About {APP.name}
         </h2>
-        <p>A meter for your grams: a calorie, protein and fibre tracker with home-cooked food built in.</p>
+        <p>{APP.tagline} {APP.description}</p>
         <p>
           <b>Not medical advice.</b> Targets are estimates for healthy adults, kept inside safe limits (never under{" "}
           {RULES.kcalFloor.female} kcal for women or {RULES.kcalFloor.male} kcal for men, at most 0.75 kg a week).
@@ -205,7 +204,7 @@ export function Me() {
           <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">
             Open Database License
           </a>
-          . Home dishes: estimates of typical home recipes.
+          .
         </p>
         <p className="muted">Version {__APP_VERSION__}</p>
       </section>

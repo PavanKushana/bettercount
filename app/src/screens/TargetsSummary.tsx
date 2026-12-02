@@ -7,16 +7,18 @@
  */
 import type { ReactNode } from "react";
 import { fmtG, fmtInt } from "../lib/format";
-import { ACTIVITY, RULES, bmiCategory, type BmiCategory, type BodyInput, type Targets } from "../lib/targets";
+import { ACTIVITY, RULES, bmiCategory, formatBmi, type BmiCategory, type BodyInput, type Targets } from "../lib/targets";
 import { formatWeight, formatWeightChange, type WeightUnit } from "../lib/units";
 import { NoteList } from "../components/ui";
 
 // WHO groups: full name, a short name + BMI range for under the bar, and the bar colour
 const CATEGORY: Record<BmiCategory, { label: string; short: string; range: string; colour: string }> = {
-  underweight: { label: "Underweight", short: "Under", range: "< 18.5", colour: "var(--status-warning)" },
-  healthy: { label: "Healthy", short: "Healthy", range: "18.5 - 24.9", colour: "var(--status-good)" },
-  overweight: { label: "Overweight", short: "Over", range: "25 - 29.9", colour: "var(--serious)" },
-  obese: { label: "Obese", short: "Obese", range: "30 +", colour: "var(--critical)" },
+  underweight: { label: "Underweight", short: "Under", range: "< 18.5", colour: "var(--tone-low)" },
+  healthy: { label: "Healthy", short: "Healthy", range: "18.5 to < 25", colour: "var(--tone-good)" },
+  overweight: { label: "Overweight", short: "Over", range: "25 to < 30", colour: "var(--tone-mid)" },
+  obese1: { label: "Obesity, class 1", short: "Obesity", range: "30 +", colour: "var(--tone-high)" },
+  obese2: { label: "Obesity, class 2", short: "Obesity", range: "30 +", colour: "var(--tone-high)" },
+  obese3: { label: "Obesity, class 3", short: "Obesity", range: "30 +", colour: "var(--tone-high)" },
 };
 
 // The scale bar shows BMI 15 to 40; each WHO group gets a width that matches its BMI span.
@@ -26,7 +28,7 @@ const SEGMENTS: { cat: BmiCategory; from: number; to: number }[] = [
   { cat: "underweight", from: SCALE_MIN, to: RULES.bmi.healthyMin },
   { cat: "healthy", from: RULES.bmi.healthyMin, to: RULES.bmi.overweightFrom },
   { cat: "overweight", from: RULES.bmi.overweightFrom, to: RULES.bmi.obeseFrom },
-  { cat: "obese", from: RULES.bmi.obeseFrom, to: SCALE_MAX },
+  { cat: "obese1", from: RULES.bmi.obeseFrom, to: SCALE_MAX },
 ];
 
 /** Position on the scale bar in percent (values outside 15 to 40 stick to the ends). */
@@ -39,9 +41,9 @@ function scalePct(value: number): number {
 function BmiScale({ value }: { value: number }) {
   const pct = scalePct(value);
   return (
-    <div className="bmi-scale" role="img" aria-label={`WHO BMI scale. Your BMI is ${value.toFixed(1)}, ${CATEGORY[bmiCategory(value)].label.toLowerCase()}.`}>
+    <div className="bmi-scale" role="img" aria-label={`WHO BMI scale. Your BMI is ${formatBmi(value)}, ${CATEGORY[bmiCategory(value)].label.toLowerCase()}.`}>
       <div className="bmi-marker" style={{ left: `${pct}%` }}>
-        <span>You {value.toFixed(1)}</span>
+        <span>You {formatBmi(value)}</span>
       </div>
       <div className="bmi-bar">
         {SEGMENTS.map((s) => (
@@ -92,9 +94,10 @@ interface Props {
   body: BodyInput;
   weightUnit: WeightUnit;
   action?: ReactNode; // e.g. the "Change my targets" button in Me
+  hideBody?: boolean; // the body part is on the Body tab already
 }
 
-export function TargetsSummary({ targets: t, body, weightUnit, action }: Props) {
+export function TargetsSummary({ targets: t, body, weightUnit, action, hideBody }: Props) {
   const w = (kg: number) => formatWeight(kg, weightUnit);
   const gapText =
     t.healthyGapKg > 0
@@ -114,11 +117,11 @@ export function TargetsSummary({ targets: t, body, weightUnit, action }: Props) 
   return (
     <div className="stack">
       {/* 1. body */}
-      <section className="stack-sm">
+      {!hideBody && <section className="stack-sm">
         <p className="eyebrow">Your body</p>
         <p>
           <span className="big-number" style={{ fontSize: 36 }}>
-            {t.bmi.toFixed(1)}
+            {formatBmi(t.bmi)}
           </span>{" "}
           <span className="h3">BMI, {CATEGORY[t.bmiCategory].label.toLowerCase()}</span>
         </p>
@@ -129,7 +132,7 @@ export function TargetsSummary({ targets: t, body, weightUnit, action }: Props) 
         <p className="small muted">
           BMI can not tell muscle from fat, so it is a rough guide (WHO scale, used worldwide).
         </p>
-      </section>
+      </section>}
 
       {/* 2. calories */}
       <section className="stack-sm">
@@ -177,7 +180,7 @@ export function TargetsSummary({ targets: t, body, weightUnit, action }: Props) 
         <div className="stack-sm" style={{ marginTop: 8 }}>
           <p className="formula">
             <b>BMI</b> = {body.weightKg.toFixed(1)} kg / ({(body.heightCm / 100).toFixed(2)} m x {(body.heightCm / 100).toFixed(2)} m) ={" "}
-            {t.bmi.toFixed(1)}. WHO: healthy 18.5 to 24.9, overweight 25 to 29.9, obese 30 or more.
+            {formatBmi(t.bmi)}. Healthy 18.5 to less than 25, overweight 25 to less than 30, obesity from 30 (WHO, CDC).
           </p>
           <p className="formula">
             <b>Resting burn</b> (Mifflin-St Jeor, 1990) = 10 x {body.weightKg.toFixed(1)} + 6.25 x {body.heightCm.toFixed(1)} - 5 x {body.age}{" "}

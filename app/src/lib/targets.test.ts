@@ -48,7 +48,12 @@ describe("body basics", () => {
     expect(bmiCategory(18.4)).toBe("underweight");
     expect(bmiCategory(23.5)).toBe("healthy");
     expect(bmiCategory(25.2)).toBe("overweight");
-    expect(bmiCategory(31)).toBe("obese");
+    expect(bmiCategory(24.99)).toBe("healthy");
+    expect(bmiCategory(25)).toBe("overweight");
+    expect(bmiCategory(31)).toBe("obese1");
+    expect(bmiCategory(34.99)).toBe("obese1");
+    expect(bmiCategory(35)).toBe("obese2");
+    expect(bmiCategory(40)).toBe("obese3");
   });
 
   it("healthy range for 175 cm: 18.5 x 3.0625 = 56.66 kg up to 24.9 x 3.0625 = 76.26 kg", () => {

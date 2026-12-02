@@ -1,0 +1,506 @@
+/*
+ * body.css - the body report: results, advice, goals, the plan, and the Body tab.
+ */
+
+/* ---------- a result ---------- */
+.result-hero,
+.plan-hero {
+  position: relative;
+  padding: 24px 24px 22px;
+  border-radius: var(--leaf-xl);
+  overflow: hidden;
+}
+.plan-hero {
+  background: radial-gradient(120% 140% at 85% 0%, var(--deep-2), var(--deep) 62%);
+  color: var(--on-deep);
+}
+.plan-hero .eyebrow {
+  color: var(--on-deep-2);
+}
+.tone-bg-low { background: var(--tint-low); }
+.tone-bg-good { background: var(--tint-good); }
+.tone-bg-mid { background: var(--tint-mid); }
+.tone-bg-high { background: var(--tint-high); }
+.tone-bg-plain { background: var(--tint-plain); }
+/* a big quiet seed head in the corner */
+.result-seeds {
+  position: absolute;
+  right: -46px;
+  top: -46px;
+  width: 210px;
+  height: 210px;
+  opacity: 0.16;
+  animation: seeds-turn 1.6s var(--spring) backwards;
+}
+.result-seeds path {
+  fill: var(--ink);
+}
+.plan-hero .result-seeds path {
+  fill: var(--on-deep);
+}
+@keyframes seeds-turn {
+  from {
+    opacity: 0;
+    transform: rotate(-137.5deg) scale(0.4);
+  }
+}
+.result-number {
+  position: relative;
+  font-size: clamp(54px, 18vw, 84px);
+  font-weight: 900;
+  font-variation-settings: var(--brush);
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+}
+.result-unit {
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.result-headline {
+  position: relative;
+  margin-top: 4px;
+  font-size: 24px;
+  font-weight: 800;
+  font-variation-settings: var(--casual);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.line {
+  display: block;
+}
+
+/* ---------- what to do: advice grows on a stem ---------- */
+.advice {
+  list-style: none;
+  padding: 0 0 0 34px;
+  position: relative;
+  counter-reset: a;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.advice::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 16px;
+  bottom: 16px;
+  width: 4px;
+  border-radius: 4px;
+  background: var(--leaf-2);
+}
+.advice li {
+  position: relative;
+  counter-increment: a;
+  padding: 14px 16px;
+  border-radius: var(--leaf-md);
+  background: var(--card);
+}
+.advice li::before {
+  content: counter(a);
+  position: absolute;
+  left: -34px;
+  top: 12px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px 14px 4px 14px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 15px;
+  font-weight: 800;
+  font-variation-settings: var(--casual);
+}
+.source-chip {
+  display: inline-block;
+  margin: 2px 5px 0 0;
+  padding: 2px 10px;
+  border-radius: 9px 3px 9px 3px;
+  background: var(--card-2);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .source-chip:hover {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+}
+.source-list {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.source-list li::marker {
+  color: var(--protein);
+}
+.formula {
+  padding: 11px 14px;
+  border-radius: var(--leaf-sm);
+  background: var(--card-2);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.check-view details {
+  border-top: 1.5px solid var(--line);
+  padding-top: 6px;
+}
+
+/* ---------- goal and plan ---------- */
+.goal-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px;
+  border: none;
+  border-radius: var(--leaf-lg);
+  background: var(--card);
+  text-align: left;
+  cursor: pointer;
+  transition: border-radius 0.55s var(--spring), background 0.25s, color 0.25s, transform 0.3s var(--spring);
+}
+@media (hover: hover) {
+  .goal-card:hover {
+    border-radius: var(--leaf-lg-turned);
+  }
+}
+.goal-card:active {
+  transform: scale(0.98);
+}
+.goal-card:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-radius: var(--leaf-lg);
+}
+.goal-card[aria-checked="true"] {
+  border-radius: var(--leaf-lg-turned);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.goal-card .badge {
+  margin-left: 8px;
+}
+.goal-picture {
+  flex: none;
+  width: 62px;
+  height: 72px;
+  overflow: visible;
+}
+.goal-picture .stalk {
+  fill: none;
+  stroke: var(--leaf-2);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.goal-picture .leaf {
+  fill: var(--leaf-2);
+}
+.goal-picture .head {
+  fill: var(--pollen);
+}
+.goal-picture .ring {
+  fill: none;
+  stroke: var(--protein);
+  stroke-width: 7;
+  stroke-dasharray: 7 4.6;
+}
+.goal-card .bob {
+  transition: transform 0.8s var(--spring);
+}
+@media (hover: hover) {
+  .goal-card.down:hover .bob {
+    transform: translateY(9px);
+  }
+  .goal-card.up:hover .bob {
+    transform: translateY(-9px);
+  }
+  .goal-card.same:hover .bob {
+    transform: rotate(14deg);
+    transform-origin: 31px 70px;
+  }
+}
+.three-steps {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.three-steps li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--leaf-md);
+  background: var(--card);
+}
+.three-steps li:nth-child(even) {
+  border-radius: var(--leaf-md-turned);
+}
+.plan-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 24px;
+  border: none;
+  border-radius: var(--leaf-xl);
+  background: radial-gradient(120% 140% at 85% 0%, var(--deep-2), var(--deep) 62%);
+  color: var(--on-deep);
+  text-align: left;
+  overflow: hidden;
+}
+button.plan-card {
+  cursor: pointer;
+  transition: border-radius 0.6s var(--spring), transform 0.35s var(--spring);
+}
+@media (hover: hover) {
+  button.plan-card:hover {
+    border-radius: 14px 44px 14px 44px;
+  }
+}
+button.plan-card:active {
+  transform: scale(0.985);
+}
+.plan-card .eyebrow {
+  color: var(--on-deep-2);
+}
+.plan-card .btn-primary {
+  background: var(--pollen);
+  color: var(--on-pollen);
+}
+.plan-macros {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 18px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.plan-card .key.protein { background: var(--seed-protein); }
+.plan-card .key.fiber { background: var(--seed-fiber); }
+.plan-card .key.fat { background: var(--seed-fat); }
+.plan-card .key.carbs { background: var(--seed-carbs); }
+.plan-card .result-seeds path {
+  fill: var(--on-deep);
+}
+
+/* ---------- the Body tab ---------- */
+.check-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.check-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  min-height: 150px;
+  padding: 18px;
+  border: none;
+  border-radius: var(--leaf-lg);
+  background: var(--card);
+  text-align: left;
+  cursor: pointer;
+  transition: border-radius 0.55s var(--spring), transform 0.35s var(--spring);
+}
+.check-card:nth-child(odd) {
+  border-radius: var(--leaf-lg-turned);
+}
+.check-card:first-child {
+  grid-column: 1 / -1;
+  border-radius: var(--leaf-xl);
+}
+@media (hover: hover) {
+  .check-card:hover {
+    border-radius: var(--leaf-lg-turned);
+  }
+  .check-card:nth-child(odd):hover {
+    border-radius: var(--leaf-lg);
+  }
+}
+.check-card:active {
+  transform: scale(0.97);
+}
+.check-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.check-top svg {
+  color: var(--muted);
+}
+.check-value {
+  font-size: 40px;
+  font-weight: 900;
+  font-variation-settings: var(--brush);
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.check-value small {
+  display: block;
+  margin-top: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.2;
+  color: var(--ink-2);
+}
+.check-card:first-child .check-value {
+  font-size: 58px;
+}
+.check-card:first-child .check-value small {
+  display: inline;
+}
+.tone-word {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.check-card .scale {
+  margin-top: auto;
+}
+
+/* ---------- targets ---------- */
+.target-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.target-tile {
+  padding: 13px 16px;
+  border-radius: var(--leaf-md);
+  background: var(--card-2);
+}
+.target-tile:nth-child(even) {
+  border-radius: var(--leaf-md-turned);
+}
+.target-tile .label {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.target-tile .value {
+  font-size: 25px;
+  font-weight: 850;
+  font-variation-settings: var(--brush);
+  letter-spacing: -0.03em;
+}
+.sheet-body > .stack .target-tile,
+.welcome .target-tile {
+  background: var(--card);
+}
+.big-number {
+  font-size: 46px;
+  font-weight: 900;
+  font-variation-settings: var(--brush);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.kcal-ladder {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.kcal-row {
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--card-2);
+}
+.sheet-body > .stack .kcal-row:not(.strong),
+.welcome .kcal-row:not(.strong) {
+  background: var(--card);
+}
+.kcal-row:first-child {
+  border-radius: 22px 8px 8px 8px;
+}
+.kcal-row.strong {
+  border-radius: 8px 8px 22px 8px;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.kcal-row.strong .muted {
+  color: color-mix(in srgb, var(--on-primary) 78%, transparent);
+}
+.kcal-label {
+  font-weight: 650;
+}
+.kcal-value {
+  font-size: 19px;
+  font-weight: 800;
+  font-variation-settings: var(--casual);
+}
+.checkin-progress {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* the older BMI bar inside "your targets" */
+.bmi-scale {
+  position: relative;
+  padding-top: 32px;
+}
+.bmi-bar {
+  display: flex;
+  gap: 3px;
+  height: 14px;
+}
+.bmi-bar span:first-child {
+  border-radius: 12px 3px 3px 12px;
+}
+.bmi-bar span:last-child {
+  border-radius: 3px 12px 12px 3px;
+}
+.bmi-labels {
+  display: flex;
+  gap: 3px;
+  margin-top: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.bmi-labels span {
+  flex-basis: 0;
+  min-width: 0;
+  text-align: center;
+  line-height: 1.25;
+}
+.bmi-labels small {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.bmi-marker {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+}
+.bmi-marker span {
+  padding: 2px 9px;
+  border-radius: 10px 10px 10px 3px;
+  background: var(--ink);
+  color: var(--page);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (min-width: 1000px) {
+  .screen.wide .check-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .screen.wide .check-card:first-child {
+    grid-column: span 2;
+  }
+}

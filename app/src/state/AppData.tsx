@@ -12,7 +12,7 @@ import { db } from "../db";
 import { buildCatalog, type Catalog } from "../lib/catalog";
 import { microTargetsForProfile, type MicroTargets } from "../lib/micros";
 import { ageFromBirthYear, computeTargets, type BodyInput, type Targets } from "../lib/targets";
-import { NO_OVERRIDES, type Food, type Profile, type Recipe, type Supplement } from "../lib/types";
+import { NO_OVERRIDES, type Food, type FoodEdit, type Profile, type Recipe, type Supplement } from "../lib/types";
 import type { HeightUnit, WeightUnit } from "../lib/units";
 
 interface Toast {
@@ -44,6 +44,7 @@ export function profileToBody(p: Profile, today: Date = new Date()): BodyInput {
     activity: p.activity,
     goal: p.goal,
     rateKgPerWeek: p.rateKgPerWeek,
+    measuredBurn: p.measuredBurn?.kcal ?? null,
     overrides: p.targets ?? NO_OVERRIDES, // ?? : a profile from an older backup may have no "targets"
   };
 }
@@ -55,6 +56,7 @@ export function unitsOf(p: Profile | undefined): { heightUnit: HeightUnit; weigh
 
 const NO_FOODS: Food[] = [];
 const NO_RECIPES: Recipe[] = [];
+const NO_EDITS: FoodEdit[] = [];
 const NO_SUPPLEMENTS: Supplement[] = [];
 
 /** Wraps the app and provides the shared data. */
@@ -63,10 +65,11 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   const profileResult = useLiveQuery(async () => ({ profile: await db.profile.get("me") }), []);
   const customFoods = useLiveQuery(() => db.foods.toArray(), [], NO_FOODS);
   const customRecipes = useLiveQuery(() => db.recipes.toArray(), [], NO_RECIPES);
+  const foodEdits = useLiveQuery(() => db.foodEdits.toArray(), [], NO_EDITS);
   const supplements = useLiveQuery(() => db.supplements.orderBy("updatedAt").toArray(), [], NO_SUPPLEMENTS);
 
   const profile = profileResult?.profile;
-  const catalog = useMemo(() => buildCatalog(customFoods, customRecipes), [customFoods, customRecipes]);
+  const catalog = useMemo(() => buildCatalog(customFoods, customRecipes, foodEdits), [customFoods, customRecipes, foodEdits]);
   const targets = useMemo(() => (profile ? computeTargets(profileToBody(profile)) : undefined), [profile]);
   const microTargets = useMemo(() => (profile ? microTargetsForProfile(profile) : undefined), [profile]);
 

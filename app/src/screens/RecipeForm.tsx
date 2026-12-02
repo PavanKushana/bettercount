@@ -6,13 +6,16 @@
  */
 import { useMemo, useState } from "react";
 import { newId, saveCustomRecipe } from "../db";
+import { baseUnit, foodSubtitle } from "../lib/amount";
 import { fmtInt } from "../lib/format";
 import { recipeNutrition } from "../lib/nutrition";
 import { searchItems } from "../lib/search";
+import { text } from "../lib/text";
 import type { Recipe } from "../lib/types";
 import { useAppData } from "../state/AppData";
 import { TrashIcon } from "../components/Icons";
 import { MacroLine, NumberField } from "../components/ui";
+import { FoodPicture } from "../seeds/SeedPrint";
 
 interface RecipeFormProps {
   initial?: Recipe; // your dish to edit, or a built-in dish to copy
@@ -81,7 +84,7 @@ export function RecipeForm({ initial, copyOf, onSaved }: RecipeFormProps) {
     >
       <label className="field">
         <span>Name</span>
-        <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Amma's sambar" />
+        <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. My lentil soup" />
       </label>
       <div className="grid-2">
         <NumberField label="The pot makes" unit="servings" value={servings} onChange={setServings} />
@@ -107,8 +110,8 @@ export function RecipeForm({ initial, copyOf, onSaved }: RecipeFormProps) {
               </span>
               <div style={{ width: 112 }}>
                 <NumberField
-                  label="Grams"
-                  unit="g"
+                  label={food?.base === "ml" ? text.millilitres : text.grams}
+                  unit={food ? baseUnit(food) : "g"}
                   value={ing.grams}
                   onChange={(v) => setIngredients((old) => old.map((x, j) => (j === i ? { ...x, grams: v } : x)))}
                 />
@@ -121,7 +124,7 @@ export function RecipeForm({ initial, copyOf, onSaved }: RecipeFormProps) {
         })}
         <label className="field">
           <span>Add an ingredient</span>
-          <input className="input" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search: atta, toor dal, oil..." />
+          <input className="input" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search: lentils, rice, oil..." />
         </label>
         {matches.length > 0 && (
           <ul className="list">
@@ -135,11 +138,10 @@ export function RecipeForm({ initial, copyOf, onSaved }: RecipeFormProps) {
                     setQuery("");
                   }}
                 >
+                  <FoodPicture foodId={f.id} n={f.per100g} />
                   <span className="grow">
                     <span className="title">{f.name}</span>
-                    <span className="sub" style={{ display: "block" }}>
-                      100 g · {fmtInt(f.per100g.kcal)} kcal
-                    </span>
+                    <span className="sub line">{foodSubtitle(f)}</span>
                   </span>
                   <span className="end small">Add</span>
                 </button>

@@ -1,0 +1,144 @@
+/*
+ * week.css - the Week screen: the field of seven flowers.
+ */
+.week-field {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.week-field > svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  touch-action: pan-y;
+}
+.field-soil {
+  fill: var(--card-2);
+}
+.week-field .target-line {
+  stroke: var(--ink-2);
+  stroke-width: 1.5;
+}
+.target-word {
+  font-size: 12px;
+  font-weight: 650;
+  fill: var(--ink-2);
+}
+.field-day {
+  cursor: pointer;
+  outline: none;
+}
+.field-day[aria-disabled] {
+  cursor: default;
+}
+.field-hit {
+  fill: transparent;
+  transition: fill 0.3s;
+}
+@media (hover: hover) {
+  .field-day:hover .field-hit {
+    fill: var(--shade);
+  }
+  .field-day[aria-disabled]:hover .field-hit {
+    fill: transparent;
+  }
+}
+.field-day.on .field-hit {
+  fill: color-mix(in srgb, var(--pollen) 34%, transparent);
+}
+.field-day:focus-visible .field-hit {
+  stroke: var(--focus);
+  stroke-width: 3;
+}
+.field-stem {
+  fill: none;
+  stroke: var(--leaf-2);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.field-stem.bud {
+  stroke-width: 3;
+  opacity: 0.7;
+}
+.field-leaf {
+  transition: transform 0.9s var(--spring);
+}
+.field-leaf path {
+  fill: var(--leaf-2);
+}
+.field-head {
+  animation: head-open 0.9s var(--spring) backwards;
+}
+@keyframes head-open {
+  from {
+    transform: scale(0) rotate(-137.5deg);
+  }
+}
+.field-petal {
+  fill: var(--petal-2);
+}
+.field-disc {
+  fill: var(--disc-2);
+}
+.field-bud {
+  fill: var(--leaf-2);
+  opacity: 0.7;
+}
+.field-letter {
+  font-size: 14px;
+  font-weight: 750;
+  fill: var(--ink);
+}
+.field-kcal {
+  font-size: 11.5px;
+  font-weight: 500;
+  fill: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.field-over {
+  font-size: 12px;
+  font-weight: 750;
+  fill: var(--critical);
+}
+.field-pick {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: var(--leaf-md);
+  background: var(--card-2);
+  animation: pick-in 0.5s var(--spring);
+}
+@keyframes pick-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    border-radius: var(--leaf-md-turned);
+  }
+}
+
+/* wide screens: the field on the left, the rest beside it */
+@media (min-width: 1000px) {
+  .screen.week {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .screen.week > .screen-header {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    gap: 14px;
+  }
+  .week-column {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+  }
+}
+@media (max-width: 999px) {
+  .week-column {
+    display: contents;
+  }
+}

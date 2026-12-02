@@ -9,11 +9,14 @@ import { supplementMicros } from "./lib/micros";
 import type {
   Favourite,
   Food,
+  FoodChanges,
+  FoodEdit,
   LogEntry,
   Meal,
   Nutrients,
   Profile,
   Recipe,
+  SavedMeal,
   Supplement,
   SupplementLog,
   WaistEntry,
@@ -22,7 +25,7 @@ import type {
 } from "./lib/types";
 import { addWater } from "./lib/water";
 
-/** The database with its 10 tables. */
+/** The database with its 12 tables. */
 class GramometerDatabase extends Dexie {
   profile!: EntityTable<Profile, "id">;
   entries!: EntityTable<LogEntry, "id">;
@@ -34,6 +37,8 @@ class GramometerDatabase extends Dexie {
   water!: EntityTable<WaterEntry, "date">;
   waists!: EntityTable<WaistEntry, "date">;
   favourites!: EntityTable<Favourite, "refId">;
+  foodEdits!: EntityTable<FoodEdit, "id">;
+  savedMeals!: EntityTable<SavedMeal, "id">;
 
   constructor() {
     super("gramometer");
@@ -50,6 +55,10 @@ class GramometerDatabase extends Dexie {
     });
     // version 2: drinks, waist and favourites
     this.version(2).stores({ water: "date", waists: "date", favourites: "refId, addedAt" });
+    // version 3: your changes to built-in foods
+    this.version(3).stores({ foodEdits: "id" });
+    // version 4: saved meals
+    this.version(4).stores({ savedMeals: "id, updatedAt" });
   }
 }
 
@@ -97,7 +106,7 @@ export async function addEntry(entry: NewEntry): Promise<string> {
 /** Changes the amount or meal of a logged entry (with a fresh nutrient snapshot). */
 export async function updateEntry(
   id: string,
-  changes: Partial<Pick<LogEntry, "meal" | "amountLabel" | "unit" | "quantity" | "grams" | "servings" | "nutrients" | "date">>,
+  changes: Partial<Pick<LogEntry, "meal" | "amountLabel" | "unit" | "quantity" | "grams" | "ml" | "servings" | "nutrients" | "date" | "name">>,
 ): Promise<void> {
   await db.entries.update(id, { ...changes, updatedAt: Date.now() });
 }
@@ -240,6 +249,25 @@ export async function saveCustomFood(food: Omit<Food, "updatedAt">): Promise<voi
   await db.foods.put({ ...food, updatedAt: Date.now() });
 }
 
+/** Saves your change to a built-in food (only the changed fields). The original stays in the app. */
+export async function saveFoodEdit(id: string, changes: FoodChanges): Promise<void> {
+  await db.foodEdits.put({ id, changes, updatedAt: Date.now() });
+}
+
+/** Reset: the built-in food is as shipped again. Returns the removed change, so Undo can put it back. */
+export async function resetFood(id: string): Promise<FoodEdit | undefined> {
+  return db.transaction("rw", db.foodEdits, async () => {
+    const edit = await db.foodEdits.get(id);
+    await db.foodEdits.delete(id);
+    return edit;
+  });
+}
+
+/** Undo of a reset. */
+export async function restoreFoodEdit(edit: FoodEdit): Promise<void> {
+  await db.foodEdits.put(edit);
+}
+
 /** Names of your dishes that use this food (it must not be deleted while they do). */
 export async function dishesUsingFood(foodId: string): Promise<string[]> {
   const all = await db.recipes.toArray();
@@ -265,6 +293,18 @@ export async function deleteCustomRecipe(id: string): Promise<void> {
     await db.recipes.delete(id);
     await db.favourites.delete(id);
   });
+}
+
+// ---------- saved meals ----------
+
+/** Saves a meal you want to log again (new, or put back by Undo). */
+export async function saveMeal(meal: Omit<SavedMeal, "updatedAt">): Promise<void> {
+  await db.savedMeals.put({ ...meal, updatedAt: Date.now() });
+}
+
+/** Deletes a saved meal. Days that were logged with it stay as they are. */
+export async function deleteSavedMeal(id: string): Promise<void> {
+  await db.savedMeals.delete(id);
 }
 
 // ---------- weight ----------
@@ -345,6 +385,8 @@ function allTables() {
     db.water,
     db.waists,
     db.favourites,
+    db.foodEdits,
+    db.savedMeals,
   ];
 }
 
@@ -366,6 +408,8 @@ export interface BackupFile {
   water?: WaterEntry[];
   waists?: WaistEntry[];
   favourites?: Favourite[];
+  foodEdits?: FoodEdit[];
+  savedMeals?: SavedMeal[];
 }
 
 /** Everything in the database as one object (for the Export button). */
@@ -384,13 +428,24 @@ export async function exportAll(): Promise<BackupFile> {
     water: await db.water.toArray(),
     waists: await db.waists.toArray(),
     favourites: await db.favourites.toArray(),
+    foodEdits: await db.foodEdits.toArray(),
+    savedMeals: await db.savedMeals.toArray(),
   };
 }
 
-/** Checks that a nutrients object has the 5 main numbers (used to reject broken backup files). */
+/** Checks that a nutrients object has the main numbers (used to reject broken backup files). Fibre may be null = not known. */
 function looksLikeNutrients(n: unknown): n is Nutrients {
   const x = n as Record<string, unknown> | null;
-  return !!x && ["kcal", "protein", "carbs", "fat", "fiber"].every((k) => typeof x[k] === "number");
+  return !!x && ["kcal", "protein", "carbs", "fat"].every((k) => typeof x[k] === "number") && (typeof x.fiber === "number" || x.fiber === null);
+}
+
+/** Checks a saved change to a built-in food: only numbers (or null) in its nutrients, and real lists. */
+function looksLikeFoodEdit(e: FoodEdit | null): e is FoodEdit {
+  if (!e || typeof e.id !== "string" || !e.changes || typeof e.changes !== "object") return false;
+  const { per100g, portions, aliases } = e.changes;
+  const numbersOk = Object.values(per100g ?? {}).every((v) => v === null || typeof v === "number");
+  const mainOk = ["kcal", "protein", "carbs", "fat"].every((k) => per100g?.[k as "kcal"] !== null);
+  return numbersOk && mainOk && (portions === undefined || Array.isArray(portions)) && (aliases === undefined || Array.isArray(aliases));
 }
 
 /** Checks that a micros object has the 4 numbers (iron, calcium, B12, vitamin D). */
@@ -418,6 +473,8 @@ export async function importAll(data: unknown): Promise<{ entries: number; foods
   const water = (b.water ?? []).filter((w) => w && typeof w.date === "string" && typeof w.ml === "number");
   const waists = (b.waists ?? []).filter((w) => w && typeof w.date === "string" && typeof w.cm === "number");
   const favourites = (b.favourites ?? []).filter((f) => f && typeof f.refId === "string" && typeof f.addedAt === "number");
+  const foodEdits = (b.foodEdits ?? []).filter(looksLikeFoodEdit);
+  const savedMeals = (b.savedMeals ?? []).filter((m) => m && typeof m.id === "string" && typeof m.name === "string" && Array.isArray(m.items));
   await db.transaction("rw", allTables(), async () => {
     if (b.profile) await db.profile.put({ ...b.profile, id: "me" });
     await db.entries.bulkPut(entries);
@@ -429,6 +486,8 @@ export async function importAll(data: unknown): Promise<{ entries: number; foods
     await db.water.bulkPut(water);
     await db.waists.bulkPut(waists);
     await db.favourites.bulkPut(favourites);
+    await db.foodEdits.bulkPut(foodEdits);
+    await db.savedMeals.bulkPut(savedMeals);
   });
   return { entries: entries.length, foods: foods.length, recipes: recipes.length, supplements: supplements.length };
 }

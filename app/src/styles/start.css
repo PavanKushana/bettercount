@@ -1,0 +1,365 @@
+/*
+ * start.css - the first start: the welcome with the moving seeds, the questions with something to touch,
+ * and the pages after them.
+ */
+
+/* ---------- hello ---------- */
+.hello {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.seed-story {
+  flex: 1 1 320px;
+  width: 100%;
+  min-height: 280px;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.hello-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0 20px calc(env(safe-area-inset-bottom) + 18px);
+}
+.wordmark {
+  margin: 0;
+  font-size: clamp(44px, 14.4vw, 84px);
+  font-weight: 950;
+  font-variation-settings: var(--brush);
+  letter-spacing: -0.06em;
+  line-height: 0.95;
+  animation: word-grow 1s var(--spring) backwards;
+}
+@keyframes word-grow {
+  from {
+    opacity: 0;
+    font-weight: 320;
+    transform: translateY(34px);
+  }
+}
+/* the promise: the part that belongs to the shape on screen gets heavy (same width, so nothing jumps) */
+.hello-tagline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin-top: 6px;
+  font-size: 21px;
+}
+.hello-tagline span {
+  font-weight: 420;
+  color: var(--muted);
+  transition: font-weight 0.5s var(--grow), color 0.5s, font-variation-settings 0.5s var(--grow);
+}
+.hello-tagline span.on {
+  font-weight: 850;
+  font-variation-settings: var(--casual);
+  color: var(--ink);
+}
+.hello-note {
+  text-align: center;
+}
+@media (min-width: 1000px) {
+  .hello {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: center;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  .hello-panel {
+    order: -1;
+    gap: 22px;
+  }
+  .seed-story {
+    height: min(86dvh, 720px);
+  }
+  .hello-note {
+    text-align: left;
+  }
+}
+
+/* ---------- the questions ---------- */
+.quiz,
+.welcome {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 12px) 18px calc(env(safe-area-inset-bottom) + 20px);
+}
+.quiz-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* the way: a stem that grows a leaf for every answer */
+.quiz-progress {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  height: 34px;
+}
+.quiz-progress::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--leaf-2) var(--stem), var(--page-2) 0);
+  transition: --stem 0.8s var(--grow);
+}
+@property --stem {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+.quiz-progress i {
+  position: relative;
+  justify-self: end;
+  align-self: center;
+  width: 26px;
+  height: 15px;
+  margin: -18px 4px 0 0;
+  border-radius: 2px 18px 2px 18px;
+  background: var(--leaf-2);
+  transform-origin: 0 100%;
+  transform: scale(0) rotate(40deg);
+  transition: transform 0.8s var(--spring);
+}
+.quiz-progress i:nth-child(even) {
+  margin: 18px 4px 0 0;
+  border-radius: 18px 2px 18px 2px;
+  transform-origin: 0 0;
+}
+.quiz-progress i.done {
+  transform: none;
+}
+.quiz-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  flex: 1;
+}
+.quiz-title {
+  margin: 0;
+  font-size: clamp(34px, 10vw, 46px);
+  font-weight: 900;
+  font-variation-settings: var(--casual);
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+.quiz-why {
+  color: var(--ink-2);
+}
+.quiz .input {
+  min-height: 70px;
+  background: var(--card);
+  font-size: 30px;
+  font-weight: 850;
+  font-variation-settings: var(--brush);
+}
+.quiz .field-error {
+  padding: 9px 14px;
+  border-radius: var(--leaf-sm);
+  background: var(--block-bg);
+  color: var(--ink);
+  font-weight: 700;
+}
+.quiz-foot {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+.quiz-foot.column {
+  flex-direction: column;
+  align-items: stretch;
+}
+.quiz-foot .btn {
+  min-height: 56px;
+  font-size: 18px;
+}
+.welcome-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex: 1;
+}
+
+/* the two first answers */
+.sex-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.sex-card {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 24px 12px 20px;
+  border: none;
+  border-radius: var(--leaf-xl);
+  background: var(--card);
+  font-size: 20px;
+  font-weight: 800;
+  font-variation-settings: var(--casual);
+  cursor: pointer;
+  transition: border-radius 0.55s var(--spring), background 0.25s, color 0.25s, transform 0.3s var(--spring);
+}
+.sex-card + .sex-card {
+  border-radius: 14px 44px 14px 44px;
+}
+@media (hover: hover) {
+  .sex-card:hover svg {
+    transform: rotate(137.5deg);
+  }
+}
+.sex-card svg {
+  transition: transform 0.9s var(--spring);
+}
+.sex-card:active {
+  transform: scale(0.96);
+}
+.sex-card[aria-checked="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+/* the stage behind the picture of a question */
+.stage {
+  position: relative;
+  border-radius: var(--leaf-xl);
+  background: radial-gradient(110% 120% at 50% 12%, var(--disc-1), var(--disc-3));
+  color: var(--on-deep);
+  overflow: hidden;
+}
+.stage svg {
+  width: 100%;
+  height: auto;
+}
+.stage-text {
+  position: absolute;
+  inset: auto 0 14px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--on-deep-2);
+}
+.age-seed {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  transition: transform 0.6s var(--spring);
+}
+.age-seed.on {
+  transform: none;
+}
+.height-stage {
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.height-stage .grown {
+  transition: transform 0.5s var(--spring);
+}
+.height-stage.held .grown {
+  transition: none;
+}
+.height-read {
+  position: absolute;
+  left: 22px;
+  top: 18px;
+  font-size: 40px;
+  font-weight: 900;
+  font-variation-settings: var(--brush);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* ---------- what would you like to know ---------- */
+.pick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pick-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 16px;
+  border: none;
+  border-radius: var(--leaf-lg);
+  background: var(--card);
+  text-align: left;
+  cursor: pointer;
+  transition: border-radius 0.55s var(--spring), background 0.25s, color 0.25s, transform 0.3s var(--spring);
+}
+.pick-card:active {
+  transform: scale(0.98);
+}
+.pick-card[aria-checked="true"] {
+  border-radius: var(--leaf-lg-turned);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.pick-card[aria-checked="true"] .muted {
+  color: color-mix(in srgb, var(--on-primary) 72%, transparent);
+}
+.pick-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--leaf-sm);
+  background: var(--card-2);
+  color: var(--ink);
+  transition: background 0.25s, color 0.25s, transform 0.6s var(--spring);
+}
+.pick-card[aria-checked="true"] .pick-icon {
+  background: var(--pollen);
+  color: var(--on-pollen);
+  transform: rotate(-8deg);
+}
+.pick-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 10px 4px 10px 4px;
+  border: 2px solid var(--line-strong);
+}
+.pick-mark::after {
+  content: "";
+  width: 8px;
+  height: 14px;
+  border: solid var(--on-pollen);
+  border-width: 0 3px 3px 0;
+  transform: translateY(-2px) rotate(45deg) scale(0);
+  transition: transform 0.4s var(--spring);
+}
+.pick-card[aria-checked="true"] .pick-mark {
+  background: var(--pollen);
+  border-color: var(--pollen);
+}
+.pick-card[aria-checked="true"] .pick-mark::after {
+  transform: translateY(-2px) rotate(45deg) scale(1);
+}
