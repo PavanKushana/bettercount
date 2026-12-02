@@ -26,7 +26,7 @@ import type {
 import { addWater } from "./lib/water";
 
 /** The database with its 12 tables. */
-class GramometerDatabase extends Dexie {
+class BetterCountDatabase extends Dexie {
   profile!: EntityTable<Profile, "id">;
   entries!: EntityTable<LogEntry, "id">;
   foods!: EntityTable<Food, "id">;
@@ -41,7 +41,7 @@ class GramometerDatabase extends Dexie {
   savedMeals!: EntityTable<SavedMeal, "id">;
 
   constructor() {
-    super("gramometer");
+    super("gramometer"); // the old app name on purpose: phones find their saved data by it (see lib/app.ts)
     // "version 1" of the layout. The text lists the key first, then the indexed fields.
     // Later versions only list what is new; Dexie upgrades older phones by itself and keeps their data.
     this.version(1).stores({
@@ -62,7 +62,7 @@ class GramometerDatabase extends Dexie {
   }
 }
 
-export const db = new GramometerDatabase();
+export const db = new BetterCountDatabase();
 
 /** A new random id, like "3f2b8c1e-...". Random ids never clash between phone and cloud. */
 export function newId(): string {
@@ -392,6 +392,7 @@ function allTables() {
 
 /**
  * The backup file format. "app" and "version" let a future version read old files.
+ * "app" stays "gramometer" (the old name), so backups made before and after the rename both load.
  */
 export interface BackupFile {
   app: "gramometer";
@@ -457,11 +458,11 @@ function looksLikeMicros(m: unknown): boolean {
 /**
  * Reads a backup file back in. Rows with the same id are replaced, others are added,
  * so importing the same file twice does not create doubles.
- * Throws an Error with a plain message when the file is not a Gramometer backup.
+ * Throws an Error with a plain message when the file is not a backup of this app.
  */
 export async function importAll(data: unknown): Promise<{ entries: number; foods: number; recipes: number; supplements: number }> {
   const b = data as Partial<BackupFile> | null;
-  if (!b || b.app !== "gramometer" || b.version !== 1) throw new Error("This file is not a Gramometer backup.");
+  if (!b || b.app !== "gramometer" || b.version !== 1) throw new Error("This file is not a BetterCount backup.");
   const entries = (b.entries ?? []).filter((e) => e && typeof e.id === "string" && looksLikeNutrients(e.nutrients));
   const foods = (b.foods ?? []).filter((f) => f && typeof f.id === "string" && looksLikeNutrients(f.per100g));
   const recipes = (b.recipes ?? []).filter((r) => r && typeof r.id === "string" && Array.isArray(r.ingredients));

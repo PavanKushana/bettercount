@@ -1,5 +1,5 @@
 /**
- * vite.config.ts - build + dev server + test settings for the Gramometer app.
+ * vite.config.ts - build + dev server + test settings for the BetterCount app.
  *
  * - react(): compiles our .tsx files.
  * - VitePWA: makes the app installable on the phone and work offline

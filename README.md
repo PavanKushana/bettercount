@@ -1,4 +1,6 @@
-# Gramometer
+# BetterCount
+
+*Earlier called Gramometer. The first version, a calorie dial, is kept under the tag [v1-dial](../../tree/v1-dial), and the seed-head design on the branch [seed-theme](../../tree/seed-theme).*
 
 Know your body. Eat for it. An app that explains your body numbers (BMI and more) with the official source of every
 calculation, turns them into a plan, and shows what to eat for it.

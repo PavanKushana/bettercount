@@ -47,7 +47,7 @@ export function Me() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `gramometer-backup-${todayKey()}.json`;
+    a.download = `bettercount-backup-${todayKey()}.json`;
     a.click();
     URL.revokeObjectURL(url);
     showToast("Backup downloaded. Keep it somewhere safe (it has your weight and food log).");

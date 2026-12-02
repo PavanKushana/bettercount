@@ -151,9 +151,9 @@ describe("database", () => {
     await expect(importAll(noSupplements)).resolves.toMatchObject({ supplements: 0 });
   });
 
-  it("refuses a file that is not a Gramometer backup", async () => {
-    await expect(importAll({ hello: "world" })).rejects.toThrow("not a Gramometer backup");
-    await expect(importAll({ app: "gramometer", version: 99 })).rejects.toThrow("not a Gramometer backup");
+  it("refuses a file that is not a BetterCount backup", async () => {
+    await expect(importAll({ hello: "world" })).rejects.toThrow("not a BetterCount backup");
+    await expect(importAll({ app: "gramometer", version: 99 })).rejects.toThrow("not a BetterCount backup");
   });
 });
 

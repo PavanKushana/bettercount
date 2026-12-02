@@ -1,9 +1,9 @@
 {
-  "name": "gramometer",
+  "name": "bettercount",
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Gramometer - calorie and nutrition tracker (React PWA).",
+  "description": "BetterCount - know your body, eat for it. Calorie and nutrition tracker (React PWA), earlier called Gramometer.",
   "scripts": {
     "dev": "vite --host",
     "build": "tsc -b && vite build",
