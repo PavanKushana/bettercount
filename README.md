@@ -22,6 +22,9 @@ the red line starts at your target; it tilts in 3D with your finger, the mouse o
   with the full working shown
 - Your own targets, inside safe limits
 - Food logging: built-in foods, home-cooked dishes, your own foods from a pack label, your own version of a dish
+- Amounts in grams, by piece (eggs in sizes S to XL, slices, cups) and, for liquids, in ml
+- 16 food categories; vegetarian and vegan filters, with a "no eggs" switch
+- Any built-in food can be changed; the original is kept and Reset brings it back. Days already logged stay the same
 - Change or delete an entry (with Undo), "same as yesterday" for a meal
 - Clear a meal, a day or every day in one go, with Undo
 - Favourites: starred foods and dishes come first
@@ -51,8 +54,8 @@ On the phone over WiFi, start it with `HTTPS=1 npm run dev` (Git Bash) and accep
 ## Checks
 | Command | What it does |
 |---|---|
-| `npm test` (in `app/`) | 90 unit tests: target maths and safety rules, own targets, units, food maths, search, amounts, vitamins, drinks, waist, weight trend, database, clear with Undo and backups |
-| `npm run e2e` (in `app/`) | opens Microsoft Edge and clicks through the app like a person (3 tests): welcome, logging, editing, undo, week, dishes, settings, supplements, clearing, drinks, favourites, weight trend, waist |
+| `npm test` (in `app/`) | 120 unit tests: target maths and safety rules, own targets, units, food maths, ml and pieces, diet tags, changed foods, the food form, search, vitamins, drinks, waist, weight trend, database, clear with Undo and backups |
+| `npm run e2e` (in `app/`) | opens Microsoft Edge and clicks through the app like a person (7 tests): welcome, logging, editing, undo, week, dishes, settings, supplements, clearing, drinks, favourites, weight trend, waist, food filters, ml and pieces, new food, change and Reset |
 | `npm run typecheck` (in `app/`) | TypeScript checks every file for type mistakes |
 | `npm run lint` (in `app/`) | oxlint looks for common bugs |
 | `npm run build` (in `app/`) | builds the finished app into `app/dist/` |
@@ -73,7 +76,12 @@ app/
       waist.ts          waist-to-height ratio (NICE groups)
       trend.ts          weight: 7-day average, kg per week
       nutrition.ts      per-100 g maths, adding up, dish per serving
-      amount.ts         "how much did you eat" (portions, servings, labels)
+      amount.ts         "how much did you eat" (grams, ml, pieces, portions, servings)
+      categories.ts     the food categories
+      diet.ts           vegetarian and vegan filters, the diet of a dish
+      foodEdits.ts      changes to built-in foods (only the difference is saved)
+      foodForm.ts       checks for a typed-in pack label
+      text.ts           the words of the food screens, ready for a second language
       units.ts          cm / ft + in, kg / lb / stone
       search.ts         search in several languages
       dates.ts          local day keys, Monday weeks
@@ -125,6 +133,11 @@ The built-in food list is built by a script, so every number can be traced back 
   Barcode scanning for more packed products comes in Phase 2.
 - **22 home-cooked dishes**: typical home recipes, every ingredient in grams, editable in the app
 
+Every food has one diet tag (vegan, vegetarian, with egg, fish, meat, or "not sure" when it depends on the product; the
+filters never show "not sure" food). Liquids have their real weight per ml, worked out from the USDA portion table
+(milk: 244 g per US cup = 1.031 g per ml). Egg sizes follow the EU weight classes (Regulation (EU) 2023/2465), without
+the shell. A value the source does not have stays "not known" instead of 0. Fibre from such foods shows as "at least".
+
 Carbs are stored the EU way (without fibre) and salt is sodium x 2.5, so the numbers match German pack labels.
 For vitamins and minerals, US foods that are enriched or fortified (rice, pasta, milk) use the values of the
 plain version instead, because food in Germany usually is not enriched.
@@ -154,3 +167,5 @@ Vitest, Playwright.
   1 browser test.
 - 28 Nov 2026: clear a meal, a day or every day with Undo; favourites; drinks; weight trend; waist check; round dial that
   tilts in 3D, a three.js dial on the welcome screen, and movement across the app. 90 unit tests and 3 browser tests.
+- 29 Nov 2026: food basics: categories, vegetarian and vegan filters, ml and pieces, changing any food with Reset, a food
+  form with the EU label fields (fibre optional). 120 unit tests and 7 browser tests.

@@ -1,89 +1,27 @@
 /**
- * FoodForm.tsx - type in a food from its pack label ("per 100 g" column), or edit one of yours.
+ * FoodForm.tsx - type in a food from its pack label, or change one (yours or a built-in one).
  *
- * Checks before saving: name present, numbers not negative, the grams per 100 g can not add up to
- * more than 100 g, and a soft check that the calories match the label maths
- * (protein x 4 + carbs x 4 + fat x 9 + fibre x 2). The soft check only warns: labels round their numbers.
- * Vitamins and minerals (iron, calcium, B12, vitamin D) are optional: most packs do not list them.
+ *  - New food: the label can be "per 100 g" or, for drinks, "per 100 ml".
+ *  - Built-in food: only what you change is saved; the original stays and Reset brings it back (lib/foodEdits.ts).
+ *    Built-in liquids can be typed in per 100 ml too, because their weight per ml is known.
+ *
+ * The checks (which fields are required, what is impossible) are in lib/foodForm.ts, all words in lib/text.ts.
  */
 import { useState } from "react";
-import { newId, saveCustomFood } from "../db";
-import { FOOD_CATEGORIES } from "../lib/catalog";
-import type { Food, Nutrients, Portion } from "../lib/types";
+import { newId, resetFood, saveCustomFood, saveFoodEdit } from "../db";
+import type { BaseUnit } from "../lib/amount";
+import { GRAMS, ML, plainUnits } from "../lib/amount";
+import { originalFood } from "../lib/catalog";
+import { CATEGORY_IDS, categoryOf } from "../lib/categories";
+import { DIETS } from "../lib/diet";
+import { changesBetween } from "../lib/foodEdits";
+import { checkFoodValues, FIELD_UNIT, fromFormValues, MICRO_FIELD_KEYS, REQUIRED_KEYS, toFormValues, type NumKey } from "../lib/foodForm";
+import { text } from "../lib/text";
+import type { Diet, Food, Portion } from "../lib/types";
 import { PlusIcon, TrashIcon } from "../components/Icons";
-import { NumberField } from "../components/ui";
+import { NumberField, Segmented } from "../components/ui";
 
-type NumKey = keyof Nutrients;
-
-const REQUIRED: { key: NumKey; label: string; unit: string }[] = [
-  { key: "kcal", label: "Energy", unit: "kcal" },
-  { key: "protein", label: "Protein", unit: "g" },
-  { key: "carbs", label: "Carbohydrate", unit: "g" },
-  { key: "fat", label: "Fat", unit: "g" },
-  { key: "fiber", label: "Fibre", unit: "g" },
-];
-const OPTIONAL: { key: NumKey; label: string; unit: string }[] = [
-  { key: "sugar", label: "of which sugars", unit: "g" },
-  { key: "satFat", label: "of which saturates", unit: "g" },
-  { key: "salt", label: "Salt", unit: "g" },
-];
-/** Per 100 g too. Only some packs list them (fortified plant milk, cereals); empty = not known. */
-const MICRO_FIELDS: { key: NumKey; label: string; unit: string }[] = [
-  { key: "iron", label: "Iron", unit: "mg" },
-  { key: "calcium", label: "Calcium", unit: "mg" },
-  { key: "b12", label: "Vitamin B12", unit: "µg" },
-  { key: "vitD", label: "Vitamin D", unit: "µg" },
-];
-
-/** Turns saved per-100 g values into form values: every box present, empty (null) when not known. */
-function toFormValues(n: Nutrients | undefined): Record<NumKey, number | null> {
-  return {
-    kcal: n?.kcal ?? null,
-    protein: n?.protein ?? null,
-    carbs: n?.carbs ?? null,
-    fat: n?.fat ?? null,
-    fiber: n?.fiber ?? null,
-    sugar: n?.sugar ?? null,
-    satFat: n?.satFat ?? null,
-    salt: n?.salt ?? null,
-    iron: n?.iron ?? null,
-    calcium: n?.calcium ?? null,
-    b12: n?.b12 ?? null,
-    vitD: n?.vitD ?? null,
-  };
-}
-
-/**
- * Checks the typed values. Returns hard errors (block saving) and a soft warning.
- * A missing key (undefined) is treated like an empty box (null), so callers may leave out optional ones.
- */
-export function checkFoodValues(name: string, v: Partial<Record<NumKey, number | null>>): { errors: string[]; warning: string | null } {
-  const errors: string[] = [];
-  if (!name.trim()) errors.push("Give the food a name.");
-  for (const r of REQUIRED) {
-    const x = v[r.key];
-    if (x === null || x === undefined) errors.push(`${r.label} is missing (type 0 if the label says 0).`);
-    else if (x < 0) errors.push(`${r.label} can not be negative.`);
-  }
-  for (const o of [...OPTIONAL, ...MICRO_FIELDS]) {
-    const x = v[o.key];
-    if (x !== null && x !== undefined && x < 0) errors.push(`${o.label} can not be negative.`);
-  }
-  const grams = (v.protein ?? 0) + (v.carbs ?? 0) + (v.fat ?? 0) + (v.fiber ?? 0) + (v.salt ?? 0);
-  if (grams > 100.5) errors.push("Protein, carbs, fat, fibre and salt add up to more than 100 g per 100 g.");
-  if ((v.kcal ?? 0) > 900) errors.push("More than 900 kcal per 100 g is not possible (pure fat is about 900).");
-  if (v.sugar != null && v.carbs != null && v.sugar > v.carbs + 0.05) errors.push("Sugars are part of carbohydrate, so they can not be more.");
-  if (v.satFat != null && v.fat != null && v.satFat > v.fat + 0.05) errors.push("Saturates are part of fat, so they can not be more.");
-
-  let warning: string | null = null;
-  if (errors.length === 0 && v.kcal != null) {
-    const fromParts = (v.protein ?? 0) * 4 + (v.carbs ?? 0) * 4 + (v.fat ?? 0) * 9 + (v.fiber ?? 0) * 2;
-    if (Math.abs(fromParts - v.kcal) > Math.max(25, v.kcal * 0.15)) {
-      warning = `The label maths gives about ${Math.round(fromParts)} kcal, you typed ${Math.round(v.kcal)}. Worth a second look (drinks with alcohol are the exception).`;
-    }
-  }
-  return { errors, warning };
-}
+const T = text.form;
 
 interface FoodFormProps {
   initial?: Food;
@@ -93,54 +31,80 @@ interface FoodFormProps {
 
 /** The form itself; the caller puts it inside a Sheet. */
 export function FoodForm({ initial, initialName, onSaved }: FoodFormProps) {
+  const original = initial ? originalFood(initial.id) : undefined; // only for built-in foods
+
+  // Which column of the label: free for a new food, switchable for built-in liquids, fixed for the rest
+  const units: BaseUnit[] = initial ? plainUnits(initial) : [GRAMS, ML];
+  const [unit, setUnit] = useState<BaseUnit>(units[0]);
+  /** Grams in 1 ml when the boxes show "per 100 ml" of a food that is stored per 100 g, otherwise 1. */
+  const factorFor = (u: BaseUnit) => (initial?.gramsPerMl && u === ML ? initial.gramsPerMl : 1);
+
   const [name, setName] = useState(initial?.name ?? initialName ?? "");
   const [brand, setBrand] = useState(initial?.brand ?? "");
-  const [category, setCategory] = useState(initial?.category ?? "My foods");
+  const [category, setCategory] = useState<string>(categoryOf(initial?.category ?? "other"));
+  const [diet, setDiet] = useState<Diet>(initial?.diet ?? "unknown");
   const [aliases, setAliases] = useState(initial?.aliases.join(", ") ?? "");
   const [barcode, setBarcode] = useState(initial?.barcode ?? "");
-  const [values, setValues] = useState<Record<NumKey, number | null>>(() => toFormValues(initial?.per100g));
-  const [portions, setPortions] = useState<{ label: string; grams: number | null }[]>(
-    initial?.portions.map(([label, grams]) => ({ label, grams })) ?? [],
+  const [values, setValues] = useState(() => toFormValues(initial?.per100g, factorFor(units[0])));
+  const [portions, setPortions] = useState<{ label: string; amount: number | null }[]>(
+    initial?.portions.map(([label, amount]) => ({ label, amount })) ?? [],
   );
   const [tried, setTried] = useState(false);
-  const check = checkFoodValues(name, values);
-  const portionErrors = portions.some((p) => !p.label.trim() || p.grams === null || p.grams <= 0);
+
+  const before = initial ? toFormValues(initial.per100g, factorFor(unit)) : undefined;
+  const check = checkFoodValues(name, values, { unit, before });
+  const portionErrors = portions.some((p) => !p.label.trim() || p.amount === null || p.amount <= 0);
+  /** Portions are always in the unit the food is stored in. */
+  const portionUnit = initial ? (initial.base ?? GRAMS) : unit;
 
   /** Updates one number. */
   const setValue = (key: NumKey, v: number | null) => setValues((old) => ({ ...old, [key]: v }));
 
-  /** Saves the food (new id for a new food, same id when editing). */
+  /** Changes the label column. For a built-in liquid the numbers are converted; for a new food they stay as typed. */
+  function changeUnit(next: BaseUnit) {
+    if (initial) setValues((old) => toFormValues(fromFormValues(old, initial.per100g, factorFor(unit)), factorFor(next)));
+    setUnit(next);
+  }
+
+  /** Saves: a new food, your own food, or only the differences to a built-in food. */
   async function save() {
     setTried(true);
     if (check.errors.length > 0 || portionErrors) return;
-    const n = (k: NumKey) => values[k] ?? 0;
+    const { edited: _edited, ...before } = initial ?? { edited: undefined };
     const food: Food = {
+      ...before,
       id: initial?.id ?? `my-${newId()}`,
       name: name.trim(),
       brand: brand.trim() || undefined,
       category,
+      diet,
       aliases: aliases.split(",").map((a) => a.trim()).filter(Boolean),
       barcode: barcode.trim() || undefined,
-      source: { type: "custom" },
-      per100g: {
-        kcal: n("kcal"),
-        protein: n("protein"),
-        carbs: n("carbs"),
-        fat: n("fat"),
-        fiber: n("fiber"),
-        sugar: values.sugar,
-        satFat: values.satFat,
-        salt: values.salt,
-        iron: values.iron,
-        calcium: values.calcium,
-        b12: values.b12,
-        vitD: values.vitD,
-      },
-      portions: portions.map((p) => [p.label.trim(), p.grams ?? 0] as Portion),
+      source: initial?.source ?? { type: "custom" },
+      per100g: fromFormValues(values, initial?.per100g, factorFor(unit)),
+      portions: portions.map((p) => [p.label.trim(), p.amount ?? 0] as Portion),
     };
-    await saveCustomFood(food);
+    if (!initial && unit === ML) food.base = ML;
+    if (original) {
+      const changes = changesBetween(original, food);
+      if (changes) await saveFoodEdit(food.id, changes);
+      else await resetFood(food.id); // everything typed back to the original
+    } else {
+      await saveCustomFood(food);
+    }
     onSaved(food);
   }
+
+  /** One number box. "optional" is written into the label, so it is clear before typing. */
+  const box = (key: NumKey, optional = false) => (
+    <NumberField
+      key={key}
+      label={optional ? T.optional(text.nutrients[key]) : text.nutrients[key]}
+      unit={FIELD_UNIT[key]}
+      value={values[key]}
+      onChange={(v) => setValue(key, v)}
+    />
+  );
 
   return (
     <form
@@ -151,97 +115,105 @@ export function FoodForm({ initial, initialName, onSaved }: FoodFormProps) {
       }}
       noValidate
     >
+      {original && <p className="note">{T.originalKept}</p>}
       <label className="field">
-        <span>Name</span>
-        <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Haferflocken (Aldi)" data-autofocus="true" />
+        <span>{T.name}</span>
+        <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder={T.namePlaceholder} data-autofocus={initial ? undefined : "true"} />
       </label>
-      <div className="grid-2">
-        <label className="field">
-          <span>Brand (optional)</span>
-          <input className="input" value={brand} onChange={(e) => setBrand(e.target.value)} />
-        </label>
-        <label className="field">
-          <span>Category</span>
-          <select className="select" value={category} onChange={(e) => setCategory(e.target.value)}>
-            {FOOD_CATEGORIES.map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </select>
-        </label>
+      <label className="field">
+        <span>{T.brand}</span>
+        <input className="input" value={brand} onChange={(e) => setBrand(e.target.value)} />
+      </label>
+      <label className="field">
+        <span>{T.category}</span>
+        <select className="select" value={category} onChange={(e) => setCategory(e.target.value)}>
+          {CATEGORY_IDS.map((c) => (
+            <option key={c} value={c}>
+              {text.categories[c]}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="field">
+        <span>{text.dietField}</span>
+        <select className="select" value={diet} onChange={(e) => setDiet(e.target.value as Diet)}>
+          {DIETS.map((d) => (
+            <option key={d} value={d}>
+              {text.diets[d]}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <div className="card flat stack">
+        {units.length > 1 && (
+          <Segmented
+            label={T.basis}
+            value={unit}
+            onChange={changeUnit}
+            options={units.map((u) => ({ value: u, label: text.per100(u) }))}
+          />
+        )}
+        <div>
+          <h3 className="h3">{text.per100(unit)}</h3>
+          <p className="small muted">{T.labelHint(unit)}</p>
+        </div>
+        <div className="grid-2">{REQUIRED_KEYS.map((k) => box(k))}</div>
+        {box("fiber", true)}
+        <p className="small muted">{T.fibreHint}</p>
       </div>
 
       <div className="card flat stack">
         <div>
-          <h3 className="h3">Per 100 g</h3>
-          <p className="small muted">Copy the "per 100 g" column from the pack label.</p>
-        </div>
-        <div className="grid-2">
-          {REQUIRED.map((r) => (
-            <NumberField key={r.key} label={r.label} unit={r.unit} value={values[r.key]} onChange={(v) => setValue(r.key, v)} />
-          ))}
-        </div>
-        <div className="grid-2">
-          {OPTIONAL.map((o) => (
-            <NumberField key={o.key} label={`${o.label} (optional)`} unit={o.unit} value={values[o.key]} onChange={(v) => setValue(o.key, v)} />
-          ))}
-        </div>
-      </div>
-
-      <div className="card flat stack">
-        <div>
-          <h3 className="h3">Portions (optional)</h3>
-          <p className="small muted">Sizes you use, like "1 slice" = 25 g. Makes logging faster.</p>
+          <h3 className="h3">{T.portions}</h3>
+          <p className="small muted">{T.portionsHint(portionUnit)}</p>
         </div>
         {portions.map((p, i) => (
           <div className="row" key={i}>
             <label className="field grow">
-              <span className="sr-only">Portion name</span>
+              <span className="sr-only">{T.portionName}</span>
               <input
                 className="input"
                 value={p.label}
-                placeholder="1 slice"
+                placeholder={T.portionPlaceholder(portionUnit)}
                 onChange={(e) => setPortions((old) => old.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))}
               />
             </label>
             <div style={{ width: 120 }}>
               <NumberField
-                label="Grams"
-                unit="g"
-                value={p.grams}
-                onChange={(v) => setPortions((old) => old.map((x, j) => (j === i ? { ...x, grams: v } : x)))}
+                label={T.amount}
+                unit={portionUnit}
+                value={p.amount}
+                onChange={(v) => setPortions((old) => old.map((x, j) => (j === i ? { ...x, amount: v } : x)))}
               />
             </div>
-            <button type="button" className="icon-btn" aria-label="Remove portion" onClick={() => setPortions((old) => old.filter((_, j) => j !== i))}>
+            <button type="button" className="icon-btn" aria-label={T.removePortion} onClick={() => setPortions((old) => old.filter((_, j) => j !== i))}>
               <TrashIcon size={20} />
             </button>
           </div>
         ))}
-        <button type="button" className="btn btn-sm" onClick={() => setPortions((old) => [...old, { label: "", grams: null }])}>
-          <PlusIcon size={18} /> Add a portion
+        <button type="button" className="btn btn-sm" onClick={() => setPortions((old) => [...old, { label: "", amount: null }])}>
+          <PlusIcon size={18} /> {T.addPortion}
         </button>
       </div>
 
       <details>
-        <summary>Vitamins and minerals (optional)</summary>
+        <summary>{T.micros}</summary>
         <div className="stack-sm" style={{ marginTop: 8 }}>
-          <p className="small muted">Per 100 g, only if the pack lists them. Vitamin D in µg (1 µg = 40 IU).</p>
-          <div className="grid-2">
-            {MICRO_FIELDS.map((m) => (
-              <NumberField key={m.key} label={m.label} unit={m.unit} value={values[m.key]} onChange={(v) => setValue(m.key, v)} />
-            ))}
-          </div>
+          <p className="small muted">{T.microsHint(unit)}</p>
+          <div className="grid-2">{MICRO_FIELD_KEYS.map((k) => box(k))}</div>
         </div>
       </details>
 
       <details>
-        <summary>More (search words, barcode)</summary>
+        <summary>{T.more}</summary>
         <div className="stack" style={{ marginTop: 8 }}>
           <label className="field">
-            <span>Other names for search, separated by commas</span>
-            <input className="input" value={aliases} onChange={(e) => setAliases(e.target.value)} placeholder="oats, haferflocken" />
+            <span>{T.aliases}</span>
+            <input className="input" value={aliases} onChange={(e) => setAliases(e.target.value)} placeholder={T.aliasesPlaceholder} />
           </label>
           <label className="field">
-            <span>Barcode (optional)</span>
+            <span>{T.barcode}</span>
             <input className="input" inputMode="numeric" value={barcode} onChange={(e) => setBarcode(e.target.value.replace(/\D/g, ""))} />
           </label>
         </div>
@@ -255,14 +227,14 @@ export function FoodForm({ initial, initialName, onSaved }: FoodFormProps) {
                 {e}
               </span>
             ))}
-            {portionErrors && <span style={{ display: "block" }}>Every portion needs a name and grams.</span>}
+            {portionErrors && <span style={{ display: "block" }}>{text.errors.portions}</span>}
           </span>
         </div>
       )}
       {check.warning && <div className="note warn">{check.warning}</div>}
 
       <button type="submit" className="btn btn-primary btn-block">
-        {initial ? "Save changes" : "Save food"}
+        {initial ? T.saveChanges : T.saveNew}
       </button>
     </form>
   );

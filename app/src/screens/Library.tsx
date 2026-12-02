@@ -1,17 +1,22 @@
 /**
- * Library.tsx - "Dishes & foods": browse the 22 home dishes and 120 foods, see where every number comes from,
- * and create, edit or delete your own foods and dishes.
+ * Library.tsx - "Dishes & foods": browse the home dishes and the foods by category, filter by diet, see where
+ * every number comes from, change any food (Reset brings the original back), and create your own foods and dishes.
  */
 import { useMemo, useState } from "react";
-import { deleteCustomFood, deleteCustomRecipe, dishesUsingFood } from "../db";
-import { FOOD_CATEGORIES, isCustomId, type RecipeWithNutrition } from "../lib/catalog";
+import { deleteCustomFood, deleteCustomRecipe, dishesUsingFood, resetFood, restoreFoodEdit } from "../db";
+import { foodSubtitle, nutrientsPer100, plainUnits } from "../lib/amount";
+import { isCustomId, type RecipeWithNutrition } from "../lib/catalog";
+import { CATEGORY_IDS, categoryLabel } from "../lib/categories";
 import { mealForTime, todayKey } from "../lib/dates";
-import { fmtG, fmtInt } from "../lib/format";
+import { matchesDiet } from "../lib/diet";
+import { fmtFiber, fmtG, fmtInt } from "../lib/format";
 import { fmtMicro, MICRO_INFO, MICRO_KEYS } from "../lib/micros";
 import { nutrientsForGrams } from "../lib/nutrition";
 import { searchItems } from "../lib/search";
+import { text } from "../lib/text";
 import type { Food, Nutrients, Recipe } from "../lib/types";
 import { useAppData } from "../state/AppData";
+import { DietFilterBar, HiddenByFilter, useDietFilter } from "../components/DietFilterBar";
 import { FavouriteButton } from "../components/FavouriteButton";
 import { PlusIcon, SearchIcon } from "../components/Icons";
 import { MacroLine, Segmented, Sheet } from "../components/ui";
@@ -26,13 +31,16 @@ export function Library() {
   const { catalog, showToast } = useAppData();
   const [tab, setTab] = useState<Tab>("dishes");
   const [query, setQuery] = useState("");
+  const [diet, setDiet] = useDietFilter();
   const [openRecipeId, setOpenRecipeId] = useState<string | null>(null);
   const [openFoodId, setOpenFoodId] = useState<string | null>(null);
   const [editor, setEditor] = useState<Editor | null>(null);
   const [logId, setLogId] = useState<string | null>(null);
 
-  const recipes = useMemo(() => (query.trim() ? searchItems(catalog.recipes, query) : catalog.recipes), [catalog.recipes, query]);
-  const foods = useMemo(() => (query.trim() ? searchItems(catalog.foods, query) : catalog.foods), [catalog.foods, query]);
+  const foundRecipes = useMemo(() => (query.trim() ? searchItems(catalog.recipes, query) : catalog.recipes), [catalog.recipes, query]);
+  const foundFoods = useMemo(() => (query.trim() ? searchItems(catalog.foods, query) : catalog.foods), [catalog.foods, query]);
+  const recipes = foundRecipes.filter((r) => matchesDiet(r.diet, diet));
+  const foods = foundFoods.filter((f) => matchesDiet(f.diet, diet));
   const myFoods = foods.filter((f) => isCustomId(f.id));
   const myRecipes = recipes.filter((r) => isCustomId(r.id));
 
@@ -50,6 +58,12 @@ export function Library() {
     await deleteCustomFood(food.id);
     setOpenFoodId(null);
     showToast(`Deleted ${food.name}`);
+  }
+
+  /** Brings a built-in food back to its original numbers, with Undo. */
+  async function reset(food: Food) {
+    const removed = await resetFood(food.id);
+    showToast(text.food.wasReset(food.name), removed && { label: "Undo", run: () => void restoreFoodEdit(removed) });
   }
 
   /** Deletes one of your dishes. */
@@ -84,23 +98,31 @@ export function Library() {
         </span>
       </label>
 
-      {tab === "dishes" && <RecipeList recipes={recipes} onOpen={setOpenRecipeId} />}
+      <DietFilterBar filter={diet} onChange={setDiet} />
+
+      {tab === "dishes" && (
+        <>
+          <RecipeList recipes={recipes} onOpen={setOpenRecipeId} />
+          <HiddenByFilter count={foundRecipes.length - recipes.length} />
+        </>
+      )}
 
       {tab === "foods" &&
         (query.trim() ? (
           <FoodList foods={foods} onOpen={setOpenFoodId} />
         ) : (
-          FOOD_CATEGORIES.map((cat) => {
-            const inCat = foods.filter((f) => f.category === cat);
+          CATEGORY_IDS.map((cat) => {
+            const inCat = foods.filter((f) => f.category === cat).sort((a, b) => a.name.localeCompare(b.name));
             if (inCat.length === 0) return null;
             return (
               <section key={cat} className="card stack-sm">
-                <h2 className="eyebrow">{cat}</h2>
+                <h2 className="eyebrow">{categoryLabel(cat)}</h2>
                 <FoodList foods={inCat} onOpen={setOpenFoodId} />
               </section>
             );
           })
         ))}
+      {tab === "foods" && <HiddenByFilter count={foundFoods.length - foods.length} />}
 
       {tab === "mine" && (
         <>
@@ -155,6 +177,7 @@ export function Library() {
             setEditor({ type: "food", food: openFood });
           }}
           onDelete={() => void removeFood(openFood)}
+          onReset={() => void reset(openFood)}
         />
       )}
       {editor?.type === "food" && (
@@ -208,7 +231,7 @@ function RecipeList({ recipes, onOpen, bare }: { recipes: RecipeWithNutrition[];
   return bare ? list : <section className="card">{list}</section>;
 }
 
-/** List of foods with kcal and protein per 100 g. */
+/** List of foods with kcal and protein per 100 g (100 ml for liquids). */
 function FoodList({ foods, onOpen }: { foods: Food[]; onOpen: (id: string) => void }) {
   if (foods.length === 0) return <p className="empty">Nothing found.</p>;
   return (
@@ -217,9 +240,9 @@ function FoodList({ foods, onOpen }: { foods: Food[]; onOpen: (id: string) => vo
         <li key={f.id}>
           <button type="button" className="list-row" onClick={() => onOpen(f.id)}>
             <span className="grow">
-              <span className="title">{f.name}</span>
+              <span className="title">{f.name}</span> {f.edited && <span className="badge">{text.food.edited}</span>}
               <span className="sub" style={{ display: "block" }}>
-                {f.brand ? `${f.brand} · ` : ""}100 g · {fmtInt(f.per100g.kcal)} kcal · {fmtG(f.per100g.protein)} protein
+                {foodSubtitle(f)}
               </span>
             </span>
           </button>
@@ -247,7 +270,7 @@ function NutrientTable({ n }: { n: Nutrients }) {
       <dt>&nbsp;&nbsp;of which saturates</dt>
       <dd>{opt(n.satFat)}</dd>
       <dt>Fibre</dt>
-      <dd>{fmtG(n.fiber)}</dd>
+      <dd>{fmtFiber(n)}</dd>
       <dt>Salt</dt>
       <dd>{opt(n.salt)}</dd>
       {MICRO_KEYS.map((k) => {
@@ -301,6 +324,7 @@ function RecipeDetail(props: {
       }
     >
       {recipe.note && <p className="ink-2">{recipe.note}</p>}
+      <p className="small muted">{text.diets[recipe.diet]}</p>
       <div className="card stack-sm">
         <h3 className="h3">One {recipe.servingLabel}</h3>
         <MacroLine n={recipe.perServing} />
@@ -317,7 +341,7 @@ function RecipeDetail(props: {
               <li key={`${ing.foodId}-${i}`} className="list-row" style={{ cursor: "default" }}>
                 <span className="grow">{food?.name ?? "Deleted food"}</span>
                 <span className="end small">
-                  {fmtG(ing.grams)}
+                  {food?.base === "ml" ? `${fmtInt(ing.grams)} ml` : fmtG(ing.grams)}
                   {food && <span className="muted"> · {fmtInt(nutrientsForGrams(food.per100g, ing.grams).kcal)} kcal</span>}
                 </span>
               </li>
@@ -330,9 +354,18 @@ function RecipeDetail(props: {
   );
 }
 
-/** A food: label table per 100 g, portions, where the numbers come from, and actions. */
-function FoodDetail(props: { food: Food; onClose: () => void; onLog: () => void; onEdit: () => void; onDelete: () => void }) {
-  const { food, onClose, onLog, onEdit, onDelete } = props;
+/** A food: label table per 100 g (or 100 ml), portions, where the numbers come from, and actions. */
+function FoodDetail(props: {
+  food: Food;
+  onClose: () => void;
+  onLog: () => void;
+  onEdit: () => void;
+  onDelete: () => void;
+  onReset: () => void;
+}) {
+  const { food, onClose, onLog, onEdit, onDelete, onReset } = props;
+  const units = plainUnits(food);
+  const [unit, setUnit] = useState(units[0]);
   const custom = isCustomId(food.id);
   const s = food.source;
   return (
@@ -343,35 +376,49 @@ function FoodDetail(props: { food: Food; onClose: () => void; onLog: () => void;
       footer={
         <>
           {custom && (
-            <>
-              <button type="button" className="btn btn-danger" onClick={onDelete}>
-                Delete
-              </button>
-              <button type="button" className="btn" onClick={onEdit}>
-                Edit
-              </button>
-            </>
+            <button type="button" className="btn btn-danger" onClick={onDelete}>
+              {text.food.delete}
+            </button>
           )}
+          {food.edited && (
+            <button type="button" className="btn" onClick={onReset}>
+              {text.food.reset}
+            </button>
+          )}
+          <button type="button" className="btn" onClick={onEdit}>
+            {text.food.edit}
+          </button>
           <button type="button" className="btn btn-primary grow" onClick={onLog}>
-            Log this
+            {text.food.logThis}
           </button>
         </>
       }
     >
       <p className="small muted">
         {food.brand ? `${food.brand} · ` : ""}
-        {food.category}
+        {categoryLabel(food.category)} · {text.diets[food.diet ?? "unknown"]} {food.edited && <span className="badge">{text.food.edited}</span>}
       </p>
+      {food.rennet && <p className="small muted">{text.rennetNote}</p>}
       <div className="card stack-sm">
-        <h3 className="h3">Per 100 g</h3>
-        <NutrientTable n={food.per100g} />
+        {units.length > 1 ? (
+          <Segmented
+            label={text.per100(unit)}
+            hideLabel
+            value={unit}
+            onChange={setUnit}
+            options={units.map((u) => ({ value: u, label: text.per100(u) }))}
+          />
+        ) : (
+          <h3 className="h3">{text.per100(unit)}</h3>
+        )}
+        <NutrientTable n={nutrientsPer100(food, unit)} />
       </div>
       {food.portions.length > 0 && (
         <div className="card stack-sm">
           <h3 className="h3">Portions</h3>
           <ul className="list">
-            {food.portions.map(([label, grams]) => (
-              <li key={label} className="list-row" style={{ cursor: "default" }}>
+            {food.portions.map(([label, grams], i) => (
+              <li key={`${label}-${i}`} className="list-row" style={{ cursor: "default" }}>
                 <span className="grow">{label}</span>
                 <span className="end small">{fmtInt(nutrientsForGrams(food.per100g, grams).kcal)} kcal</span>
               </li>
@@ -399,7 +446,8 @@ function FoodDetail(props: { food: Food; onClose: () => void; onLog: () => void;
             .
           </p>
         )}
-        {s.type === "custom" && <p>Typed in by you.</p>}
+        {s.type === "custom" && <p>{text.food.typedByYou}</p>}
+        {food.edited && <p>{text.food.changedByYou}</p>}
       </div>
     </Sheet>
   );

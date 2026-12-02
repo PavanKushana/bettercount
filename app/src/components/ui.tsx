@@ -8,7 +8,7 @@
  */
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { fmtG, fmtInt, fmtQty, parseNumber } from "../lib/format";
+import { fmtFiber, fmtG, fmtInt, fmtQty, parseNumber } from "../lib/format";
 import type { TargetNote } from "../lib/targets";
 import type { Nutrients } from "../lib/types";
 import { AlertIcon, CloseIcon, InfoIcon, MinusIcon, PlusIcon } from "./Icons";
@@ -344,7 +344,7 @@ export function MacroLine({ n, compact }: { n: Nutrients; compact?: boolean }) {
       </span>
       <span>
         <i className="key fiber" />
-        Fibre <b>{fmtG(n.fiber)}</b>
+        Fibre <b>{fmtFiber(n)}</b>
       </span>
     </div>
   );

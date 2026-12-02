@@ -13,7 +13,8 @@ import { dayMicros, hasMicroData, upperLimitWarnings } from "../lib/micros";
 import { motionAllowed } from "../lib/motion";
 import { sumNutrients } from "../lib/nutrition";
 import type { Targets } from "../lib/targets";
-import type { LogEntry, Meal, Nutrients, SupplementLog } from "../lib/types";
+import type { LogEntry, Meal, NutrientTotals, SupplementLog } from "../lib/types";
+import { text } from "../lib/text";
 import { useAppData } from "../state/AppData";
 import { ChevronLeft, ChevronRight, CopyIcon, PlusIcon, TrashIcon } from "../components/Icons";
 import { DayDial } from "../components/Dial";
@@ -24,7 +25,7 @@ import { MicrosCard, MicroWarnings } from "./Micros";
 import { WaterCard } from "./WaterCard";
 
 /** The 4 meters for a day: the two goals first (protein, fibre), then the two limits (fat, carbs). */
-export function dayMacros(eaten: Nutrients, t: Targets): MeterMacro[] {
+export function dayMacros(eaten: NutrientTotals, t: Targets): MeterMacro[] {
   return [
     { key: "protein", label: "Protein", value: eaten.protein, target: t.protein, goodWhenOver: true },
     { key: "fiber", label: "Fibre", value: eaten.fiber, target: t.fiber, goodWhenOver: true },
@@ -62,6 +63,7 @@ export function Today({ day, onDayChange }: { day: string; onDayChange: (d: stri
   const saltOver = (totals.salt ?? 0) > targets.saltMax;
   const micros = dayMicros(entries.map((e) => e.nutrients), supplementLogs);
   const microWarnings = microTargets ? upperLimitWarnings(micros, microTargets) : [];
+  const missingFibre = entries.filter((e) => e.nutrients.fiber === null || e.nutrients.fiberPartial).length;
   const missingMicros = entries.filter((e) => !hasMicroData(e.nutrients)).length;
 
   /** "Same as yesterday": copies yesterday's entries of one meal to this day. */
@@ -108,6 +110,8 @@ export function Today({ day, onDayChange }: { day: string; onDayChange: (d: stri
           Sugar <b>{fmtG(totals.sugar ?? 0)}</b>
         </span>
       </div>
+
+      {missingFibre > 0 && <p className="small muted">{text.fibreMissing(missingFibre)}</p>}
 
       <MicroWarnings warnings={microWarnings} />
 

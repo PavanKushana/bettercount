@@ -21,7 +21,11 @@ import {
   logWaist,
   logWeight,
   recentRefIds,
+  resetFood,
+  restoreFoodEdit,
   restoreLogs,
+  saveCustomFood,
+  saveFoodEdit,
   saveProfile,
   deleteSupplement,
   saveSupplement,
@@ -258,5 +262,67 @@ describe("drinks, waist and favourites", () => {
     await db.open();
     expect((await db.weights.get("2026-11-20"))?.kg).toBe(78);
     expect(await db.water.count()).toBe(0);
+    expect(await db.foodEdits.count()).toBe(0);
+  });
+});
+
+describe("changes to built-in foods", () => {
+  const changes = { per100g: { fat: 3.5 }, brand: "" };
+
+  it("can be saved, reset and brought back with Undo", async () => {
+    await saveFoodEdit("usda-171265", changes);
+    expect((await db.foodEdits.get("usda-171265"))?.changes).toEqual(changes);
+    const removed = await resetFood("usda-171265");
+    expect(await db.foodEdits.count()).toBe(0);
+    await restoreFoodEdit(removed!);
+    expect((await db.foodEdits.get("usda-171265"))?.changes).toEqual(changes);
+    expect(await resetFood("usda-1")).toBeUndefined(); // nothing to reset
+  });
+
+  it("do not touch days that are already logged", async () => {
+    await addEntry(entry("2026-11-29", { refId: "usda-171265" }));
+    await saveFoodEdit("usda-171265", { per100g: { kcal: 999 } });
+    expect((await entriesForDay("2026-11-29"))[0].nutrients).toEqual(nutrients);
+  });
+
+  it("are in the backup; broken ones and old backups do not break the import", async () => {
+    await saveFoodEdit("usda-171265", changes);
+    const backup = JSON.parse(JSON.stringify(await exportAll()));
+    await deleteAllData();
+    expect(await db.foodEdits.count()).toBe(0);
+    backup.foodEdits.push({ id: "usda-1", changes: { per100g: { kcal: "many" } }, updatedAt: 1 }, { id: "usda-2" }, null);
+    await importAll(backup);
+    expect((await db.foodEdits.toArray()).map((e) => e.id)).toEqual(["usda-171265"]);
+    delete backup.foodEdits;
+    await expect(importAll(backup)).resolves.toMatchObject({ entries: 0 });
+  });
+
+  it("a food without a fibre number survives a backup", async () => {
+    await saveCustomFood({
+      id: "my-9", name: "Cola", category: "drinks", aliases: [], source: { type: "custom" }, base: "ml",
+      per100g: { ...nutrients, fiber: null }, portions: [],
+    });
+    const backup = JSON.parse(JSON.stringify(await exportAll()));
+    await deleteAllData();
+    await importAll(backup);
+    expect(await db.foods.get("my-9")).toMatchObject({ base: "ml", per100g: { fiber: null } });
+  });
+
+  it("a phone with the second database version keeps its data after the update", async () => {
+    db.close();
+    await Dexie.delete("gramometer");
+    const old = new Dexie("gramometer");
+    old.version(1).stores({
+      profile: "id", entries: "id, date, refId, updatedAt", foods: "id, name, updatedAt", recipes: "id, name, updatedAt",
+      weights: "date", supplements: "id, updatedAt", supplementLogs: "id, date, supplementId, updatedAt",
+    });
+    old.version(2).stores({ water: "date", waists: "date", favourites: "refId, addedAt" });
+    await old.table("favourites").put({ refId: "r-idli", addedAt: 1 });
+    await old.table("entries").put({ ...entry("2026-11-20"), id: "e1", createdAt: 1, updatedAt: 1 });
+    old.close();
+    await db.open();
+    expect(await favouriteIds()).toEqual(["r-idli"]);
+    expect((await entriesForDay("2026-11-20"))[0].nutrients).toEqual(nutrients);
+    expect(await db.foodEdits.count()).toBe(0);
   });
 });

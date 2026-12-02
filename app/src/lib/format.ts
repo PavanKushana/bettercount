@@ -2,6 +2,9 @@
  * format.ts - turns numbers into the text the screens show. One place, so every screen looks the same.
  */
 
+import { text } from "./text";
+import type { Nutrients } from "./types";
+
 /** Whole number with a thousands comma: 1850 -> "1,850". */
 export function fmtInt(n: number): string {
   return Math.round(n).toLocaleString("en-GB");
@@ -11,6 +14,12 @@ export function fmtInt(n: number): string {
 export function fmtG(n: number): string {
   const rounded = n >= 10 ? Math.round(n) : Math.round(n * 10) / 10;
   return `${rounded.toLocaleString("en-GB")} g`;
+}
+
+/** Fibre, which can be unknown or only partly known: "4.5 g", "at least 4.5 g" or "not known". */
+export function fmtFiber(n: Pick<Nutrients, "fiber" | "fiberPartial">): string {
+  if (n.fiber === null) return text.notKnown;
+  return n.fiberPartial ? text.atLeast(fmtG(n.fiber)) : fmtG(n.fiber);
 }
 
 /** A quantity like 1, 1.5 or 0.25 without trailing zeros. */

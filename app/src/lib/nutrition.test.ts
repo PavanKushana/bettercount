@@ -59,7 +59,7 @@ describe("built-in data", () => {
   it("every food's calories roughly match its protein, carbs, fat and fibre (label maths)", () => {
     for (const f of BUILTIN_FOODS) {
       const p = f.per100g;
-      const fromParts = p.protein * 4 + p.carbs * 4 + p.fat * 9 + p.fiber * 2;
+      const fromParts = p.protein * 4 + p.carbs * 4 + p.fat * 9 + (p.fiber ?? 0) * 2;
       // alcohol (beer) and rounding make small differences; anything big would be a data error
       if (f.name === "Beer") continue;
       expect(Math.abs(fromParts - p.kcal), f.name).toBeLessThan(Math.max(25, p.kcal * 0.15));

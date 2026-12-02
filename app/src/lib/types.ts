@@ -12,7 +12,8 @@ export interface Nutrients {
   protein: number; // g
   carbs: number; // g, EU style: WITHOUT fibre
   fat: number; // g
-  fiber: number; // g
+  fiber: number | null; // g, null = not known (EU labels do not have to show fibre)
+  fiberPartial?: boolean; // true in a sum where some part had no fibre number: the real value is "at least" this
   sugar: number | null; // g, total sugars (not only added sugar)
   satFat: number | null; // g, saturated fat
   salt: number | null; // g
@@ -25,8 +26,16 @@ export interface Nutrients {
   vitD?: number | null; // micrograms (µg), 1 µg = 40 IU
 }
 
-/** A serving size people use at home, e.g. ["1 bowl (150 g)", 150]. */
-export type Portion = [label: string, grams: number];
+/** A sum (a meal, a day, a week). Fibre is always a number here; fiberPartial says when it can be too low. */
+export interface NutrientTotals extends Nutrients {
+  fiber: number;
+}
+
+/** One diet tag per food. "egg" = vegetarian with egg (or often with egg), "unknown" = depends on the product. */
+export type Diet = "vegan" | "vegetarian" | "egg" | "fish" | "meat" | "unknown";
+
+/** A serving size people use at home, e.g. ["1 bowl (150 g)", 150]. The number is in grams (in ml for foods with base "ml"). */
+export type Portion = [label: string, amount: number];
 
 /** Where a food's numbers come from. Shown on the food's detail screen. */
 export type FoodSource =
@@ -34,7 +43,11 @@ export type FoodSource =
   | { type: "off"; barcode: string }
   | { type: "custom" };
 
-/** One food (built-in from foods.json, or created by you). Nutrients are per 100 g. */
+/**
+ * One food (built-in from foods.json, or created by you). Nutrients are per 100 g.
+ * The exception is a drink you typed in from a "per 100 ml" label: base is "ml", and per100g then holds the
+ * values per 100 ml. Its weight is not known, so it is only measured in ml.
+ */
 export interface Food {
   id: string; // "usda-168878", "off-4056489423898" or "my-<uuid>"
   name: string;
@@ -45,10 +58,35 @@ export interface Food {
   source: FoodSource;
   per100g: Nutrients;
   portions: Portion[];
+  diet?: Diet; // missing (foods from before diet tags) = unknown
+  base?: "ml"; // values are per 100 ml
+  gramsPerMl?: number; // built-in liquids: real weight of 1 ml, so they can be measured in ml too
+  rennet?: boolean; // cheese: often made with animal rennet
+  retired?: boolean; // no longer in the list, kept so dishes and old backups that use it still work
+  edited?: boolean; // set by the catalog on a built-in food you changed (never saved)
   updatedAt?: number; // only on your own foods
 }
 
-/** One ingredient of a dish: which food and how many grams (raw, as you put it in the pot). */
+/** The fields of a built-in food you can change. Only what differs from the original is saved. */
+export interface FoodChanges {
+  name?: string;
+  brand?: string; // "" = removed
+  category?: string;
+  aliases?: string[];
+  barcode?: string; // "" = removed
+  diet?: Diet;
+  portions?: Portion[];
+  per100g?: Partial<Nutrients>;
+}
+
+/** Your change to one built-in food. Deleting the row is the Reset. */
+export interface FoodEdit {
+  id: string; // the built-in food's id
+  changes: FoodChanges;
+  updatedAt: number;
+}
+
+/** One ingredient of a dish: which food and how many grams (raw, as you put it in the pot). ml for a food with base "ml". */
 export interface RecipeIngredient {
   foodId: string;
   grams: number;
@@ -81,7 +119,8 @@ export interface LogEntry {
   amountLabel: string; // "150 g", "2 rotis"
   unit?: string; // what was picked: "g", a portion label, or the dish's serving label
   quantity?: number; // how many of that unit
-  grams?: number; // kind = food
+  grams?: number; // kind = food (missing when only ml are known)
+  ml?: number; // kind = food, for liquids
   servings?: number; // kind = recipe
   nutrients: Nutrients;
   createdAt: number;

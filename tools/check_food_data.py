@@ -2,7 +2,8 @@
 check_food_data.py - checks the built-in food list and the home-cooked dishes before they are used.
 
 What it checks:
-  foods.json    every food has an id, a name, a category and nutrients per 100 g;
+  foods.json    every food has an id, a name, one of the app's categories, a diet tag and nutrients per 100 g;
+                a liquid has a believable weight per ml;
                 no negative numbers; protein + carbs + fat + fibre is never more than 100 g in 100 g;
                 calories stay below 900 per 100 g (pure fat has about 900); every portion has grams.
   recipes.json  every dish has servings and ingredients, and every ingredient is a real food from foods.json.
@@ -20,8 +21,14 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "app" / "src" / "data"
 
 # The nutrients every food must have, and the ones that may be null (not measured by the source)
-REQUIRED = ("kcal", "protein", "carbs", "fat", "fiber")
-OPTIONAL = ("sugar", "satFat", "salt", "iron", "calcium", "b12", "vitD")
+REQUIRED = ("kcal", "protein", "carbs", "fat")
+OPTIONAL = ("fiber", "sugar", "satFat", "salt", "iron", "calcium", "b12", "vitD")
+
+
+# Must match app/src/lib/categories.ts and the Diet type in app/src/lib/types.ts
+CATEGORIES = {"fruits", "vegetables", "grains", "beans", "dairy", "eggs", "meat", "fish", "plant", "nuts",
+              "frozen", "ready", "snacks", "drinks", "hotdrinks", "oils"}
+DIETS = {"vegan", "vegetarian", "egg", "fish", "meat", "unknown"}
 
 
 def check_foods(foods: list) -> list:
@@ -33,9 +40,18 @@ def check_foods(foods: list) -> list:
         if fid in seen:
             problems.append(f"{fid}: the same id is used twice")
         seen.add(fid)
-        for key in ("name", "category", "per100g", "portions"):
+        for key in ("name", "category", "diet", "per100g", "portions"):
             if key not in food:
                 problems.append(f"{fid}: missing '{key}'")
+        if food.get("category") not in CATEGORIES:
+            problems.append(f"{fid}: unknown category '{food.get('category')}'")
+        if food.get("diet") not in DIETS:
+            problems.append(f"{fid}: unknown diet '{food.get('diet')}'")
+        if food.get("category") in ("meat", "fish") and food.get("diet") != food["category"]:
+            problems.append(f"{fid}: is in '{food['category']}' but tagged '{food.get('diet')}'")
+        # water weighs 1 g per ml; oil is lighter (0.91), syrups are heavier
+        if "gramsPerMl" in food and not 0.85 <= food["gramsPerMl"] <= 1.4:
+            problems.append(f"{fid}: {food['gramsPerMl']} g per ml is not believable")
         n = food.get("per100g", {})
         for key in REQUIRED:
             if not isinstance(n.get(key), (int, float)):

@@ -6,9 +6,11 @@
  */
 import { useMemo, useState } from "react";
 import { newId, saveCustomRecipe } from "../db";
+import { baseUnit, foodSubtitle } from "../lib/amount";
 import { fmtInt } from "../lib/format";
 import { recipeNutrition } from "../lib/nutrition";
 import { searchItems } from "../lib/search";
+import { text } from "../lib/text";
 import type { Recipe } from "../lib/types";
 import { useAppData } from "../state/AppData";
 import { TrashIcon } from "../components/Icons";
@@ -107,8 +109,8 @@ export function RecipeForm({ initial, copyOf, onSaved }: RecipeFormProps) {
               </span>
               <div style={{ width: 112 }}>
                 <NumberField
-                  label="Grams"
-                  unit="g"
+                  label={food?.base === "ml" ? text.millilitres : text.grams}
+                  unit={food ? baseUnit(food) : "g"}
                   value={ing.grams}
                   onChange={(v) => setIngredients((old) => old.map((x, j) => (j === i ? { ...x, grams: v } : x)))}
                 />
@@ -138,7 +140,7 @@ export function RecipeForm({ initial, copyOf, onSaved }: RecipeFormProps) {
                   <span className="grow">
                     <span className="title">{f.name}</span>
                     <span className="sub" style={{ display: "block" }}>
-                      100 g · {fmtInt(f.per100g.kcal)} kcal
+                      {foodSubtitle(f)}
                     </span>
                   </span>
                   <span className="end small">Add</span>

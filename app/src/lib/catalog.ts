@@ -1,33 +1,29 @@
 /**
  * catalog.ts - the list of everything you can log: built-in foods and dishes (shipped with the app)
- * plus your own (from the database).
+ * plus your own and your changes to built-in foods (from the database).
  *
  * The built-in files are plain JSON in src/data/. Vite turns them into JavaScript at build time,
  * so they work offline and need no server.
  */
 import builtinFoodsJson from "../data/foods.json";
 import builtinRecipesJson from "../data/recipes.json";
+import { categoryOf } from "./categories";
+import { dishDiet } from "./diet";
+import { applyEdit } from "./foodEdits";
 import { recipeNutrition } from "./nutrition";
-import type { Food, Nutrients, Recipe } from "./types";
+import type { Diet, Food, FoodEdit, Nutrients, Recipe } from "./types";
 
 export const BUILTIN_FOODS = builtinFoodsJson as Food[];
 export const BUILTIN_RECIPES = builtinRecipesJson as Recipe[];
 
-/** Food categories in the order the library shows them. */
-export const FOOD_CATEGORIES = [
-  "Grains & breads",
-  "Dals & legumes",
-  "Vegetables",
-  "Fruits",
-  "Dairy & eggs",
-  "Meat & fish",
-  "Nuts & seeds",
-  "Oils & fats",
-  "Sweets, snacks & drinks",
-  "My foods",
-];
+const ORIGINALS = new Map(BUILTIN_FOODS.map((f) => [f.id, f]));
 
-/** True for dishes and foods you made yourself (they can be edited and deleted). */
+/** A built-in food as it was shipped, without your changes. */
+export function originalFood(id: string): Food | undefined {
+  return ORIGINALS.get(id);
+}
+
+/** True for dishes and foods you made yourself (they can be deleted; a built-in food can only be reset). */
 export function isCustomId(id: string): boolean {
   return id.startsWith("my-") || id.startsWith("myr-");
 }
@@ -36,23 +32,32 @@ export function isCustomId(id: string): boolean {
 export interface RecipeWithNutrition extends Recipe {
   perServing: Nutrients;
   missingFoodIds: string[];
+  diet: Diet; // worked out from the ingredients
 }
 
 /** Everything in one object, built once per change of your own foods/dishes. */
 export interface Catalog {
-  foods: Food[];
+  foods: Food[]; // what the lists and the search show: without retired foods
   recipes: RecipeWithNutrition[];
-  foodsById: Map<string, Food>;
+  foodsById: Map<string, Food>; // all of them, so a dish with a retired food still works
   recipesById: Map<string, RecipeWithNutrition>;
 }
 
-/** Joins built-in and custom items and works out every dish's nutrition. */
-export function buildCatalog(customFoods: Food[], customRecipes: Recipe[]): Catalog {
-  const foods = [...BUILTIN_FOODS, ...customFoods];
-  const foodsById = new Map(foods.map((f) => [f.id, f]));
+/** Joins built-in and custom items, puts your changes on top and works out every dish's nutrition and diet. */
+export function buildCatalog(customFoods: Food[], customRecipes: Recipe[], edits: FoodEdit[] = [], builtin: Food[] = BUILTIN_FOODS): Catalog {
+  const editsById = new Map(edits.map((e) => [e.id, e]));
+  const all = [
+    ...builtin.map((f) => {
+      const edit = editsById.get(f.id);
+      return edit ? applyEdit(f, edit) : f;
+    }),
+    ...customFoods.map((f) => ({ ...f, category: categoryOf(f.category) })),
+  ];
+  const foods = all.filter((f) => !f.retired);
+  const foodsById = new Map(all.map((f) => [f.id, f]));
   const recipes = [...BUILTIN_RECIPES, ...customRecipes].map((r) => {
     const { perServing, missingFoodIds } = recipeNutrition(r, foodsById);
-    return { ...r, perServing, missingFoodIds };
+    return { ...r, perServing, missingFoodIds, diet: dishDiet(r, foodsById) };
   });
   const recipesById = new Map(recipes.map((r) => [r.id, r]));
   return { foods, recipes, foodsById, recipesById };

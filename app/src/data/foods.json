@@ -2,7 +2,8 @@
  {
   "id": "usda-168878",
   "name": "Rice, white, cooked",
-  "category": "Grains & breads",
+  "category": "grains",
+  "diet": "vegan",
   "aliases": [
    "rice",
    "annam",
@@ -47,7 +48,8 @@
  {
   "id": "usda-169708",
   "name": "Rice, parboiled, cooked",
-  "category": "Grains & breads",
+  "category": "grains",
+  "diet": "vegan",
   "aliases": [
    "boiled rice",
    "parboiled rice",
@@ -86,7 +88,8 @@
  {
   "id": "usda-169704",
   "name": "Rice, brown, cooked",
-  "category": "Grains & breads",
+  "category": "grains",
+  "diet": "vegan",
   "aliases": [
    "brown rice"
   ],
@@ -123,7 +126,8 @@
  {
   "id": "usda-168877",
   "name": "Rice, white, raw (for recipes)",
-  "category": "Grains & breads",
+  "category": "grains",
+  "diet": "vegan",
   "aliases": [
    "raw rice",
    "basmati raw",
@@ -158,7 +162,8 @@
  {
   "id": "usda-168893",
   "name": "Whole wheat flour (atta)",
-  "category": "Grains & breads",
+  "category": "grains",
+  "diet": "vegan",
   "aliases": [
    "atta",
    "wheat flour",
@@ -194,7 +199,8 @@
  {
   "id": "usda-169715",
   "name": "Semolina (rava / sooji)",
-  "category": "Grains & breads",
+  "category": "grains",
+  "diet": "vegan",
   "aliases": [
    "rava",
    "sooji",
@@ -230,7 +236,8 @@
  {
   "id": "usda-169714",
   "name": "Rice flour",
-  "category": "Grains & breads",
+  "category": "grains",
+  "diet": "vegan",
   "aliases": [
    "rice flour",
    "biyyam pindi"
@@ -264,7 +271,8 @@
  {
   "id": "usda-173904",
   "name": "Oats, rolled, dry",
-  "category": "Grains & breads",
+  "category": "grains",
+  "diet": "vegan",
   "aliases": [
    "oats",
    "haferflocken",
@@ -307,7 +315,8 @@
  {
   "id": "usda-172688",
   "name": "Bread, whole wheat",
-  "category": "Grains & breads",
+  "category": "grains",
+  "diet": "vegetarian",
   "aliases": [
    "brown bread",
    "vollkornbrot",
@@ -346,7 +355,8 @@
  {
   "id": "usda-172684",
   "name": "Bread, rye",
-  "category": "Grains & breads",
+  "category": "grains",
+  "diet": "vegetarian",
   "aliases": [
    "rye bread",
    "roggenbrot"
@@ -372,12 +382,12 @@
   },
   "portions": [
    [
-    "1 oz (28 g)",
-    28.4
+    "1 slice, regular (32 g)",
+    32
    ],
    [
-    "1 slice, regular (32 g)",
-    32.0
+    "1 oz (28 g)",
+    28.4
    ],
    [
     "1 slice, snack-size (7 g)",
@@ -392,7 +402,8 @@
  {
   "id": "usda-174924",
   "name": "Bread, white (toast)",
-  "category": "Grains & breads",
+  "category": "grains",
+  "diet": "vegetarian",
   "aliases": [
    "white bread",
    "toast",
@@ -439,7 +450,8 @@
  {
   "id": "usda-169737",
   "name": "Pasta, cooked",
-  "category": "Grains & breads",
+  "category": "grains",
+  "diet": "vegan",
   "aliases": [
    "pasta",
    "spaghetti",
@@ -490,7 +502,8 @@
  {
   "id": "usda-168919",
   "name": "Egg noodles, cooked",
-  "category": "Grains & breads",
+  "category": "grains",
+  "diet": "egg",
   "aliases": [
    "noodles",
    "egg noodles"
@@ -524,7 +537,8 @@
  {
   "id": "usda-174987",
   "name": "Croissant, butter",
-  "category": "Grains & breads",
+  "category": "grains",
+  "diet": "egg",
   "aliases": [
    "croissant"
   ],
@@ -549,6 +563,10 @@
   },
   "portions": [
    [
+    "1 croissant, medium (57 g)",
+    57
+   ],
+   [
     "1 oz (28 g)",
     28.4
    ],
@@ -561,15 +579,16 @@
     42.0
    ],
    [
-    "1 croissant, medium (57 g)",
-    57.0
+    "1 croissant, large (67 g)",
+    67.0
    ]
   ]
  },
  {
   "id": "usda-172436",
   "name": "Toor dal (pigeon peas), dry",
-  "category": "Dals & legumes",
+  "category": "beans",
+  "diet": "vegan",
   "aliases": [
    "toor dal",
    "kandi pappu",
@@ -605,7 +624,8 @@
  {
   "id": "usda-172437",
   "name": "Toor dal (pigeon peas), cooked",
-  "category": "Dals & legumes",
+  "category": "beans",
+  "diet": "vegan",
   "aliases": [
    "cooked toor dal",
    "plain dal"
@@ -643,7 +663,8 @@
  {
   "id": "usda-174284",
   "name": "Masoor dal (red lentils), dry",
-  "category": "Dals & legumes",
+  "category": "beans",
+  "diet": "vegan",
   "aliases": [
    "masoor",
    "red lentils",
@@ -678,7 +699,8 @@
  {
   "id": "usda-172420",
   "name": "Lentils (brown / green), dry",
-  "category": "Dals & legumes",
+  "category": "beans",
+  "diet": "vegan",
   "aliases": [
    "lentils",
    "linsen"
@@ -716,7 +738,8 @@
  {
   "id": "usda-172421",
   "name": "Lentils, cooked",
-  "category": "Dals & legumes",
+  "category": "beans",
+  "diet": "vegan",
   "aliases": [
    "cooked lentils"
   ],
@@ -757,7 +780,8 @@
  {
   "id": "usda-174256",
   "name": "Moong (mung beans), dry",
-  "category": "Dals & legumes",
+  "category": "beans",
+  "diet": "vegan",
   "aliases": [
    "moong",
    "pesalu",
@@ -797,7 +821,8 @@
  {
   "id": "usda-174257",
   "name": "Moong (mung beans), cooked",
-  "category": "Dals & legumes",
+  "category": "beans",
+  "diet": "vegan",
   "aliases": [
    "cooked moong"
   ],
@@ -834,7 +859,8 @@
  {
   "id": "usda-174259",
   "name": "Urad (black gram), dry",
-  "category": "Dals & legumes",
+  "category": "beans",
+  "diet": "vegan",
   "aliases": [
    "urad",
    "minumulu",
@@ -869,7 +895,8 @@
  {
   "id": "usda-172427",
   "name": "Urad (black gram), cooked",
-  "category": "Dals & legumes",
+  "category": "beans",
+  "diet": "vegan",
   "aliases": [
    "cooked urad"
   ],
@@ -910,7 +937,8 @@
  {
   "id": "usda-173756",
   "name": "Chickpeas (chana), dry",
-  "category": "Dals & legumes",
+  "category": "beans",
+  "diet": "vegan",
   "aliases": [
    "chana",
    "chickpeas",
@@ -950,7 +978,8 @@
  {
   "id": "usda-173757",
   "name": "Chickpeas (chana), cooked",
-  "category": "Dals & legumes",
+  "category": "beans",
+  "diet": "vegan",
   "aliases": [
    "cooked chana",
    "cooked chickpeas"
@@ -988,7 +1017,8 @@
  {
   "id": "usda-173744",
   "name": "Rajma (red kidney beans), dry",
-  "category": "Dals & legumes",
+  "category": "beans",
+  "diet": "vegan",
   "aliases": [
    "rajma",
    "kidney beans",
@@ -1027,7 +1057,8 @@
  {
   "id": "usda-175194",
   "name": "Rajma (red kidney beans), cooked",
-  "category": "Dals & legumes",
+  "category": "beans",
+  "diet": "vegan",
   "aliases": [
    "cooked rajma"
   ],
@@ -1068,7 +1099,8 @@
  {
   "id": "usda-172448",
   "name": "Tofu, firm",
-  "category": "Dals & legumes",
+  "category": "plant",
+  "diet": "vegan",
   "aliases": [
    "tofu"
   ],
@@ -1113,7 +1145,8 @@
  {
   "id": "usda-170000",
   "name": "Onion",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "onion",
    "ullipaya",
@@ -1165,7 +1198,8 @@
  {
   "id": "usda-170457",
   "name": "Tomato",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "tomato",
    "tamata",
@@ -1217,7 +1251,8 @@
  {
   "id": "usda-170440",
   "name": "Potato, boiled",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "potato",
    "aloo",
@@ -1269,7 +1304,8 @@
  {
   "id": "usda-168483",
   "name": "Sweet potato, baked",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "sweet potato",
    "susse kartoffel"
@@ -1315,7 +1351,8 @@
  {
   "id": "usda-168462",
   "name": "Spinach, raw",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "spinach",
    "palak",
@@ -1363,7 +1400,8 @@
  {
   "id": "usda-168463",
   "name": "Spinach, cooked",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "cooked spinach"
   ],
@@ -1396,7 +1434,8 @@
  {
   "id": "usda-169260",
   "name": "Okra (bhindi), raw",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "okra",
    "bhindi",
@@ -1436,7 +1475,8 @@
  {
   "id": "usda-169986",
   "name": "Cauliflower (gobi), raw",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "cauliflower",
    "gobi",
@@ -1483,7 +1523,8 @@
  {
   "id": "usda-170017",
   "name": "Green peas, cooked",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "peas",
    "matar",
@@ -1523,7 +1564,8 @@
  {
   "id": "usda-170393",
   "name": "Carrot, raw",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "carrot",
    "gajar",
@@ -1575,7 +1617,8 @@
  {
   "id": "usda-168409",
   "name": "Cucumber",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "cucumber",
    "kheera",
@@ -1603,19 +1646,20 @@
   },
   "portions": [
    [
-    "0.5 cup slices (52 g)",
-    52.0
+    "1 cucumber (301 g)",
+    301
    ],
    [
-    "1 cucumber (301 g)",
-    301.0
+    "0.5 cup slices (52 g)",
+    52.0
    ]
   ]
  },
  {
   "id": "usda-169228",
   "name": "Brinjal (eggplant), raw",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "brinjal",
    "eggplant",
@@ -1660,7 +1704,8 @@
  {
   "id": "usda-168393",
   "name": "Bitter gourd (karela), raw",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "bitter gourd",
    "karela",
@@ -1699,7 +1744,8 @@
  {
   "id": "usda-169232",
   "name": "Bottle gourd (lauki), raw",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "bottle gourd",
    "lauki",
@@ -1739,7 +1785,8 @@
  {
   "id": "usda-170497",
   "name": "Green chilli",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "green chilli",
    "mirchi",
@@ -1782,7 +1829,8 @@
  {
   "id": "usda-170427",
   "name": "Capsicum, green",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "capsicum",
    "green pepper",
@@ -1809,6 +1857,10 @@
   },
   "portions": [
    [
+    "1 medium (119 g)",
+    119
+   ],
+   [
     "1 cup, chopped (149 g)",
     149.0
    ],
@@ -1829,7 +1881,8 @@
  {
   "id": "usda-170108",
   "name": "Capsicum, red",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "red capsicum",
    "red pepper",
@@ -1856,6 +1909,10 @@
   },
   "portions": [
    [
+    "1 medium (119 g)",
+    119
+   ],
+   [
     "1 cup, chopped (149 g)",
     149.0
    ],
@@ -1876,7 +1933,8 @@
  {
   "id": "usda-169231",
   "name": "Ginger",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "ginger",
    "adrak",
@@ -1920,7 +1978,8 @@
  {
   "id": "usda-169230",
   "name": "Garlic",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "garlic",
    "lahsun",
@@ -1968,7 +2027,8 @@
  {
   "id": "usda-169997",
   "name": "Coriander leaves",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "coriander",
    "cilantro",
@@ -2009,7 +2069,8 @@
  {
   "id": "usda-169975",
   "name": "Cabbage",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "cabbage",
    "patta gobi",
@@ -2057,7 +2118,8 @@
  {
   "id": "usda-169961",
   "name": "Green beans",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "beans",
    "green beans",
@@ -2096,7 +2158,8 @@
  {
   "id": "usda-170379",
   "name": "Broccoli",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "broccoli",
    "brokkoli"
@@ -2142,7 +2205,8 @@
  {
   "id": "usda-169251",
   "name": "Mushrooms",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "mushroom",
    "champignons",
@@ -2169,6 +2233,10 @@
   },
   "portions": [
    [
+    "1 medium (18 g)",
+    18
+   ],
+   [
     "1 cup, pieces or slices (70 g)",
     70.0
    ],
@@ -2181,15 +2249,16 @@
     23.0
    ],
    [
-    "1 medium (18 g)",
-    18.0
+    "1 slice (6 g)",
+    6.0
    ]
   ]
  },
  {
   "id": "usda-168448",
   "name": "Pumpkin",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "pumpkin",
    "kaddu",
@@ -2225,7 +2294,8 @@
  {
   "id": "usda-169145",
   "name": "Beetroot",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "beetroot",
    "beet",
@@ -2264,7 +2334,8 @@
  {
   "id": "usda-169214",
   "name": "Sweet corn, canned",
-  "category": "Vegetables",
+  "category": "vegetables",
+  "diet": "vegan",
   "aliases": [
    "corn",
    "sweet corn",
@@ -2307,7 +2378,8 @@
  {
   "id": "usda-167763",
   "name": "Tamarind",
-  "category": "Vegetables",
+  "category": "fruits",
+  "diet": "vegan",
   "aliases": [
    "tamarind",
    "imli",
@@ -2346,7 +2418,8 @@
  {
   "id": "usda-167747",
   "name": "Lemon juice",
-  "category": "Vegetables",
+  "category": "fruits",
+  "diet": "vegan",
   "aliases": [
    "lemon",
    "nimbu",
@@ -2374,6 +2447,10 @@
   },
   "portions": [
    [
+    "1 tbsp (15 ml)",
+    15.5
+   ],
+   [
     "1 tbsp (15 g)",
     15
    ],
@@ -2393,12 +2470,14 @@
     "1 wedge yields (6 g)",
     5.9
    ]
-  ]
+  ],
+  "gramsPerMl": 1.031
  },
  {
   "id": "usda-170169",
   "name": "Coconut, fresh",
-  "category": "Vegetables",
+  "category": "nuts",
+  "diet": "vegan",
   "aliases": [
    "coconut",
    "kobbari",
@@ -2442,7 +2521,8 @@
  {
   "id": "usda-170170",
   "name": "Coconut, desiccated",
-  "category": "Vegetables",
+  "category": "nuts",
+  "diet": "vegan",
   "aliases": [
    "dry coconut",
    "desiccated coconut",
@@ -2477,7 +2557,8 @@
  {
   "id": "usda-171705",
   "name": "Avocado",
-  "category": "Vegetables",
+  "category": "fruits",
+  "diet": "vegan",
   "aliases": [
    "avocado"
   ],
@@ -2522,7 +2603,8 @@
  {
   "id": "usda-173944",
   "name": "Banana",
-  "category": "Fruits",
+  "category": "fruits",
+  "diet": "vegan",
   "aliases": [
    "banana",
    "arati pandu",
@@ -2550,6 +2632,10 @@
   },
   "portions": [
    [
+    "1 medium (118 g)",
+    118
+   ],
+   [
     "1 cup, mashed (225 g)",
     225.0
    ],
@@ -2570,7 +2656,8 @@
  {
   "id": "usda-171688",
   "name": "Apple",
-  "category": "Fruits",
+  "category": "fruits",
+  "diet": "vegan",
   "aliases": [
    "apple",
    "seb",
@@ -2597,6 +2684,10 @@
   },
   "portions": [
    [
+    "1 medium (182 g)",
+    182
+   ],
+   [
     "1 cup, quartered or chopped (125 g)",
     125.0
    ],
@@ -2609,15 +2700,16 @@
     223.0
    ],
    [
-    "1 medium (182 g)",
-    182.0
+    "1 small (149 g)",
+    149.0
    ]
   ]
  },
  {
   "id": "usda-169097",
   "name": "Orange",
-  "category": "Fruits",
+  "category": "fruits",
+  "diet": "vegan",
   "aliases": [
    "orange",
    "santra",
@@ -2644,6 +2736,10 @@
   },
   "portions": [
    [
+    "1 medium (131 g)",
+    131
+   ],
+   [
     "1 cup, sections (180 g)",
     180.0
    ],
@@ -2664,7 +2760,8 @@
  {
   "id": "usda-169910",
   "name": "Mango",
-  "category": "Fruits",
+  "category": "fruits",
+  "diet": "vegan",
   "aliases": [
    "mango",
    "mamidi",
@@ -2691,6 +2788,10 @@
   },
   "portions": [
    [
+    "1 mango, peeled (336 g)",
+    336
+   ],
+   [
     "1 cup pieces (165 g)",
     165.0
    ],
@@ -2703,7 +2804,8 @@
  {
   "id": "usda-174683",
   "name": "Grapes",
-  "category": "Fruits",
+  "category": "fruits",
+  "diet": "vegan",
   "aliases": [
    "grapes",
    "draksha",
@@ -2730,19 +2832,20 @@
   },
   "portions": [
    [
-    "1 cup (151 g)",
-    151.0
+    "10 grapes (49 g)",
+    49
    ],
    [
-    "10 grapes (49 g)",
-    49.0
+    "1 cup (151 g)",
+    151.0
    ]
   ]
  },
  {
   "id": "usda-169926",
   "name": "Papaya",
-  "category": "Fruits",
+  "category": "fruits",
+  "diet": "vegan",
   "aliases": [
    "papaya",
    "boppayi"
@@ -2788,7 +2891,8 @@
  {
   "id": "usda-168191",
   "name": "Dates (medjool)",
-  "category": "Fruits",
+  "category": "fruits",
+  "diet": "vegan",
   "aliases": [
    "dates",
    "khajur",
@@ -2823,7 +2927,8 @@
  {
   "id": "usda-169134",
   "name": "Pomegranate",
-  "category": "Fruits",
+  "category": "fruits",
+  "diet": "vegan",
   "aliases": [
    "pomegranate",
    "anar",
@@ -2863,7 +2968,8 @@
  {
   "id": "usda-167765",
   "name": "Watermelon",
-  "category": "Fruits",
+  "category": "fruits",
+  "diet": "vegan",
   "aliases": [
    "watermelon",
    "puchakaya",
@@ -2910,7 +3016,8 @@
  {
   "id": "usda-169098",
   "name": "Orange juice",
-  "category": "Fruits",
+  "category": "drinks",
+  "diet": "vegan",
   "aliases": [
    "orange juice",
    "orangensaft"
@@ -2936,6 +3043,10 @@
   },
   "portions": [
    [
+    "1 glass (250 ml)",
+    262.0
+   ],
+   [
     "1 glass (250 g)",
     250
    ],
@@ -2951,12 +3062,14 @@
     "1 fruit yields (86 g)",
     86.0
    ]
-  ]
+  ],
+  "gramsPerMl": 1.048
  },
  {
   "id": "usda-171265",
   "name": "Milk, whole (3.5%)",
-  "category": "Dairy & eggs",
+  "category": "dairy",
+  "diet": "vegetarian",
   "aliases": [
    "milk",
    "doodh",
@@ -2984,6 +3097,10 @@
   },
   "portions": [
    [
+    "1 glass (250 ml)",
+    257.8
+   ],
+   [
     "1 glass (250 g)",
     250
    ],
@@ -3003,12 +3120,14 @@
     "1 quart (976 g)",
     976.0
    ]
-  ]
+  ],
+  "gramsPerMl": 1.031
  },
  {
   "id": "usda-170872",
   "name": "Milk, low fat (1.5%)",
-  "category": "Dairy & eggs",
+  "category": "dairy",
+  "diet": "vegetarian",
   "aliases": [
    "low fat milk",
    "fettarme milch"
@@ -3034,6 +3153,10 @@
   },
   "portions": [
    [
+    "1 glass (250 ml)",
+    257.8
+   ],
+   [
     "1 glass (250 g)",
     250
    ],
@@ -3049,12 +3172,14 @@
     "1 quart (976 g)",
     976.0
    ]
-  ]
+  ],
+  "gramsPerMl": 1.031
  },
  {
   "id": "usda-171269",
   "name": "Milk, skimmed",
-  "category": "Dairy & eggs",
+  "category": "dairy",
+  "diet": "vegetarian",
   "aliases": [
    "skim milk",
    "magermilch"
@@ -3080,6 +3205,10 @@
   },
   "portions": [
    [
+    "1 glass (250 ml)",
+    259.0
+   ],
+   [
     "1 cup (245 g)",
     245.0
    ],
@@ -3091,12 +3220,14 @@
     "1 quart (980 g)",
     980.0
    ]
-  ]
+  ],
+  "gramsPerMl": 1.036
  },
  {
   "id": "usda-171284",
   "name": "Curd / yogurt, whole milk",
-  "category": "Dairy & eggs",
+  "category": "dairy",
+  "diet": "vegetarian",
   "aliases": [
    "curd",
    "dahi",
@@ -3149,7 +3280,8 @@
  {
   "id": "usda-170886",
   "name": "Curd / yogurt, low fat",
-  "category": "Dairy & eggs",
+  "category": "dairy",
+  "diet": "vegetarian",
   "aliases": [
    "low fat curd",
    "low fat yogurt"
@@ -3199,7 +3331,8 @@
  {
   "id": "usda-170894",
   "name": "Greek yogurt, fat free",
-  "category": "Dairy & eggs",
+  "category": "dairy",
+  "diet": "vegetarian",
   "aliases": [
    "greek yogurt",
    "griechischer joghurt"
@@ -3233,7 +3366,8 @@
  {
   "id": "usda-172182",
   "name": "Cottage cheese (2%)",
-  "category": "Dairy & eggs",
+  "category": "dairy",
+  "diet": "vegetarian",
   "aliases": [
    "cottage cheese",
    "huttenkase",
@@ -3267,12 +3401,14 @@
     "1 cup (226 g)",
     226.0
    ]
-  ]
+  ],
+  "rennet": true
  },
  {
   "id": "usda-171248",
   "name": "Ricotta, part skim",
-  "category": "Dairy & eggs",
+  "category": "dairy",
+  "diet": "vegetarian",
   "aliases": [
    "ricotta"
   ],
@@ -3308,12 +3444,14 @@
     "1 cup (246 g)",
     246.0
    ]
-  ]
+  ],
+  "rennet": true
  },
  {
   "id": "usda-170845",
   "name": "Mozzarella",
-  "category": "Dairy & eggs",
+  "category": "dairy",
+  "diet": "vegetarian",
   "aliases": [
    "mozzarella"
   ],
@@ -3349,12 +3487,14 @@
     "6 slices (170 g)",
     170.0
    ]
-  ]
+  ],
+  "rennet": true
  },
  {
   "id": "usda-171241",
   "name": "Gouda",
-  "category": "Dairy & eggs",
+  "category": "dairy",
+  "diet": "vegetarian",
   "aliases": [
    "gouda",
    "cheese",
@@ -3392,12 +3532,14 @@
     "1 package (198 g)",
     198.0
    ]
-  ]
+  ],
+  "rennet": true
  },
  {
   "id": "usda-173418",
   "name": "Cream cheese",
-  "category": "Dairy & eggs",
+  "category": "dairy",
+  "diet": "vegetarian",
   "aliases": [
    "cream cheese",
    "frischkase"
@@ -3438,12 +3580,14 @@
     "1 oz (28 g)",
     28.4
    ]
-  ]
+  ],
+  "rennet": true
  },
  {
   "id": "usda-173430",
   "name": "Butter",
-  "category": "Dairy & eggs",
+  "category": "oils",
+  "diet": "vegetarian",
   "aliases": [
    "butter"
   ],
@@ -3492,7 +3636,8 @@
  {
   "id": "usda-171314",
   "name": "Ghee",
-  "category": "Oils & fats",
+  "category": "oils",
+  "diet": "vegetarian",
   "aliases": [
    "ghee",
    "neyyi",
@@ -3527,7 +3672,8 @@
  {
   "id": "usda-171287",
   "name": "Egg, raw",
-  "category": "Dairy & eggs",
+  "category": "eggs",
+  "diet": "egg",
   "aliases": [
    "egg",
    "anda",
@@ -3555,6 +3701,22 @@
   },
   "portions": [
    [
+    "1 egg, size M (51 g)",
+    51
+   ],
+   [
+    "1 egg, size L (60 g)",
+    60
+   ],
+   [
+    "1 egg, size S (47 g)",
+    47
+   ],
+   [
+    "1 egg, size XL (64 g)",
+    64
+   ],
+   [
     "1 large (50 g)",
     50.0
    ],
@@ -3575,7 +3737,8 @@
  {
   "id": "usda-173424",
   "name": "Egg, boiled",
-  "category": "Dairy & eggs",
+  "category": "eggs",
+  "diet": "egg",
   "aliases": [
    "boiled egg",
    "hard boiled egg",
@@ -3602,6 +3765,22 @@
   },
   "portions": [
    [
+    "1 egg, size M (51 g)",
+    51
+   ],
+   [
+    "1 egg, size L (60 g)",
+    60
+   ],
+   [
+    "1 egg, size S (47 g)",
+    47
+   ],
+   [
+    "1 egg, size XL (64 g)",
+    64
+   ],
+   [
     "1 cup, chopped (136 g)",
     136.0
    ],
@@ -3618,7 +3797,8 @@
  {
   "id": "usda-173180",
   "name": "Whey protein powder",
-  "category": "Dairy & eggs",
+  "category": "dairy",
+  "diet": "vegetarian",
   "aliases": [
    "whey",
    "protein powder",
@@ -3657,7 +3837,8 @@
  {
   "id": "usda-172446",
   "name": "Soy milk, unsweetened",
-  "category": "Dairy & eggs",
+  "category": "plant",
+  "diet": "vegan",
   "aliases": [
    "soy milk",
    "sojamilch"
@@ -3683,6 +3864,10 @@
   },
   "portions": [
    [
+    "1 glass (250 ml)",
+    256.8
+   ],
+   [
     "1 glass (250 g)",
     250
    ],
@@ -3694,12 +3879,14 @@
     "1 fl oz (31 g)",
     30.6
    ]
-  ]
+  ],
+  "gramsPerMl": 1.027
  },
  {
   "id": "usda-171077",
   "name": "Chicken breast, raw",
-  "category": "Meat & fish",
+  "category": "meat",
+  "diet": "meat",
   "aliases": [
    "chicken breast",
    "chicken",
@@ -3742,7 +3929,8 @@
  {
   "id": "usda-171477",
   "name": "Chicken breast, roasted",
-  "category": "Meat & fish",
+  "category": "meat",
+  "diet": "meat",
   "aliases": [
    "roasted chicken",
    "grilled chicken"
@@ -3784,7 +3972,8 @@
  {
   "id": "usda-173627",
   "name": "Chicken thigh, raw",
-  "category": "Meat & fish",
+  "category": "meat",
+  "diet": "meat",
   "aliases": [
    "chicken thigh",
    "chicken curry cut",
@@ -3823,7 +4012,8 @@
  {
   "id": "usda-174370",
   "name": "Lamb mince (keema), raw",
-  "category": "Meat & fish",
+  "category": "meat",
+  "diet": "meat",
   "aliases": [
    "keema",
    "mutton mince",
@@ -3863,7 +4053,8 @@
  {
   "id": "usda-175167",
   "name": "Salmon, raw",
-  "category": "Meat & fish",
+  "category": "fish",
+  "diet": "fish",
   "aliases": [
    "salmon",
    "lachs",
@@ -3902,7 +4093,8 @@
  {
   "id": "usda-173709",
   "name": "Tuna, canned in water",
-  "category": "Meat & fish",
+  "category": "fish",
+  "diet": "fish",
   "aliases": [
    "tuna",
    "thunfisch"
@@ -3952,7 +4144,8 @@
  {
   "id": "usda-175179",
   "name": "Shrimp / prawns, raw",
-  "category": "Meat & fish",
+  "category": "fish",
+  "diet": "fish",
   "aliases": [
    "prawns",
    "shrimp",
@@ -3969,7 +4162,7 @@
    "protein": 20.1,
    "carbs": 0.0,
    "fat": 0.5,
-   "fiber": 0.0,
+   "fiber": null,
    "sugar": null,
    "satFat": 0.1,
    "salt": 0.3,
@@ -3988,7 +4181,8 @@
  {
   "id": "usda-172430",
   "name": "Peanuts, raw",
-  "category": "Nuts & seeds",
+  "category": "nuts",
+  "diet": "vegan",
   "aliases": [
    "peanuts",
    "palli",
@@ -4033,7 +4227,8 @@
  {
   "id": "usda-173806",
   "name": "Peanuts, roasted",
-  "category": "Nuts & seeds",
+  "category": "nuts",
+  "diet": "vegan",
   "aliases": [
    "roasted peanuts"
   ],
@@ -4078,7 +4273,8 @@
  {
   "id": "usda-170567",
   "name": "Almonds",
-  "category": "Nuts & seeds",
+  "category": "nuts",
+  "diet": "vegan",
   "aliases": [
    "almonds",
    "badam",
@@ -4129,7 +4325,8 @@
  {
   "id": "usda-170162",
   "name": "Cashews",
-  "category": "Nuts & seeds",
+  "category": "nuts",
+  "diet": "vegan",
   "aliases": [
    "cashew",
    "kaju",
@@ -4164,7 +4361,8 @@
  {
   "id": "usda-170187",
   "name": "Walnuts",
-  "category": "Nuts & seeds",
+  "category": "nuts",
+  "diet": "vegan",
   "aliases": [
    "walnuts",
    "akhrot",
@@ -4211,7 +4409,8 @@
  {
   "id": "usda-172470",
   "name": "Peanut butter",
-  "category": "Nuts & seeds",
+  "category": "nuts",
+  "diet": "vegan",
   "aliases": [
    "peanut butter",
    "erdnussbutter"
@@ -4249,7 +4448,8 @@
  {
   "id": "usda-170554",
   "name": "Chia seeds",
-  "category": "Nuts & seeds",
+  "category": "nuts",
+  "diet": "vegan",
   "aliases": [
    "chia"
   ],
@@ -4282,7 +4482,8 @@
  {
   "id": "usda-169414",
   "name": "Flax seeds",
-  "category": "Nuts & seeds",
+  "category": "nuts",
+  "diet": "vegan",
   "aliases": [
    "flax",
    "alsi",
@@ -4329,7 +4530,8 @@
  {
   "id": "usda-170556",
   "name": "Pumpkin seeds",
-  "category": "Nuts & seeds",
+  "category": "nuts",
+  "diet": "vegan",
   "aliases": [
    "pumpkin seeds",
    "kurbiskerne"
@@ -4367,7 +4569,8 @@
  {
   "id": "usda-170562",
   "name": "Sunflower seeds",
-  "category": "Nuts & seeds",
+  "category": "nuts",
+  "diet": "vegan",
   "aliases": [
    "sunflower seeds",
    "sonnenblumenkerne"
@@ -4405,7 +4608,8 @@
  {
   "id": "usda-171025",
   "name": "Sunflower oil",
-  "category": "Oils & fats",
+  "category": "oils",
+  "diet": "vegan",
   "aliases": [
    "oil",
    "sunflower oil",
@@ -4433,6 +4637,14 @@
   },
   "portions": [
    [
+    "1 tsp (5 ml)",
+    4.6
+   ],
+   [
+    "1 tbsp (15 ml)",
+    13.8
+   ],
+   [
     "1 tsp (5 g)",
     5
    ],
@@ -4448,12 +4660,14 @@
     "1 tsp (4 g)",
     4.5
    ]
-  ]
+  ],
+  "gramsPerMl": 0.921
  },
  {
   "id": "usda-172337",
   "name": "Mustard oil",
-  "category": "Oils & fats",
+  "category": "oils",
+  "diet": "vegan",
   "aliases": [
    "mustard oil",
    "sarson"
@@ -4479,6 +4693,14 @@
   },
   "portions": [
    [
+    "1 tsp (5 ml)",
+    4.6
+   ],
+   [
+    "1 tbsp (15 ml)",
+    13.8
+   ],
+   [
     "1 tsp (5 g)",
     5
    ],
@@ -4494,12 +4716,14 @@
     "1 tsp (4 g)",
     4.5
    ]
-  ]
+  ],
+  "gramsPerMl": 0.921
  },
  {
   "id": "usda-171412",
   "name": "Coconut oil",
-  "category": "Oils & fats",
+  "category": "oils",
+  "diet": "vegan",
   "aliases": [
    "coconut oil",
    "kobbari nune"
@@ -4525,6 +4749,14 @@
   },
   "portions": [
    [
+    "1 tsp (5 ml)",
+    4.6
+   ],
+   [
+    "1 tbsp (15 ml)",
+    13.8
+   ],
+   [
     "1 tsp (5 g)",
     5
    ],
@@ -4540,12 +4772,14 @@
     "1 tsp (4 g)",
     4.5
    ]
-  ]
+  ],
+  "gramsPerMl": 0.921
  },
  {
   "id": "usda-171413",
   "name": "Olive oil",
-  "category": "Oils & fats",
+  "category": "oils",
+  "diet": "vegan",
   "aliases": [
    "olive oil",
    "olivenol"
@@ -4571,6 +4805,14 @@
   },
   "portions": [
    [
+    "1 tsp (5 ml)",
+    4.6
+   ],
+   [
+    "1 tbsp (15 ml)",
+    13.7
+   ],
+   [
     "1 tsp (5 g)",
     5
    ],
@@ -4590,12 +4832,14 @@
     "1 tsp (4 g)",
     4.5
    ]
-  ]
+  ],
+  "gramsPerMl": 0.913
  },
  {
   "id": "usda-172336",
   "name": "Rapeseed / canola oil",
-  "category": "Oils & fats",
+  "category": "oils",
+  "diet": "vegan",
   "aliases": [
    "rapeseed oil",
    "canola",
@@ -4622,6 +4866,14 @@
   },
   "portions": [
    [
+    "1 tsp (5 ml)",
+    4.6
+   ],
+   [
+    "1 tbsp (15 ml)",
+    13.8
+   ],
+   [
     "1 tsp (5 g)",
     5
    ],
@@ -4637,12 +4889,14 @@
     "1 tsp (4 g)",
     4.5
    ]
-  ]
+  ],
+  "gramsPerMl": 0.921
  },
  {
   "id": "usda-169655",
   "name": "Sugar",
-  "category": "Sweets, snacks & drinks",
+  "category": "snacks",
+  "diet": "vegan",
   "aliases": [
    "sugar",
    "chakkera",
@@ -4690,7 +4944,8 @@
  {
   "id": "usda-169640",
   "name": "Honey",
-  "category": "Sweets, snacks & drinks",
+  "category": "snacks",
+  "diet": "vegetarian",
   "aliases": [
    "honey",
    "tene",
@@ -4738,7 +4993,8 @@
  {
   "id": "usda-173227",
   "name": "Black tea, no milk",
-  "category": "Sweets, snacks & drinks",
+  "category": "hotdrinks",
+  "diet": "vegan",
   "aliases": [
    "tea",
    "black tea",
@@ -4766,6 +5022,14 @@
   },
   "portions": [
    [
+    "1 cup (200 ml)",
+    200.4
+   ],
+   [
+    "1 mug (300 ml)",
+    300.6
+   ],
+   [
     "1 cup (240 g)",
     240
    ],
@@ -4781,12 +5045,14 @@
     "1 cup (237 g)",
     237.0
    ]
-  ]
+  ],
+  "gramsPerMl": 1.002
  },
  {
   "id": "usda-171890",
   "name": "Coffee, black",
-  "category": "Sweets, snacks & drinks",
+  "category": "hotdrinks",
+  "diet": "vegan",
   "aliases": [
    "coffee",
    "kaffee",
@@ -4813,6 +5079,14 @@
   },
   "portions": [
    [
+    "1 cup (200 ml)",
+    200.4
+   ],
+   [
+    "1 mug (300 ml)",
+    300.6
+   ],
+   [
     "1 cup (240 g)",
     240
    ],
@@ -4828,12 +5102,14 @@
     "1 cup (237 g)",
     237.0
    ]
-  ]
+  ],
+  "gramsPerMl": 1.002
  },
  {
   "id": "usda-170273",
   "name": "Dark chocolate (70-85%)",
-  "category": "Sweets, snacks & drinks",
+  "category": "snacks",
+  "diet": "vegetarian",
   "aliases": [
    "dark chocolate",
    "zartbitter"
@@ -4875,7 +5151,8 @@
  {
   "id": "usda-174950",
   "name": "Butter biscuits",
-  "category": "Sweets, snacks & drinks",
+  "category": "snacks",
+  "diet": "egg",
   "aliases": [
    "biscuits",
    "cookies",
@@ -4902,19 +5179,20 @@
   },
   "portions": [
    [
-    "1 oz (28 g)",
-    28.4
+    "1 cookie (5 g)",
+    5
    ],
    [
-    "1 cookie (5 g)",
-    5.0
+    "1 oz (28 g)",
+    28.4
    ]
   ]
  },
  {
   "id": "usda-169677",
   "name": "Potato chips",
-  "category": "Sweets, snacks & drinks",
+  "category": "snacks",
+  "diet": "vegan",
   "aliases": [
    "chips",
    "crisps"
@@ -4964,7 +5242,8 @@
  {
   "id": "usda-170317",
   "name": "Pizza, cheese",
-  "category": "Sweets, snacks & drinks",
+  "category": "frozen",
+  "diet": "vegetarian",
   "aliases": [
    "pizza"
   ],
@@ -5004,12 +5283,14 @@
     "1 serving 1 serving per 8 oz box (199 g)",
     199.0
    ]
-  ]
+  ],
+  "rennet": true
  },
  {
   "id": "usda-168746",
   "name": "Beer",
-  "category": "Sweets, snacks & drinks",
+  "category": "drinks",
+  "diet": "unknown",
   "aliases": [
    "beer",
    "bier"
@@ -5035,6 +5316,14 @@
   },
   "portions": [
    [
+    "1 bottle (330 ml)",
+    331.3
+   ],
+   [
+    "1 bottle (500 ml)",
+    502.0
+   ],
+   [
     "1 bottle (500 ml, 500 g)",
     500
    ],
@@ -5046,13 +5335,15 @@
     "1 can (356 g)",
     356.0
    ]
-  ]
+  ],
+  "gramsPerMl": 1.004
  },
  {
   "id": "off-4056489423898",
   "name": "Magerquark (Pilos, Lidl)",
   "brand": "Pilos",
-  "category": "Dairy & eggs",
+  "category": "dairy",
+  "diet": "unknown",
   "aliases": [
    "quark",
    "magerquark",
@@ -5088,7 +5379,8 @@
   "id": "off-20692230",
   "name": "Skyr Natural (Milbona, Lidl)",
   "brand": "Milbona",
-  "category": "Dairy & eggs",
+  "category": "dairy",
+  "diet": "unknown",
   "aliases": [
    "skyr"
   ],

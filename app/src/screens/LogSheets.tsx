@@ -8,24 +8,31 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { useMemo, useState } from "react";
 import { addEntry, deleteEntry, favouriteIds, recentRefIds, updateEntry } from "../db";
 import {
-  amountFromEntry,
-  amountGrams,
   amountNutrients,
+  amountReading,
+  amountToEdit,
+  convertAmount,
   defaultAmount,
   entryFields,
   GRAMS,
+  ML,
   pickableId,
   pickableName,
   pickableSubtitle,
+  plainUnits,
+  portionStep,
   servingStep,
   type Amount,
   type Pickable,
 } from "../lib/amount";
 import { isCustomId, type Catalog } from "../lib/catalog";
-import { fmtG, fmtQty } from "../lib/format";
+import { matchesDiet } from "../lib/diet";
+import { fmtQty } from "../lib/format";
 import { searchItems } from "../lib/search";
+import { text } from "../lib/text";
 import type { Food, LogEntry, Meal } from "../lib/types";
 import { useAppData } from "../state/AppData";
+import { DietFilterBar, HiddenByFilter, useDietFilter } from "../components/DietFilterBar";
 import { FavouriteButton } from "../components/FavouriteButton";
 import { ChevronLeft, SearchIcon, TrashIcon } from "../components/Icons";
 import { Chips, MacroLine, NumberField, Sheet, Stepper } from "../components/ui";
@@ -75,33 +82,33 @@ export function AmountPicker({ item, amount, onChange }: { item: Pickable; amoun
   const food = item.food;
   const unitOptions = [
     ...food.portions.map(([label]) => ({ value: label, label })),
-    { value: GRAMS, label: "Grams" },
+    ...plainUnits(food).map((u) => ({ value: u as string, label: u === ML ? text.millilitres : text.grams })),
   ];
   return (
     <div className="stack">
-      {food.portions.length > 0 && (
+      {unitOptions.length > 1 && (
         <Chips
           label="Measure in"
           value={amount.unit}
           options={unitOptions}
-          onChange={(unit) => onChange({ unit, quantity: unit === GRAMS ? Math.round(amountGrams(food, amount)) || 100 : 1 })}
+          onChange={(unit) => onChange(convertAmount(food, amount, unit))}
         />
       )}
-      {amount.unit === GRAMS ? (
+      {amount.unit === GRAMS || amount.unit === ML ? (
         <NumberField
           label="Amount"
-          unit="g"
+          unit={amount.unit}
           value={amount.quantity}
-          onChange={(v) => onChange({ unit: GRAMS, quantity: v ?? 0 })}
-          error={amount.quantity <= 0 ? "Type how many grams" : undefined}
+          onChange={(v) => onChange({ ...amount, quantity: v ?? 0 })}
+          error={amount.quantity <= 0 ? "Type how much" : undefined}
         />
       ) : (
         <Stepper
           label="How many"
           value={amount.quantity}
-          step={0.5}
+          step={portionStep(amount.unit)}
           min={0.25}
-          suffix={`= ${fmtG(amountGrams(food, amount))}`}
+          suffix={`= ${amountReading(food, amount)}`}
           onChange={(q) => onChange({ ...amount, quantity: q })}
         />
       )}
@@ -127,6 +134,7 @@ export function AddFoodSheet({ day, initialMeal, onClose, preselectId }: AddFood
   const preselected = preselectId ? findPickable(catalog, preselectId) : null;
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
+  const [diet, setDiet] = useDietFilter();
   const [picked, setPicked] = useState<Pickable | null>(preselected);
   const [amount, setAmount] = useState<Amount | null>(preselected ? defaultAmount(preselected) : null);
   const [meal, setMeal] = useState<Meal>(initialMeal);
@@ -142,7 +150,7 @@ export function AddFoodSheet({ day, initialMeal, onClose, preselectId }: AddFood
     [catalog],
   );
 
-  const shown = useMemo(() => {
+  const found = useMemo(() => {
     const inFilter = allItems.filter((p) => {
       if (filter === "dishes") return p.kind === "recipe";
       if (filter === "foods") return p.kind === "food";
@@ -161,7 +169,10 @@ export function AddFoodSheet({ day, initialMeal, onClose, preselectId }: AddFood
     return searchItems(searchable, query).map((s) => s.item);
   }, [allItems, filter, query]);
 
-  const inCatalog = (ids: string[]) => ids.map((id) => findPickable(catalog, id)).filter((p): p is Pickable => p !== null);
+  const passesDiet = (p: Pickable) => matchesDiet(p.kind === "food" ? p.food.diet : p.recipe.diet, diet);
+  const shown = found.filter(passesDiet);
+
+  const inCatalog = (ids: string[]) => ids.map((id) => findPickable(catalog, id)).filter((p): p is Pickable => p !== null && passesDiet(p));
   const favourites = inCatalog(starredIds);
   const recent = inCatalog(recentIds.filter((id) => !starredIds.includes(id))); // a starred one is already in the list above
 
@@ -255,6 +266,7 @@ export function AddFoodSheet({ day, initialMeal, onClose, preselectId }: AddFood
         ]}
         onChange={setFilter}
       />
+      <DietFilterBar filter={diet} onChange={setDiet} />
       {browsing && favourites.length > 0 && <ItemList title="Favourites" items={favourites} onPick={pick} />}
       {browsing && recent.length > 0 && <ItemList title="Recent" items={recent} onPick={pick} />}
       <ItemList
@@ -263,6 +275,7 @@ export function AddFoodSheet({ day, initialMeal, onClose, preselectId }: AddFood
         onPick={pick}
         emptyText={filter === "mine" ? "You have not created any foods or dishes yet." : "Nothing found."}
       />
+      <HiddenByFilter count={found.length - shown.length} />
       <div className="card flat stack-sm">
         <p className="small">Not in the list? Type it in from the pack label.</p>
         <button type="button" className="btn btn-sm" onClick={() => setCreating(true)}>
@@ -311,19 +324,17 @@ function ItemList({ title, items, onPick, emptyText }: { title?: string; items: 
 export function EntrySheet({ entry, onClose }: { entry: LogEntry; onClose: () => void }) {
   const { catalog, showToast } = useAppData();
   const item = findPickable(catalog, entry.refId);
-  const [amount, setAmount] = useState<Amount>(() => {
-    const saved = amountFromEntry(entry);
-    // the saved unit may no longer exist (portion renamed); fall back to grams or servings
-    if (item?.kind === "food" && saved.unit !== GRAMS && !item.food.portions.some(([l]) => l === saved.unit)) {
-      return { unit: GRAMS, quantity: entry.grams ?? 100 };
-    }
-    return saved;
-  });
+  const [before] = useState<Amount>(() => amountToEdit(item, entry));
+  const [amount, setAmount] = useState<Amount>(before);
+  const sameAmount = amount.unit === before.unit && amount.quantity === before.quantity;
   const [meal, setMeal] = useState<Meal>(entry.meal);
 
-  /** Saves the new amount and meal with a fresh nutrient snapshot. */
+  /**
+   * Saves the meal, and for a new amount a fresh nutrient snapshot. With the same amount the old snapshot stays:
+   * moving an old entry to another meal must not bring in numbers you changed later.
+   */
   async function save() {
-    if (item) {
+    if (item && !sameAmount) {
       const f = entryFields(item, amount, entry.date, meal);
       await updateEntry(entry.id, {
         meal,
@@ -332,6 +343,7 @@ export function EntrySheet({ entry, onClose }: { entry: LogEntry; onClose: () =>
         quantity: f.quantity,
         nutrients: f.nutrients,
         grams: f.kind === "food" ? f.grams : undefined,
+        ml: f.kind === "food" ? f.ml : undefined,
         servings: f.kind === "recipe" ? f.servings : undefined,
       });
     } else {

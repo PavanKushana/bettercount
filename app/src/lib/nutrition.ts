@@ -5,12 +5,14 @@
  * Optional values (sugar, saturated fat, salt, and the vitamins and minerals iron, calcium, B12 and
  * vitamin D) can be null when a source has no number.
  * When adding up, a missing value counts as 0. That can under-count a little, so the app writes
- * "about" next to those three totals.
+ * "about" next to those totals.
+ * Fibre can be missing too (EU labels do not have to show it). A sum remembers that in fiberPartial,
+ * and the app then says "at least", because fibre is a goal and a hidden 0 would be wrong.
  */
-import type { Food, Nutrients, Recipe } from "./types";
+import type { Food, Nutrients, NutrientTotals, Recipe } from "./types";
 
 /** All-zero nutrients: the starting point when adding things up. */
-export function emptyNutrients(): Nutrients {
+export function emptyNutrients(): NutrientTotals {
   return { kcal: 0, protein: 0, carbs: 0, fat: 0, fiber: 0, sugar: 0, satFat: 0, salt: 0, iron: 0, calcium: 0, b12: 0, vitD: 0 };
 }
 
@@ -27,7 +29,8 @@ export function nutrientsForGrams(per100g: Nutrients, grams: number): Nutrients 
     protein: per100g.protein * f,
     carbs: per100g.carbs * f,
     fat: per100g.fat * f,
-    fiber: per100g.fiber * f,
+    fiber: scaleOptional(per100g.fiber, f),
+    ...(per100g.fiberPartial ? { fiberPartial: true } : {}),
     sugar: scaleOptional(per100g.sugar, f),
     satFat: scaleOptional(per100g.satFat, f),
     salt: scaleOptional(per100g.salt, f),
@@ -45,13 +48,15 @@ export function scaleNutrients(n: Nutrients, factor: number): Nutrients {
 }
 
 /** Adds two sets of nutrients. A missing optional value counts as 0. */
-export function addNutrients(a: Nutrients, b: Nutrients): Nutrients {
+export function addNutrients(a: Nutrients, b: Nutrients): NutrientTotals {
+  const fiberPartial = a.fiber === null || b.fiber === null || a.fiberPartial || b.fiberPartial;
   return {
     kcal: a.kcal + b.kcal,
     protein: a.protein + b.protein,
     carbs: a.carbs + b.carbs,
     fat: a.fat + b.fat,
-    fiber: a.fiber + b.fiber,
+    fiber: (a.fiber ?? 0) + (b.fiber ?? 0),
+    ...(fiberPartial ? { fiberPartial: true } : {}),
     sugar: (a.sugar ?? 0) + (b.sugar ?? 0),
     satFat: (a.satFat ?? 0) + (b.satFat ?? 0),
     salt: (a.salt ?? 0) + (b.salt ?? 0),
@@ -63,8 +68,8 @@ export function addNutrients(a: Nutrients, b: Nutrients): Nutrients {
 }
 
 /** Adds up a list of nutrients (for a meal, a day or a week). */
-export function sumNutrients(list: Nutrients[]): Nutrients {
-  return list.reduce(addNutrients, emptyNutrients());
+export function sumNutrients(list: Nutrients[]): NutrientTotals {
+  return list.reduce<NutrientTotals>(addNutrients, emptyNutrients());
 }
 
 /**
@@ -81,7 +86,8 @@ export function roundNutrients(n: Nutrients): Nutrients {
     protein: r1(n.protein),
     carbs: r1(n.carbs),
     fat: r1(n.fat),
-    fiber: r1(n.fiber),
+    fiber: n.fiber === null ? null : r1(n.fiber),
+    ...(n.fiberPartial ? { fiberPartial: true } : {}),
     sugar: n.sugar === null ? null : r1(n.sugar),
     satFat: n.satFat === null ? null : r1(n.satFat),
     salt: n.salt === null ? null : Math.round(n.salt * 100) / 100,

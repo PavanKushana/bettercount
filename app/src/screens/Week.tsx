@@ -9,12 +9,12 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { useState } from "react";
 import { entriesBetween, supplementLogsBetween, weightsBetween } from "../db";
 import { addDays, formatDay, formatWeekRange, todayKey, weekDays, weekdayLetter } from "../lib/dates";
-import { fmtG, fmtInt } from "../lib/format";
+import { fmtFiber, fmtG, fmtInt } from "../lib/format";
 import { dayMicros, upperLimitWarnings } from "../lib/micros";
 import { formatWeight, formatWeightChange } from "../lib/units";
 import { sumNutrients } from "../lib/nutrition";
 import type { Targets } from "../lib/targets";
-import type { LogEntry, Nutrients, SupplementLog, WeightEntry } from "../lib/types";
+import type { LogEntry, NutrientTotals, SupplementLog, WeightEntry } from "../lib/types";
 import { unitsOf, useAppData } from "../state/AppData";
 import { ChevronLeft, ChevronRight, ScaleIcon } from "../components/Icons";
 import { MiniDial } from "../components/Dial";
@@ -32,7 +32,7 @@ const NO_SUPPLEMENT_LOGS: SupplementLog[] = [];
 interface DayTotal {
   day: string;
   logged: boolean;
-  n: Nutrients;
+  n: NutrientTotals;
 }
 
 export function Week({ onOpenDay }: { onOpenDay: (day: string) => void }) {
@@ -54,7 +54,7 @@ export function Week({ onOpenDay }: { onOpenDay: (day: string) => void }) {
     return { day, logged: list.length > 0, n: sumNutrients(list.map((e) => e.nutrients)) };
   });
   const logged = totals.filter((t) => t.logged);
-  const avg = (pick: (n: Nutrients) => number) => (logged.length ? logged.reduce((s, t) => s + pick(t.n), 0) / logged.length : 0);
+  const avg = (pick: (n: NutrientTotals) => number) => (logged.length ? logged.reduce((s, t) => s + pick(t.n), 0) / logged.length : 0);
   const proteinDays = logged.filter((t) => t.n.protein >= targets.protein).length;
   const fiberDays = logged.filter((t) => t.n.fiber >= targets.fiber).length;
   const kcalDays = logged.filter((t) => Math.abs(t.n.kcal - targets.kcal) <= targets.kcal * 0.1).length;
@@ -126,7 +126,7 @@ export function Week({ onOpenDay }: { onOpenDay: (day: string) => void }) {
                   <td>{formatDay(t.day)}</td>
                   <td>{t.logged ? fmtInt(t.n.kcal) : "-"}</td>
                   <td>{t.logged ? fmtG(t.n.protein) : "-"}</td>
-                  <td>{t.logged ? fmtG(t.n.fiber) : "-"}</td>
+                  <td>{t.logged ? fmtFiber(t.n) : "-"}</td>
                 </tr>
               ))}
             </tbody>
@@ -165,7 +165,7 @@ export function Week({ onOpenDay }: { onOpenDay: (day: string) => void }) {
           <div className="value">
             {fiberDays} <span className="small muted">of {logged.length}</span>
           </div>
-          <div className="sub">avg {logged.length ? fmtG(avg((n) => n.fiber)) : "-"} of {fmtG(targets.fiber)}</div>
+          <div className="sub">avg {logged.length ? fmtFiber({ fiber: avg((n) => n.fiber), fiberPartial: logged.some((t) => t.n.fiberPartial) }) : "-"} of {fmtG(targets.fiber)}</div>
         </div>
       </div>
 
@@ -278,7 +278,7 @@ function KcalColumns({ totals, targets }: { totals: DayTotal[]; targets: Targets
           <div>{formatDay(tip.day)}</div>
           {tip.logged && (
             <div>
-              {fmtG(tip.n.protein)} protein · {fmtG(tip.n.fiber)} fibre
+              {fmtG(tip.n.protein)} protein · {fmtFiber(tip.n)} fibre
             </div>
           )}
         </div>
