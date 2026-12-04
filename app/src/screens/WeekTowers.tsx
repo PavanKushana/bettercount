@@ -4,7 +4,7 @@
  * table below.
  */
 import type { CSSProperties } from "react";
-import { formatDay, weekdayLetter } from "../lib/dates";
+import { formatDay, weekdayShort } from "../lib/dates";
 import { fmtInt } from "../lib/format";
 import type { NutrientTotals } from "../lib/types";
 import { KINDS } from "../figure/mix";
@@ -54,7 +54,7 @@ export function WeekTowers({ totals, kinds, targetKcal, picked, today, onPick, o
               })}
             </span>
             <span className="tower-letter" aria-hidden="true">
-              {weekdayLetter(t.day)}
+              {weekdayShort(t.day)}
             </span>
             <span className="tower-kcal num" aria-hidden="true">
               {t.logged ? fmtInt(t.n.kcal) : "-"}

@@ -52,9 +52,12 @@ export function formatDay(key: string): string {
   return fromDayKey(key).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
 }
 
-/** "M", "T", "W" ... for the week strip. */
-export function weekdayLetter(key: string): string {
-  return fromDayKey(key).toLocaleDateString("en-GB", { weekday: "narrow" });
+/**
+ * "Mon", "Tue", "Wed" ... for the week. Not single letters: "S" could be Saturday or Sunday.
+ * The browser writes the name, so a German version only has to pass "de-DE" here ("Mo.", "Di.", "Mi.").
+ */
+export function weekdayShort(key: string): string {
+  return fromDayKey(key).toLocaleDateString("en-GB", { weekday: "short" });
 }
 
 /** "23 - 29 Nov" or "30 Nov - 6 Dec" for a week header. */

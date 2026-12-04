@@ -8,7 +8,7 @@
 import { useLiveQuery } from "dexie-react-hooks";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { entriesBetween, supplementLogsBetween, weightsBetween } from "../db";
-import { addDays, formatDay, formatWeekRange, todayKey, weekdayLetter, weekDays } from "../lib/dates";
+import { addDays, formatDay, formatWeekRange, todayKey, weekdayShort, weekDays } from "../lib/dates";
 import { fmtFiber, fmtG, fmtInt } from "../lib/format";
 import { dayMicros, upperLimitWarnings } from "../lib/micros";
 import { formatWeight, formatWeightChange } from "../lib/units";
@@ -239,7 +239,7 @@ export function Week({ onOpenDay }: { onOpenDay: (day: string) => void }) {
   );
 }
 
-/** The weekday at the feet of every figure. Only for the eyes: the towers below say the same. */
+/** The weekday ("Mon") at the feet of every figure. Only for the eyes: the towers below say the same. */
 function WeekLetters({ days, picked }: { days: string[]; picked: number }) {
   const { world } = useStage();
   const letters = useRef<(HTMLSpanElement | null)[]>([]);
@@ -262,7 +262,7 @@ function WeekLetters({ days, picked }: { days: string[]; picked: number }) {
             letters.current[i] = el;
           }}
         >
-          {weekdayLetter(day)}
+          {weekdayShort(day)}
         </span>
       ))}
     </div>

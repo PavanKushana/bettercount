@@ -166,6 +166,9 @@ test("the week is a carousel: choose a day, open it", async ({ page }) => {
   await expect(today).toHaveAttribute("aria-label", /83 kcal$/); // one slice of bread, 32 g
   await expect(page.locator(".day-pick")).toContainText("83");
   await expect(page.locator(".day-pick")).toContainText("today so far");
+  // short day names, not single letters: "S" could be Saturday or Sunday
+  await expect(page.locator(".week-letters span")).toHaveText(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]);
+  await expect(towers.locator(".tower-letter")).toHaveText(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]);
 
   // the stage turns with the arrow keys, and the towers follow
   await page.getByRole("img", { name: /^Seven figures on a carousel/ }).focus();

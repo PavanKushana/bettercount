@@ -18,6 +18,7 @@
   will-change: transform, opacity; /* they move at every frame: the graphics chip moves them, the page is not painted again */
   min-width: 25px;
   padding: 2px 6px;
+  white-space: nowrap; /* "Mon", "Tue": short names, never broken */
   border-radius: 7px;
   font-size: 14px;
   font-weight: 700;
@@ -101,9 +102,10 @@
 }
 .tower-letter {
   min-width: 26px;
-  padding: 1px 6px;
+  padding: 1px 3px;
   border-radius: 7px;
-  font-size: 14px;
+  font-size: clamp(11px, 3.3vw, 14px); /* "Wed" has to fit a seventh of a small phone */
+  white-space: nowrap;
   font-weight: 700;
   text-align: center;
   transition: background 0.25s, color 0.25s;
