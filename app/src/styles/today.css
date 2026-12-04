@@ -488,3 +488,22 @@ button.plate.quick-food {
     font-size: 16px;
   }
 }
+
+/* the size of one tap: cup, glass, bottle side by side */
+.water-sizes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 340px;
+}
+.water-sizes .chip {
+  display: grid;
+  justify-items: center;
+  gap: 0;
+  padding: 6px 4px;
+  font-size: 13px;
+  line-height: 1.25;
+}
+.water-sizes .chip b {
+  font-size: 15px;
+}

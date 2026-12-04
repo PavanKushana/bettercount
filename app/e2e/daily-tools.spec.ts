@@ -20,7 +20,7 @@ test("clear a meal, the day and every day, each with Undo", async ({ page }) => 
   await add(page, "lunch", "rye bread", /^Bread, rye/);
   await drinks.getByRole("button", { name: "Add 250 ml" }).click();
   await drinks.getByRole("button", { name: "Add 250 ml" }).click();
-  await expect(drinks.getByText("500 ml")).toBeVisible();
+  await expect(drinks.getByRole("status")).toContainText("500 ml");
 
   // One meal
   await page.getByRole("button", { name: "Clear", exact: true }).click();
@@ -43,7 +43,7 @@ test("clear a meal, the day and every day, each with Undo", async ({ page }) => 
   await expect(drinks.getByText("0 ml", { exact: true })).toBeVisible();
   await undo.click();
   await expect(page.locator(".entry-row")).toHaveCount(2);
-  await expect(drinks.getByText("500 ml")).toBeVisible();
+  await expect(drinks.getByRole("status")).toContainText("500 ml");
 
   // From an empty yesterday, "Every day" clears today too and keeps the profile
   await page.getByRole("button", { name: "Previous day" }).click();

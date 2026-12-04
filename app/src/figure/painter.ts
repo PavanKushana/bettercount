@@ -266,7 +266,7 @@ function buildPainter(gl: WebGL2RenderingContext, canvas: HTMLCanvasElement): Pa
     disc: upload(discMesh(40), 400),
     small: upload(discMesh(20), 1700),
     hoop: upload(hoopMesh(0.15, 56, 12), 24),
-    thin: upload(hoopMesh(0.035, 72, 10), 12),
+    thin: upload(hoopMesh(0.035, 72, 10), 140), // also the water rings of a sip
     ball: upload(ballMesh(), 40),
   };
   const all = Object.values(meshes);

@@ -6,7 +6,7 @@
 import { Camera, type Box, type Inset } from "./camera";
 import { Figure } from "./figure";
 import { DAY_FROM, dayPart, groundAt, mixHex, NIGHT } from "./light";
-import { add, clamp, ease, len, lerp, mat4Look, mat4Mul, mat4Ortho, mix3, mul, NO_TURN, norm, quatAxis, quatMul, quatTurn, quatY, sub, wrapAngle, type Quat, type Vec3 } from "./maths";
+import { add, clamp, ease, len, lerp, mat4Look, mat4Mul, mat4Ortho, mix3, mul, NO_TURN, norm, quatAxis, quatMul, quatTurn, quatY, smooth, sub, wrapAngle, type Quat, type Vec3 } from "./maths";
 import { createPainter, LOOK, toLinear, type Light, type Painter, type Shape } from "./painter";
 import { EYE_SLOT, FILL, FILL_OF, HALF, handPlace, SHOULDER, SIDES, SLICES, SLOTS, WAIST_SLOT, type Side } from "./skeleton";
 import { Slices } from "./slices";
@@ -93,6 +93,8 @@ export class World {
   private hoopSpin = 0;
   private plinth = { y: 0, speed: 0 };
   private waveAt = -99;
+  private sipAt = -99; // when the last drink came, in seconds of performance.now()
+  private sipWaiting = 0; // a drink while the stage was scrolled away: the sip comes when it is seen again (until this time)
   private sceneTime = 0;
   private nextMove = 0;
   private raf = 0;
@@ -108,7 +110,7 @@ export class World {
   };
   private colours = {
     plaster: [1, 1, 1] as Vec3, plinth: [1, 1, 1] as Vec3, sun: [1, 0.5, 0] as Vec3, eye: toLinear("#15130f"), eyeNight: toLinear("#f4f1e4"),
-    kinds: KIND_LIGHT.map(toLinear),
+    water: toLinear("#2388c9"), kinds: KIND_LIGHT.map(toLinear),
   };
   private lightKey = "";
   private off: (() => void)[] = [];
@@ -132,7 +134,10 @@ export class World {
     sizes.observe(this.canvas);
     const seen = new IntersectionObserver(([e]) => {
       this.seen = e.isIntersecting;
-      if (this.seen) this.wake();
+      if (!this.seen) return;
+      if (this.sipWaiting > performance.now() / 1000) window.setTimeout(() => this.sip(), 350); // back from the drinks card
+      this.sipWaiting = 0;
+      this.wake();
     });
     seen.observe(this.canvas);
     const onVisible = () => !document.hidden && this.wake();
@@ -265,6 +270,26 @@ export class World {
       this.wake();
     }, 620);
     this.wake();
+  }
+
+  /** A drink: the head tips back for a sip, and a wave of water runs up through the slices, like a glass filling. */
+  sip(): void {
+    if (this.still) return;
+    if (!this.seen) {
+      this.sipWaiting = performance.now() / 1000 + 60; // on a phone the drinks card is far below the figure
+      return;
+    }
+    this.sipAt = performance.now() / 1000;
+    this.buzz(8);
+    this.wake();
+  }
+
+  /** How wet a height of the body is during a sip (0 = dry): a band of water that rises from the feet to the head. */
+  private wetness(y: number, t: number): number {
+    const since = t - this.sipAt;
+    if (since < 0 || since > 1.7) return 0;
+    const front = (since - 0.2) * 1.05; // figure heights per second
+    return Math.exp(-(((y - front) / 0.11) ** 2)) * (1 - smooth(clamp((since - 1.25) / 0.45, 0, 1)));
   }
 
   setFocus(focus: Focus | null): void {
@@ -423,7 +448,8 @@ export class World {
     const dizzy = Math.min(1, fig.dizzy);
     const turned = wrapAngle(fig.turnAt(0.93));
     fig.head.wantYaw = clamp(x * 0.75 - turned, -0.95, 0.95);
-    fig.head.wantPitch = clamp(y * 0.42, -0.35, 0.42);
+    const sip = t - this.sipAt < 0.95 ? Math.sin(Math.PI * clamp((t - this.sipAt) / 0.95, 0, 1)) : 0; // tips back and comes forward again
+    fig.head.wantPitch = clamp(y * 0.42, -0.35, 0.42) - sip * 0.42;
     fig.head.wantRoll = -x * 0.06 + (fig.asleep ? 0.2 : 0) + (dizzy && Math.abs(fig.spin) < 9 ? Math.sin(t * 7) * 0.3 * dizzy : 0);
     fig.eye = dizzy ? [Math.cos(t * 9), Math.sin(t * 9)] : [ease(fig.eye[0], x, 12, dt), ease(fig.eye[1], -y, 12, dt)];
     fig.sway.want = this.still ? 0 : Math.sin(t * 0.5) * 0.008 + touch.lean + dizzy * Math.sin(t * 5.2) * 0.03;
@@ -487,6 +513,7 @@ export class World {
     colours.plaster = toLinear(dark ? "#557f70" : mixHex("#ffffff", groundHex, 0.16));
     colours.plinth = toLinear(dark ? "#183b30" : mixHex(groundHex, "#ffffff", 0.5));
     colours.sun = toLinear(dark ? "#e8e6d2" : "#ff9a2e");
+    colours.water = toLinear(dark ? "#57b4ea" : "#2388c9"); // --water of tokens.css
     colours.kinds = (dark ? KIND_DARK : KIND_LIGHT).map(toLinear);
   }
 
@@ -544,11 +571,15 @@ export class World {
     const mesh: Shape = kinds ? "small" : "disc";
     const put = (shape: Shape, p: Vec3, q: Quat, size: Vec3, col: Vec3, glow: number, edge = 0) =>
       this.painter!.put(shape, [at[0] + p[0] * k, at[1] + p[1] * k, at[2] + p[2] * k], q, [size[0] * k, size[1] * k, size[2] * k], col, glow, LOOK.slice, edge);
+    const now = performance.now() / 1000;
     for (let n = 0; n < SLICES; n++) {
       const i = FILL[n];
       const [o, s] = [f.parts[i], SLOTS[i]];
       const full = kinds ? n < kinds.length : slices.cover[n];
-      if (!full) put(mesh, o.p, o.q, [s.rx * (1 + o.bulge), HALF * f.tall, s.rz * (1 + o.bulge)], colours.plaster, o.glow * 0.8 + o.want * 0.2);
+      const wet = kinds ? 0 : this.wetness(o.p[1] / f.tall, now);
+      // a sip: rings of water rise up the body, like a glass filling
+      if (wet > 0.25) put("thin", o.p, o.q, [s.rx * (1.1 + o.bulge + wet * 0.06), 0.14, s.rz * (1.1 + o.bulge + wet * 0.06)], colours.water, 0.35 * wet);
+      if (!full) put(mesh, o.p, o.q, [s.rx * (1 + o.bulge), HALF * f.tall, s.rz * (1 + o.bulge)], wet ? mix3(colours.plaster, colours.water, wet * 0.45) : colours.plaster, o.glow * 0.8 + o.want * 0.2 + wet * 0.15);
       else if (kinds) {
         const c = colours.kinds[kinds[n]] ?? colours.kinds[4];
         const w = 1.015 + o.bulge;
@@ -573,8 +604,10 @@ export class World {
       const o = spot.part >= 0 ? f.parts[spot.part] : null;
       const w = 1.015 + (o ? o.bulge : 0);
       const lifted = this.inFocus(s);
-      const glow = (o ? o.glow + o.want * 0.22 : 0) + (lifted ? 0.22 : 0.04);
-      put("disc", spot.p, spot.q, [spot.rx * w, HALF * 1.03, spot.rz * w], focus && !lifted ? mix3(colour, colours.plaster, 0.62) : colour, glow, 1);
+      const wet = this.wetness(spot.p[1] / f.tall, performance.now() / 1000);
+      const glow = (o ? o.glow + o.want * 0.22 : 0) + (lifted ? 0.22 : 0.04) + wet * 0.2; // brighter as the water passes
+      const base = focus && !lifted ? mix3(colour, colours.plaster, 0.62) : colour;
+      put("disc", spot.p, spot.q, [spot.rx * w, HALF * 1.03, spot.rz * w], base, glow, 1);
     }
     for (const s of slices.leaving) put("disc", s.p, s.q, [0.045 * s.grow, HALF * s.grow, 0.045 * s.grow], colours.kinds[s.kind], 0.1, 1);
   }

@@ -17,6 +17,7 @@ import type { Targets } from "../lib/targets";
 import type { LogEntry, Meal, NutrientTotals, SupplementLog } from "../lib/types";
 import { isQuick } from "../lib/quick";
 import { text } from "../lib/text";
+import { waterFromFood } from "../lib/water";
 import { useAppData } from "../state/AppData";
 import { CopyIcon, PlusIcon, TrashIcon } from "../components/Icons";
 import { NutrientMeters, type MeterMacro } from "../components/Meters";
@@ -49,12 +50,12 @@ const EMPTY: LogEntry[] = [];
 const NO_SUPPLEMENT_LOGS: SupplementLog[] = [];
 
 export function Today({ day, onDayChange }: { day: string; onDayChange: (d: string) => void }) {
-  const { targets, microTargets, profile, showToast } = useAppData();
+  const { targets, microTargets, profile, showToast, catalog } = useAppData();
   const { world, clock } = useStage();
   // The day comes back together with its entries, so we know which day they belong to while switching
   const loaded = useLiveQuery(async () => ({ day, entries: await entriesForDay(day) }), [day]);
   const entries = loaded?.entries ?? EMPTY;
-  const water = useLiveQuery(() => waterForDay(day), [day], 0);
+  const water = useLiveQuery(() => waterForDay(day), [day]); // undefined while it loads
   const anythingLogged = useLiveQuery(
     async () => (await db.entries.count()) + (await db.water.count()) + (await db.supplementLogs.count()) > 0,
     [],
@@ -83,6 +84,18 @@ export function Today({ day, onDayChange }: { day: string; onDayChange: (d: stri
   const shown = useMemo(() => (scrub === null ? entries : entries.filter((e) => eatenHour(e.meal, home) <= scrub + 0.001)), [entries, scrub, home]);
   const totals = useMemo(() => sumNutrients(entries.map((e) => e.nutrients)), [entries]);
   const shownTotals = useMemo(() => (shown === entries ? totals : sumNutrients(shown.map((e) => e.nutrients))), [shown, entries, totals]);
+  const fromFood = useMemo(() => waterFromFood(entries, catalog.foodsById), [entries, catalog]);
+
+  // A drink was added on this day (a tap, or juice or milk logged as food): the figure takes a sip
+  const drunk = useRef<{ day: string; ml: number } | null>(null);
+  useEffect(() => {
+    if (water === undefined || loaded?.day !== day) return; // still loading: not a new drink
+    const ml = water + fromFood;
+    const before = drunk.current;
+    drunk.current = { day, ml };
+    if (before && before.day === day && ml > before.ml) world?.sip();
+  }, [day, loaded, water, fromFood, world]);
+
   const left = useMemo(
     () => ({
       kcal: (targets?.kcal ?? 0) - totals.kcal,
@@ -165,7 +178,7 @@ export function Today({ day, onDayChange }: { day: string; onDayChange: (d: stri
 
       {isToday && profile?.planChosen !== false && <IdeasCard day={day} meal={mealForTime()} left={left} />}
 
-      <WaterCard day={day} ml={water} />
+      <WaterCard day={day} tapped={water ?? 0} fromFood={fromFood} />
 
       <div className="spread">
         <h2 className="h2">Meals</h2>
@@ -244,7 +257,7 @@ export function Today({ day, onDayChange }: { day: string; onDayChange: (d: stri
         <ClearSheet
           day={day}
           entries={entries}
-          waterMl={water}
+          waterMl={water ?? 0}
           supplementCount={supplementLogs.length}
           beforeClear={sweep}
           onClose={() => setClearing(false)}
