@@ -35,6 +35,7 @@ import { searchItems } from "../lib/search";
 import { text } from "../lib/text";
 import type { Food, LogEntry, Meal } from "../lib/types";
 import { useAppData } from "../state/AppData";
+import { AddAsMine } from "../components/AddAsMine";
 import { DietFilterBar, HiddenByFilter, useDietFilter } from "../components/DietFilterBar";
 import { FavouriteButton } from "../components/FavouriteButton";
 import { ChevronLeft, PlusIcon, SearchIcon, TrashIcon } from "../components/Icons";
@@ -332,11 +333,12 @@ export function AddFoodSheet({ day, initialMeal, onClose, preselectId }: AddFood
         emptyText={filter === "mine" ? "You have not created any foods or dishes yet." : "Nothing found."}
       />
       <HiddenByFilter count={found.length - shown.length} />
+      {query.trim() && found.length === 0 && <AddAsMine name={query.trim()} onAdd={() => setCreating(true)} />}
       <div className="card flat stack-sm">
         <p className="small">Not in the list?</p>
         <div className="grid-2">
           <button type="button" className="btn btn-sm" onClick={() => setCreating(true)}>
-            Create a food
+            {query.trim() ? `Add "${query.trim()}"` : "Create a food"}
           </button>
           <button type="button" className="btn btn-sm" onClick={() => setQuick(true)}>
             Quick add

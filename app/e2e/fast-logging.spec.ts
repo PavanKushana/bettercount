@@ -94,6 +94,29 @@ test("quick add is a guess and says so", async ({ page }) => {
   await expect(dinner.locator(".entry-row")).toContainText("850 kcal");
 });
 
+test("a search that finds nothing offers to add it as my food, and then it is under Mine", async ({ page }) => {
+  await setUp(page);
+  const sheet = page.getByRole("dialog");
+  await page.getByRole("button", { name: "Add to lunch" }).click();
+  await page.getByPlaceholder(/Search: apple/).fill("Grandma's plum cake");
+  await sheet.getByRole("button", { name: `Add "Grandma's plum cake" as my food` }).click();
+  await expect(sheet.getByLabel("Name", { exact: true })).toHaveValue("Grandma's plum cake");
+  const label = { Energy: "300", Fat: "12", "of which saturates": "5", Carbohydrate: "42", "of which sugars": "25", Protein: "5", Salt: "0,2" };
+  for (const [name, value] of Object.entries(label)) await sheet.getByLabel(name, { exact: true }).fill(value);
+  await sheet.getByRole("button", { name: "Save food" }).click();
+  await sheet.getByRole("button", { name: "Add to lunch" }).click();
+  await expect(page.getByRole("region", { name: "Lunch" }).locator(".entry-row")).toContainText("Grandma's plum cake");
+
+  // on the Foods tab it is under Mine, and a search that finds nothing offers the same way out
+  await page.getByRole("button", { name: "Foods", exact: true }).click();
+  await page.getByRole("radio", { name: "Mine" }).click();
+  await expect(page.locator(".screen.foods .title", { hasText: "Grandma's plum cake" })).toBeVisible();
+  await page.getByRole("radio", { name: "All foods" }).click();
+  await page.getByPlaceholder("Search", { exact: true }).fill("lemon drizzle tart");
+  await page.getByRole("button", { name: 'Add "lemon drizzle tart" as my food' }).click();
+  await expect(sheet.getByLabel("Name", { exact: true })).toHaveValue("lemon drizzle tart");
+});
+
 test("my meals: save a combination, log it with one tap, delete it", async ({ page }) => {
   await setUp(page);
   const sheet = page.getByRole("dialog");

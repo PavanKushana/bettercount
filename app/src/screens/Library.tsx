@@ -17,6 +17,7 @@ import { searchItems } from "../lib/search";
 import { text } from "../lib/text";
 import type { Food, Nutrients, Recipe } from "../lib/types";
 import { useAppData } from "../state/AppData";
+import { AddAsMine } from "../components/AddAsMine";
 import { DietFilterBar, HiddenByFilter, useDietFilter } from "../components/DietFilterBar";
 import { FavouriteButton } from "../components/FavouriteButton";
 import { PlusIcon, SearchIcon } from "../components/Icons";
@@ -30,7 +31,8 @@ import { NutsScreen } from "./NutsScreen";
 import { RecipeForm } from "./RecipeForm";
 
 type Tab = "foods" | "mine";
-type Editor = { type: "food"; food?: Food } | { type: "recipe"; recipe?: Recipe; copyOf?: boolean };
+/** What the editor sheet shows. `name` = a new food that starts with this name (from a search that found nothing). */
+type Editor = { type: "food"; food?: Food; name?: string } | { type: "recipe"; recipe?: Recipe; copyOf?: boolean };
 
 export function Library() {
   const { catalog, showToast } = useAppData();
@@ -158,6 +160,9 @@ export function Library() {
               </div>
             ))}
           {tab === "foods" && <HiddenByFilter count={foundFoods.length - foods.length} />}
+          {tab === "foods" && query.trim() && foundFoods.length === 0 && (
+            <AddAsMine name={query.trim()} onAdd={() => setEditor({ type: "food", name: query.trim() })} />
+          )}
 
           {tab === "mine" && (
             <>
@@ -221,9 +226,16 @@ export function Library() {
         <Sheet title={editor.food ? "Edit food" : "New food"} onClose={() => setEditor(null)} tall>
           <FoodForm
             initial={editor.food}
+            initialName={editor.name}
             onSaved={(f) => {
+              const fromSearch = editor.name !== undefined;
               setEditor(null);
-              showToast(`Saved ${f.name}`);
+              if (fromSearch) {
+                // the search that found nothing: show the new food where it now lives
+                setQuery("");
+                setTab("mine");
+              }
+              showToast(fromSearch ? `Saved ${f.name}. It is under Mine.` : `Saved ${f.name}`);
             }}
           />
         </Sheet>
