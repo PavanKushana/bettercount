@@ -553,3 +553,110 @@ button.plate.quick-food {
 .water-sizes .chip b {
   font-size: 15px;
 }
+
+/* ---------- the date on Today opens the month calendar ---------- */
+.day-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 2px 9px;
+  border: none;
+  border-radius: 9px;
+  background: var(--card-2);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.calendar {
+  display: grid;
+  gap: 4px;
+}
+.calendar-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.calendar-weekday {
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--muted);
+}
+.calendar-day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 52px;
+  margin: 0 auto;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.calendar-day svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg); /* the ring starts at the top, like a clock */
+}
+.calendar-day span {
+  position: relative;
+}
+.calendar-track,
+.calendar-plan,
+.calendar-fill {
+  fill: none;
+  stroke-width: 3;
+}
+.calendar-track {
+  stroke: var(--line);
+}
+.calendar-plan {
+  stroke: var(--ink-2);
+  stroke-dasharray: 3 3;
+}
+.calendar-fill {
+  stroke: var(--ink);
+  stroke-linecap: round;
+}
+.calendar-day.over .calendar-fill {
+  stroke: var(--sun);
+}
+.calendar-day.today span {
+  font-weight: 800;
+  text-decoration: underline 2px;
+  text-underline-offset: 3px;
+}
+.calendar-day.open {
+  background: var(--ink);
+  color: var(--page);
+}
+.calendar-day.open .calendar-track {
+  stroke: transparent;
+}
+.calendar-day.open .calendar-fill {
+  stroke: var(--page);
+}
+.calendar-day:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.calendar-foot {
+  align-items: center;
+}

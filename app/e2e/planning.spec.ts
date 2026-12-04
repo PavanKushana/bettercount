@@ -61,3 +61,42 @@ test("planned food today: tick it, Undo, skip it, or tick all at once", async ({
   await expect(page.locator(".planned-note")).toHaveCount(0);
   await expect(page.getByRole("region", { name: "Dinner" }).locator(".meal-kcal")).toHaveText("300 kcal");
 });
+
+/** "Thu 3 Dec" for a day `days` from today, like the app writes it. */
+function dayName(days: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+}
+
+test("the calendar: a ring for every day, a month back in two taps, and planning only four weeks ahead", async ({ page }) => {
+  await setUp(page);
+  const meal = (daysAgo: number, id: string, name: string, planned = false) => ({ daysAgo, id, meal: "lunch", kind: "food", refId: "x", name, amountLabel: "1 plate", nutrients: n, createdAt: 1, ...(planned && { planned }) });
+  await putRows(page, "entries", [meal(35, "old", "Old lunch"), meal(-3, "ahead", "Planned lunch", true)]);
+  await page.reload();
+  const sheet = page.getByRole("dialog");
+
+  // the planned day says so
+  await page.getByRole("button", { name: /^Calendar, / }).click();
+  const planned = sheet.getByRole("button", { name: new RegExp(`^${dayName(3)}, .*300 kcal planned`) });
+  if (!(await planned.isVisible())) await sheet.getByRole("button", { name: "Next month" }).click();
+  await expect(planned).toBeVisible();
+
+  // a day five weeks ago: back one or two months, and one tap opens it
+  const old = sheet.getByRole("button", { name: new RegExp(`^${dayName(-35)}, 300 kcal, 13% of the target`) });
+  for (let i = 0; i < 3 && !(await old.isVisible()); i++) await sheet.getByRole("button", { name: "Previous month" }).click();
+  await old.click();
+  await expect(sheet).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Lunch" }).getByText("Old lunch")).toBeVisible();
+
+  // not further than four weeks ahead
+  await page.getByRole("button", { name: /^Calendar, / }).click();
+  await sheet.getByRole("button", { name: "Today", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Today" })).toBeVisible();
+  await page.getByRole("button", { name: /^Calendar, / }).click();
+  for (let i = 0; i < 3 && (await sheet.getByRole("button", { name: "Next month" }).isEnabled()); i++) await sheet.getByRole("button", { name: "Next month" }).click();
+  await expect(sheet.getByRole("button", { name: "Next month" })).toBeDisabled();
+  const tooFar = sheet.getByRole("button", { name: new RegExp(`^${dayName(29)}`) });
+  if (await tooFar.count()) await expect(tooFar).toBeDisabled();
+  await expect(sheet.getByRole("button", { name: new RegExp(`^${dayName(28)}`) })).toBeEnabled();
+});

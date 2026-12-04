@@ -158,6 +158,12 @@ export const CopyIcon = (p: IconProps) => (
     <path d="M9 8.5h11.5v12H9zM5.5 15.5h-2v-12h11.5v2" />
   </Svg>
 );
+/** A calendar page: opens the month view. */
+export const CalendarIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M4 6.5h16v13.5H4zM4 10.5h16M8.5 4v4.5M15.5 4v4.5" />
+  </Svg>
+);
 export const CheckIcon = (p: IconProps) => (
   <Svg {...p}>
     <path d="M4.5 12.8l5 5L19.5 6.5" />

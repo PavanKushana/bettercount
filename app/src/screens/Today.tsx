@@ -32,6 +32,7 @@ import { ClearSheet } from "./ClearSheet";
 import { DayNumber, SliceNote } from "./DayHero";
 import { DayStage, type Birth } from "./DayStage";
 import { IdeasCard } from "./Ideas";
+import { CalendarSheet } from "./Calendar";
 import { AddFoodSheet, EntrySheet, MEALS } from "./LogSheets";
 import { MicrosCard, MicroWarnings } from "./Micros";
 import { PlanAheadSheet } from "./PlanAhead";
@@ -72,6 +73,7 @@ export function Today({ day, onDayChange }: { day: string; onDayChange: (d: stri
   const [clearing, setClearing] = useState(false);
   const [savingMeal, setSavingMeal] = useState<Meal | null>(null);
   const [planning, setPlanning] = useState(false);
+  const [calendar, setCalendar] = useState(false);
   const [by, setBy] = useState<Arrangement>("eaten");
   const [focus, setFocus] = useState<Focus | null>(null);
   const [scrub, setScrub] = useState<number | null>(null); // the hour the sun is held at
@@ -171,7 +173,7 @@ export function Today({ day, onDayChange }: { day: string; onDayChange: (d: stri
         onScrub={setScrub}
         birth={birth}
       />
-      <DayNumber day={day} title={title} shownTotals={ahead ? plannedTotals : shownTotals} plannedKcal={plannedTotals.kcal} ahead={ahead} targets={targets} scrub={scrub} />
+      <DayNumber day={day} title={title} shownTotals={ahead ? plannedTotals : shownTotals} plannedKcal={plannedTotals.kcal} ahead={ahead} targets={targets} scrub={scrub} onCalendar={() => setCalendar(true)} />
       <QuickRow day={day} meal={isToday ? mealForTime() : "lunch"} left={left} birth={birth} />
       <NutrientMeters
         macros={dayMacros(ahead ? plannedTotals : shownTotals, targets)}
@@ -315,6 +317,7 @@ export function Today({ day, onDayChange }: { day: string; onDayChange: (d: stri
       {adding && <AddFoodSheet day={day} initialMeal={adding} onClose={() => setAdding(null)} />}
       {editing && <EntrySheet entry={editing} onClose={() => setEditing(null)} />}
       {planning && <PlanAheadSheet day={day} food={[...entries, ...planned]} onClose={() => setPlanning(false)} />}
+      {calendar && <CalendarSheet day={day} onPick={onDayChange} onClose={() => setCalendar(false)} />}
       {savingMeal && (
         <SaveMealSheet
           entries={entries.filter((e) => e.meal === savingMeal)}

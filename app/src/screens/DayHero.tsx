@@ -1,6 +1,7 @@
 /**
  * DayHero.tsx - the top of Today, under the stage: the day, the calories as a big cut number, and what the touched
  * slice belongs to. The switch arranges the slices as they were eaten, or by nutrient.
+ * The date opens the month calendar.
  */
 import { formatDay } from "../lib/dates";
 import { fmtInt } from "../lib/format";
@@ -8,6 +9,7 @@ import type { Targets } from "../lib/targets";
 import { text } from "../lib/text";
 import type { LogEntry, NutrientTotals } from "../lib/types";
 import { CutNumber } from "../components/CutText";
+import { CalendarIcon } from "../components/Icons";
 import { Segmented } from "../components/ui";
 import { clockText } from "../figure/light";
 import { daySlices, type Arrangement } from "../figure/mix";
@@ -23,10 +25,11 @@ interface Props {
   ahead: boolean; // a day still to come
   targets: Targets;
   scrub: number | null; // the hour the sun is held at
+  onCalendar: () => void;
 }
 
 /** The day, the number, and what is left. A day still to come shows what is planned. */
-export function DayNumber({ day, title, shownTotals, plannedKcal, ahead, targets, scrub }: Omit<Props, "shown">) {
+export function DayNumber({ day, title, shownTotals, plannedKcal, ahead, targets, scrub, onCalendar }: Omit<Props, "shown">) {
   const left = Math.round(targets.kcal - shownTotals.kcal);
   const over = left < 0;
   const date = formatDay(day);
@@ -36,7 +39,10 @@ export function DayNumber({ day, title, shownTotals, plannedKcal, ahead, targets
       <div>
         <div className="day-title">
           <h1 className="h2">{title}</h1>
-          {title !== date && <span className="small muted">{date}</span>}
+          <button type="button" className="day-date" aria-label={`Calendar, ${date}`} onClick={onCalendar}>
+            <span>{title !== date ? date : "Calendar"}</span>
+            <CalendarIcon size={17} />
+          </button>
         </div>
         <CutNumber className="day-number" value={shownTotals.kcal} format={fmtInt} />
         <p className="day-word">kcal {word}</p>
