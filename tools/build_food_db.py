@@ -239,6 +239,9 @@ FOODS = [
     (169761, "Wheat flour, white", GRAIN, ["maida", "flour", "weizenmehl"], [("1 tbsp (8 g)", 8)]),
     (175031, "Bread roll", GRAIN, ["roll", "brotchen", "semmel"], [("1 roll (57 g)", 57)]),
     (171845, "Naan", GRAIN, ["naan"], [("1 naan (90 g)", 90)]),
+    # roti for "Plan my day" (dal with roti); sizes from the USDA portion table (one piece)
+    (174075, "Roti / chapati, whole wheat", GRAIN, ["roti", "chapati", "chapathi", "phulka", "fulka", "rotli", "atta roti"], [("1 roti (43 g)", 43)]),
+    (171844, "Roti / chapati, plain (white flour)", GRAIN, ["roti", "chapati", "maida roti", "plain roti"], [("1 roti (68 g)", 68)]),
     (173801, "Chickpeas, canned, drained", BEAN, ["canned chickpeas", "kichererbsen dose"], [BOWL]),
     (175243, "Kidney beans, canned, drained", BEAN, ["canned kidney beans", "kidneybohnen dose"], [BOWL]),
     (167762, "Strawberries", FRUIT, ["strawberry", "erdbeeren"], [BOWL]),
@@ -321,6 +324,7 @@ FOOD_DIET = {
     167575: "vegetarian",  # Ice cream, vanilla
     175031: "vegetarian",  # Bread roll
     171845: "vegetarian",  # Naan
+    174075: "vegetarian", 171844: "vegetarian",  # roti from a shop can have milk or ghee in it (home-made roti is vegan)
     171009: "egg",  # Mayonnaise
     167587: "vegetarian",  # Milk chocolate
     168000: "vegetarian",  # Chocolate hazelnut spread

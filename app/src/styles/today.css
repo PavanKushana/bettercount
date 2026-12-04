@@ -715,3 +715,6 @@ button.plate.quick-food {
   font-weight: 620;
   color: var(--ink-2);
 }
+.day-plan-meal .meal-type {
+  display: block;
+}

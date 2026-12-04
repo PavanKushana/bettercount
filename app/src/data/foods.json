@@ -6460,6 +6460,84 @@
   ]
  },
  {
+  "id": "usda-174075",
+  "name": "Roti / chapati, whole wheat",
+  "category": "grains",
+  "diet": "vegetarian",
+  "aliases": [
+   "roti",
+   "chapati",
+   "chapathi",
+   "phulka",
+   "fulka",
+   "rotli",
+   "atta roti"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 174075,
+   "description": "Bread, chapati or roti, whole wheat, commercially prepared, frozen"
+  },
+  "per100g": {
+   "kcal": 299,
+   "protein": 7.8,
+   "carbs": 36.4,
+   "fat": 9.2,
+   "fiber": 9.7,
+   "sugar": 2.9,
+   "satFat": 3.3,
+   "salt": 0.74,
+   "iron": 2.2,
+   "calcium": 36,
+   "b12": 0.0,
+   "vitD": 0.0
+  },
+  "portions": [
+   [
+    "1 roti (43 g)",
+    43
+   ]
+  ]
+ },
+ {
+  "id": "usda-171844",
+  "name": "Roti / chapati, plain (white flour)",
+  "category": "grains",
+  "diet": "vegetarian",
+  "aliases": [
+   "roti",
+   "chapati",
+   "maida roti",
+   "plain roti"
+  ],
+  "source": {
+   "type": "usda",
+   "fdcId": 171844,
+   "description": "Bread, chapati or roti, plain, commercially prepared"
+  },
+  "per100g": {
+   "kcal": 297,
+   "protein": 11.2,
+   "carbs": 41.5,
+   "fat": 7.5,
+   "fiber": 4.9,
+   "sugar": 2.7,
+   "satFat": 2.0,
+   "salt": 1.02,
+   "iron": 3.01,
+   "calcium": 93,
+   "b12": null,
+   "vitD": null
+  },
+  "portions": [
+   [
+    "1 roti (68 g)",
+    68
+   ]
+  ],
+  "raw": true
+ },
+ {
   "id": "usda-173801",
   "name": "Chickpeas, canned, drained",
   "category": "beans",

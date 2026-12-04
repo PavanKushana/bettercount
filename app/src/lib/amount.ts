@@ -33,7 +33,7 @@ export function servingStep(servingLabel: string): number {
 }
 
 /** Words in a portion label that mean a whole piece (English and German): eggs and slices go up by 1, cups by 0.5. */
-const PIECE_WORDS = /\b(egg|slice|piece|cookie|biscuit|croissant|date|clove|roll|small|medium|large|ei|eier|scheiben?|stück|brötchen|zehe)\b/i;
+const PIECE_WORDS = /\b(egg|slice|piece|cookie|biscuit|croissant|date|clove|roll|small|medium|large|roti|chapati|naan|bagel|wrap|pita|pretzel|stick|nut|drumstick|thigh|wing|fillet|steak|sausage|patty|ei|eier|scheiben?|stück|brötchen|zehe)\b/i;
 
 /** How much the + and - buttons change a portion of a food. */
 export function portionStep(label: string): number {

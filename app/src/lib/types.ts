@@ -166,8 +166,12 @@ export interface Profile {
   hipCm?: number;
   measuredBurn?: { kcal: number; date: string }; // from the weekly check-in
   dislikes?: string[]; // "foods I don't eat": category and food ids, left out of the food ideas
-  likes?: string[]; // food ids for "Plan my day": only these are used (empty or missing = any food)
+  likes?: string[]; // "Plan my day": food ids and whole groups ("fruits"); only these are used (empty or missing = any food)
   mealsPerDay?: number; // for "Plan my day": 2 to 5 (missing = not asked yet)
+  morningDrink?: "coffee" | "tea" | "none"; // for "Plan my day": the drink with breakfast
+  drinkMilk?: boolean; // with milk
+  warmMeal?: "lunch" | "dinner" | "both"; // where the warm meal is
+  breakfastTypes?: string[]; // the breakfast types it may use (missing = all)
   acceptedNoticeAt: number;
   updatedAt: number;
 }

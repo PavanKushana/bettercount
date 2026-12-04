@@ -84,8 +84,8 @@ describe("food ideas", () => {
 });
 
 describe("the food list", () => {
-  it("212 foods, every one with 1 to 4 sizes", () => {
-    expect(BUILTIN_FOODS).toHaveLength(212);
+  it("214 foods, every one with 1 to 4 sizes", () => {
+    expect(BUILTIN_FOODS).toHaveLength(214);
     for (const f of BUILTIN_FOODS) {
       expect(f.portions.length, f.name).toBeGreaterThan(0);
       expect(f.portions.length, f.name).toBeLessThanOrEqual(4);

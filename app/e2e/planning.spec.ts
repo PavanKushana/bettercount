@@ -131,3 +131,37 @@ test("plan my day: the wishes first, then a whole day that fits, added as planne
   await expect(sheet.getByRole("heading", { name: "The rest of the day" })).toBeVisible();
   await expect(sheet.getByText(/nearly full already/).or(sheet.getByRole("region", { name: "Snack" }))).toBeVisible();
 });
+
+test("plan my day: real meals, a morning drink, a warm lunch with a cold dinner, and whole groups as foods I like", async ({ page }) => {
+  await setUp(page);
+  const sheet = page.getByRole("dialog");
+  await page.getByRole("region", { name: "What can I eat?" }).getByRole("button", { name: "Plan my day" }).click();
+
+  // the wishes: porridge only, coffee with milk (the default), the warm meal at lunch
+  for (const name of ["Bread breakfast", "Overnight oats", "Yogurt bowl", "Eggs"]) await sheet.getByRole("group", { name: "Breakfast" }).getByRole("button", { name }).click();
+  await expect(sheet.getByRole("group", { name: "Breakfast" }).getByRole("button", { name: "Porridge" })).toBeDisabled(); // one stays on
+  await sheet.getByRole("radio", { name: "At lunch" }).click();
+  // foods I like: whole groups and single foods
+  const groups = sheet.getByRole("group", { name: "Groups I like" });
+  await groups.getByRole("button", { name: "Fruits" }).click();
+  await groups.getByRole("button", { name: "Vegetables" }).click();
+  for (const [query, name] of [["oats", "Oats, rolled, dry"], ["milk low", "Milk, low fat (1%)"], ["chicken roasted", "Chicken breast, roasted"], ["rice white cooked", "Rice, white, cooked"], ["bread whole", "Bread, whole wheat"], ["gouda", "Gouda"]]) {
+    await sheet.getByPlaceholder(/Find a food/).fill(query);
+    await sheet.getByRole("button", { name, exact: true }).click();
+  }
+  await sheet.getByRole("button", { name: "Make my plan" }).click();
+
+  const breakfast = sheet.getByRole("region", { name: "Breakfast" });
+  await expect(breakfast.locator(".meal-type")).toHaveText("Porridge");
+  await expect(breakfast.getByText("Coffee, black")).toBeVisible();
+  await expect(breakfast.getByText(/morning drink/).first()).toBeVisible();
+  await expect(sheet.getByRole("region", { name: "Lunch" }).locator(".meal-type")).toHaveText(/Warm plate|Dal with rice or roti/);
+  await expect(sheet.getByRole("region", { name: "Dinner" }).locator(".meal-type")).toHaveText(/Bread dinner|Salad bowl/);
+  // only the liked foods (and the coffee): no tuna, tofu or lentils
+  await expect(sheet.locator(".day-plan").getByText(/Tuna|Tofu|Lentils|Salmon/)).toHaveCount(0);
+
+  // the wishes are kept for next time
+  await sheet.getByRole("button", { name: "Change my choices" }).click();
+  await expect(sheet.getByRole("radio", { name: "At lunch" })).toHaveAttribute("aria-checked", "true");
+  await expect(groups.getByRole("button", { name: "Fruits" })).toHaveAttribute("aria-pressed", "true");
+});
