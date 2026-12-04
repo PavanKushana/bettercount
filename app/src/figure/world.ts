@@ -8,7 +8,7 @@ import { Figure } from "./figure";
 import { DAY_FROM, dayPart, groundAt, mixHex, NIGHT } from "./light";
 import { add, clamp, ease, len, lerp, mat4Look, mat4Mul, mat4Ortho, mix3, mul, NO_TURN, norm, quatAxis, quatMul, quatTurn, quatY, smooth, sub, wrapAngle, type Quat, type Vec3 } from "./maths";
 import { createPainter, LOOK, toLinear, type Light, type Painter, type Shape } from "./painter";
-import { EYE_SLOT, FILL, FILL_OF, HALF, handPlace, SHOULDER, SIDES, SLICES, SLOTS, WAIST_SLOT, type Side } from "./skeleton";
+import { EYE_SLOT, FILL, FILL_OF, HALF, handPlace, SHOULDER, SIDES, SLICES, SLOTS, THUMB_SLOTS, WAIST_SLOT, type Side } from "./skeleton";
 import { Slices } from "./slices";
 import { attachTouch, type Touch } from "./touch";
 
@@ -25,11 +25,18 @@ export interface Handlers {
   frame?(dt: number): void;
 }
 
+/**
+ * How the face looks. Gentle moods only: hungry (not sad) when something is low, sleepy (not sick) when it is too much.
+ * A short line of text on the screen says the same in words.
+ */
+export type FaceMood = "plain" | "funny" | "hungry" | "happy" | "sleepy" | "calm";
+
 /** One day of the week as a figure. */
 export interface WeekDay {
   kinds: number[];
   left: number; // the arms: 0 hanging, 1 = goal reached
   right: number;
+  face?: FaceMood;
 }
 
 /** What is lifted out of the crowd: one food or one nutrient. */
@@ -80,6 +87,10 @@ export class World {
   tape = false;
   /** Height of the scan ring, or null. */
   scanAt: number | null = null;
+  /** How the figure feels, for its face. Today sets it from the day; playing with it makes it funny for a moment. */
+  face: FaceMood = "plain";
+  /** The bathroom scale under the feet (the question about your weight): the kg it shows, or null = no scale. */
+  scaleKg: number | null = null;
   carousel = 0;
   carouselSpeed = 0;
   picked = LAST;
@@ -95,6 +106,9 @@ export class World {
   private waveAt = -99;
   private sipAt = -99; // when the last drink came, in seconds of performance.now()
   private sipWaiting = 0; // a drink while the stage was scrolled away: the sip comes when it is seen again (until this time)
+  private playedAt = -99; // the last tap, spin, pull or jump, in seconds
+  private funnyFrom = -99; // when the funny face began (it winks once at the start)
+  private scaleOn = 0; // the scale grows out of the plinth: 0 = not there, 1 = there
   private sceneTime = 0;
   private nextMove = 0;
   private raf = 0;
@@ -195,6 +209,8 @@ export class World {
     this.scanAt = null;
     this.gaze = null;
     this.mood = "none";
+    this.face = "plain";
+    this.scaleKg = null;
     this.tape = false;
     this.setFocus(null);
     this.fig.left.pull = this.fig.right.pull = null;
@@ -305,6 +321,20 @@ export class World {
     this.wake();
   }
 
+  /** The shape: -1 = female, 0 = in between, 1 = male. It changes smoothly, with a little hop. Never by weight. */
+  setBuild(build: number): void {
+    if (build === this.fig.buildGoal) return;
+    for (const f of [this.fig, ...this.week]) f.buildGoal = build;
+    if (this.still) for (const f of [this.fig, ...this.week]) f.settle();
+    else if (this.scene !== "none" && this.scene !== "week") this.fig.jump(0.42);
+    this.wake();
+  }
+
+  /** Somebody plays with the figure (a tap, a spin, a pull, a jump): it looks funny for a moment. */
+  played(): void {
+    this.playedAt = performance.now() / 1000;
+  }
+
   /** The plinth gives way for a moment, like a bathroom scale. */
   bump(force: number): void {
     if (this.still) return;
@@ -392,10 +422,12 @@ export class World {
     const over = this.hover >= 0 ? fig.parts[this.hover].p : null;
     for (let i = 0; i < SLOTS.length; i++) {
       const o = fig.parts[i];
-      let want = over ? Math.min(1, 0.027 / SLOTS[i].rx) * Math.exp(-((len(sub(o.p, over)) / 0.05) ** 2)) : 0;
+      let want = over ? Math.min(1, 0.027 / fig.shape.rx[i]) * Math.exp(-((len(sub(o.p, over)) / 0.05) ** 2)) : 0;
       if (this.focus && this.slices.cover[FILL_OF[i]] && this.focusPlaces.has(FILL_OF[i])) want = Math.max(want, 0.12);
       o.want = want;
     }
+    // the scale grows out of the plinth
+    this.scaleOn = this.still ? (this.scaleKg === null ? 0 : 1) : ease(this.scaleOn, this.scaleKg === null ? 0 : 1, 7, dt);
     if (this.mood === "move" && !this.still && t > this.nextMove) {
       this.nextMove = t + 1.25;
       fig.jump(0.62);
@@ -543,15 +575,44 @@ export class World {
     const painter = this.painter!;
     const y = this.plinth.y;
     painter.put("disc", [0, -0.024 + y, 0], quatY(fig.yaw), [0.25, 0.021, 0.25], colours.plinth, 0, LOOK.plinth);
-    this.paintFigure(fig, [0, y, 0], 1, null, 0);
+    const lift = this.paintScale(y);
+    this.paintFigure(fig, [0, y + lift, 0], 1, null, 0);
     if (this.scene === "today") for (const side of SIDES) this.paintHoop(side);
     if (this.tape) {
-      const s = SLOTS[WAIST_SLOT];
       const o = fig.parts[WAIST_SLOT];
       const wide = 1.16 + o.bulge;
-      painter.put("thin", o.p, o.q, [s.rx * wide, 0.11, s.rz * wide], colours.sun, 0.5);
+      painter.put("thin", o.p, o.q, [fig.shape.rx[WAIST_SLOT] * wide, 0.11, fig.shape.rz[WAIST_SLOT] * wide], colours.sun, 0.5);
     }
     if (this.scanAt !== null) painter.put("thin", [0, this.scanAt * fig.tall, 0], NO_TURN, [0.21, 0.16, 0.19], colours.sun, 0.9);
+  }
+
+  /** Half the height of the bathroom scale. */
+  private static SCALE_H = 0.024;
+
+  /**
+   * The bathroom scale for the question about your weight: a flat box on the plinth with a darker mat on top. The weight
+   * is shown on its front (the screen puts the number there, see scaleFront). It dips and springs with the plinth when
+   * the weight changes. Returns how high the feet stand.
+   */
+  private paintScale(y: number): number {
+    const on = this.scaleOn;
+    if (on < 0.01) return 0;
+    const { colours } = this;
+    const painter = this.painter!;
+    const turn = quatY(this.fig.yaw);
+    const h = World.SCALE_H;
+    const top = -0.003 + y + 2 * h * on;
+    painter.put("disc", [0, top - h * on, 0], turn, [0.2 * on, h * on, 0.16 * on], mix3(colours.plaster, colours.plinth, 0.3), 0.05);
+    painter.put("disc", [0, top + 0.001, -0.012], turn, [0.165 * on, 0.002, 0.115 * on], mix3(colours.plaster, colours.eye, 0.16), 0); // the mat
+    return 2 * h * on;
+  }
+
+  /** Where the front of the bathroom scale is on the stage, in pixels (for the number on it), or null without a scale. */
+  scaleFront(): Vec3 | null {
+    if (this.scaleOn < 0.2) return null;
+    const h = World.SCALE_H * this.scaleOn;
+    const front = quatTurn(quatY(this.fig.yaw), [0, 0, 0.16 * this.scaleOn]);
+    return this.camera.project([front[0], -0.003 + this.plinth.y + h, front[2]]);
   }
 
   /** The hoop of a goal: it turns with the body, and spins when the hand has reached it. */
@@ -574,20 +635,52 @@ export class World {
     const now = performance.now() / 1000;
     for (let n = 0; n < SLICES; n++) {
       const i = FILL[n];
-      const [o, s] = [f.parts[i], SLOTS[i]];
+      const o = f.parts[i];
+      const [rx, rz] = [f.shape.rx[i], f.shape.rz[i]];
       const full = kinds ? n < kinds.length : slices.cover[n];
       const wet = kinds ? 0 : this.wetness(o.p[1] / f.tall, now);
       // a sip: rings of water rise up the body, like a glass filling
-      if (wet > 0.25) put("thin", o.p, o.q, [s.rx * (1.1 + o.bulge + wet * 0.06), 0.14, s.rz * (1.1 + o.bulge + wet * 0.06)], colours.water, 0.35 * wet);
-      if (!full) put(mesh, o.p, o.q, [s.rx * (1 + o.bulge), HALF * f.tall, s.rz * (1 + o.bulge)], wet ? mix3(colours.plaster, colours.water, wet * 0.45) : colours.plaster, o.glow * 0.8 + o.want * 0.2 + wet * 0.15);
+      if (wet > 0.25) put("thin", o.p, o.q, [rx * (1.1 + o.bulge + wet * 0.06), 0.14, rz * (1.1 + o.bulge + wet * 0.06)], colours.water, 0.35 * wet);
+      if (!full) put(mesh, o.p, o.q, [rx * (1 + o.bulge), HALF * f.tall, rz * (1 + o.bulge)], wet ? mix3(colours.plaster, colours.water, wet * 0.45) : colours.plaster, o.glow * 0.8 + o.want * 0.2 + wet * 0.15);
       else if (kinds) {
         const c = colours.kinds[kinds[n]] ?? colours.kinds[4];
         const w = 1.015 + o.bulge;
-        put(mesh, o.p, o.q, [s.rx * w, HALF, s.rz * w], fade ? mix3(c, colours.plaster, fade) : c, 0.05 + o.glow, 1);
+        put(mesh, o.p, o.q, [rx * w, HALF, rz * w], fade ? mix3(c, colours.plaster, fade) : c, 0.05 + o.glow, 1);
       }
     }
     if (!kinds) this.paintSlices(f, put);
-    this.paintEyes(f, put, kinds ? kinds.length > FILL_OF[EYE_SLOT] : slices.cover[FILL_OF[EYE_SLOT]]);
+    this.paintThumbs(f, put, kinds);
+    const mood = kinds ? (this.weekDays[this.week.indexOf(f)]?.face ?? "plain") : this.moodNow(now);
+    this.paintFace(f, put, kinds ? kinds.length > FILL_OF[EYE_SLOT] : slices.cover[FILL_OF[EYE_SLOT]], mood, now);
+  }
+
+  /** The face of this moment: sleeping comes first, then playing, then what the screen says. */
+  private moodNow(t: number): FaceMood {
+    if (this.fig.asleep) return "calm";
+    if (t - this.playedAt < 2.6 || this.fig.dizzy > 0) {
+      if (t - this.funnyFrom > 3.2) this.funnyFrom = t; // a new round of playing: it winks again
+      return "funny";
+    }
+    if (this.mood === "move") return "funny";
+    if (this.mood === "sleep") return "sleepy";
+    return this.face;
+  }
+
+  /**
+   * The thumbs of the mittens: a small round piece at the front of each hand, in the colour of the slice it sits on.
+   * Pure looks: the hands are still slices of the day like all the others.
+   */
+  private paintThumbs(f: Figure, put: (shape: Shape, p: Vec3, q: Quat, size: Vec3, col: Vec3, glow: number) => void, kinds: readonly number[] | null): void {
+    const { colours, slices } = this;
+    THUMB_SLOTS.forEach((slot) => {
+      const o = f.parts[slot];
+      const n = FILL_OF[slot];
+      const item = kinds ? null : slices.cover[n] ? slices.onPlace(n) : null;
+      const colour = kinds ? (n < kinds.length ? (colours.kinds[kinds[n]] ?? colours.kinds[4]) : colours.plaster) : item && !item.planned ? colours.kinds[item.kind] : colours.plaster;
+      const turn = quatMul(o.q, quatAxis([1, 0, 0], -0.75)); // points down to the fingertips and forward
+      const place = add(o.p, quatTurn(o.q, [0, -0.006, f.shape.rz[slot] * 0.86]));
+      put("ball", add(place, quatTurn(turn, [0, -0.008, 0])), turn, [0.0075, 0.0135, 0.0072].map((v) => v * (1 + o.bulge)) as Vec3, colour, o.glow * 0.8);
+    });
   }
 
   /** The coloured slices: those on the body, those in the air, and those that leave. */
@@ -618,17 +711,60 @@ export class World {
     for (const s of slices.leaving) put("disc", s.p, s.q, [0.045 * s.grow, HALF * s.grow, 0.045 * s.grow], colours.kinds[s.kind], 0.1, 1);
   }
 
-  /** Two eyes on the widest slice of the head. They blink, and they look where the head looks. */
-  private paintEyes(f: Figure, put: (shape: Shape, p: Vec3, q: Quat, size: Vec3, col: Vec3, glow: number) => void, full: boolean): void {
+  /**
+   * The face: two eyes on the widest slice of the head (they blink and look where the head looks), eyebrows on the
+   * slice above and a mouth two slices below. Drawn bold, so a face reads even on a small phone.
+   *   plain: a soft smile        funny: a big open grin, eyebrows jumping, one wink
+   *   hungry: brows up in the middle, a small "o"       happy: closed smiling eyes, a smile
+   *   sleepy: heavy eyelids, a slow yawn                calm: closed eyes, a small smile
+   */
+  private paintFace(f: Figure, put: (shape: Shape, p: Vec3, q: Quat, size: Vec3, col: Vec3, glow: number) => void, full: boolean, mood: FaceMood, t: number): void {
     const there = 1 - clamp(f.pile * 3, 0, 1);
     if (there < 0.02) return;
-    const o = f.parts[EYE_SLOT];
-    const open = Math.max(0.12, 1 - Math.sin(f.blink * Math.PI));
     const colour = this.dark && !full ? this.colours.eyeNight : this.colours.eye;
+    const still = this.still;
+    const blink = Math.max(0.12, 1 - Math.sin(f.blink * Math.PI));
+    const wink = mood === "funny" && t - this.funnyFrom > 0.15 && t - this.funnyFrom < 0.6;
+    const yawn = mood === "sleepy" && !still ? Math.max(0, Math.sin(((t % 6) / 1.8) * Math.PI)) * ((t % 6) < 1.8 ? 1 : 0) : 0;
+    /** A ball on one slice of the head, at a place in its own frame, turned by `roll` (seen from the front). */
+    const dot = (slot: number, x: number, y: number, size: Vec3, roll = 0) => {
+      const o = f.parts[slot];
+      const z = f.shape.rz[slot] + 0.0016;
+      const q = roll ? quatMul(o.q, quatAxis([0, 0, 1], roll)) : o.q;
+      put("ball", add(o.p, quatTurn(o.q, [x, y, z])), q, [size[0] * there, size[1] * there, size[2] * there], colour, 0);
+    };
+
+    // the eyes
+    const eyeOpen = mood === "happy" || mood === "calm" ? 0.2 : mood === "sleepy" ? 0.42 * blink : blink;
+    const eyeUp = mood === "happy" ? 0.003 : 0;
+    const o = f.parts[EYE_SLOT];
     for (const side of SIDES) {
-      const place = add(o.p, quatTurn(o.q, [side * 0.0225 + f.eye[0] * 0.006, 0.006 + f.eye[1] * 0.006, 0.0685]));
-      put("ball", place, o.q, [0.0078 * there, 0.0122 * open * there, 0.0045 * there], colour, 0);
+      const open = wink && side < 0 ? 0.14 : eyeOpen;
+      put("ball", add(o.p, quatTurn(o.q, [side * 0.0225 + f.eye[0] * 0.006, 0.006 + eyeUp + f.eye[1] * 0.006, 0.0685])), o.q, [0.0078 * there, 0.0122 * open * there, 0.0045 * there], colour, 0);
     }
+
+    // the eyebrows. `tilt` lifts the outer ends (a minus lifts the inner ends: worried, or hungry here)
+    const bounce = mood === "funny" && !still ? Math.abs(Math.sin(t * 9)) * 0.003 : 0;
+    const [lift, tilt] = { plain: [0, -0.06], funny: [0.004 + bounce, 0.16], hungry: [0.002, -0.34], happy: [0.003, 0.08], sleepy: [-0.0025, -0.12], calm: [-0.001, -0.04] }[mood];
+    for (const side of SIDES) dot(EYE_SLOT + 1, side * 0.0225, 0.0012 + lift, [0.0118, 0.0033, 0.0034], side * tilt);
+
+    // the mouth: a smile is five dots on a curve; an open mouth is one dark oval
+    const mouth = EYE_SLOT - 2;
+    const smile = (half: number, curve: number) => {
+      for (let k = -2; k <= 2; k++) {
+        const x = (k / 2) * half;
+        dot(mouth, x, curve * (k / 2) ** 2 - curve * 0.4, [0.0044, 0.0033, 0.003], Math.atan(2 * curve * (k / 2) / half) * 0.9);
+      }
+    };
+    if (mood === "plain") smile(0.013, 0.003);
+    else if (mood === "happy") smile(0.017, 0.0065);
+    else if (mood === "calm") smile(0.009, 0.0018);
+    else if (mood === "funny") {
+      smile(0.019, 0.0075);
+      dot(mouth, 0, -0.0035, [0.0105, 0.0055, 0.0028]); // the open grin
+    } else if (mood === "hungry") dot(mouth, 0, -0.001, [0.0068, 0.008, 0.003]); // a small "o"
+    else if (yawn > 0.05) dot(mouth, 0, -0.002, [0.0058, 0.0035 + 0.0075 * yawn, 0.003]); // sleepy: a slow yawn
+    else smile(0.009, 0);
   }
 
   /** Where a day of the week stands on the stage: the edge of the plate in front of its feet, and how near it is (-1 to 1). */
@@ -646,7 +782,7 @@ export class World {
     let distance = reach;
     for (let i = 0; i < SLOTS.length; i++) {
       const p = this.onScreen(i);
-      const dx = Math.max(0, Math.abs(x - p[0]) - SLOTS[i].rx * this.camera.pixelsPerHeight(p[2]) * 0.9);
+      const dx = Math.max(0, Math.abs(x - p[0]) - this.fig.shape.rx[i] * this.camera.pixelsPerHeight(p[2]) * 0.9);
       const d = Math.hypot(dx, y - p[1]) + (p[2] - this.camera.dist) * 10; // what is in front wins
       if (d < distance) {
         distance = d;

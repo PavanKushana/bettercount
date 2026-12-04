@@ -8,9 +8,11 @@ import { createPortal } from "react-dom";
 import { motionAllowed } from "../lib/motion";
 import { useDark } from "../lib/theme";
 import type { Inset } from "./camera";
+import type { Sex } from "../lib/types";
 import { FigureArt } from "./FigureArt";
 import { groundAt, hourOf } from "./light";
-import { World, type Handlers, type SceneName } from "./world";
+import { buildOf } from "./skeleton";
+import { World, type FaceMood, type Handlers, type SceneName } from "./world";
 
 /** Pixels over and under the figure that other things need: [on a phone, on a big stage]. */
 const INSETS: Record<SceneName, [Inset, Inset]> = {
@@ -33,6 +35,8 @@ interface Flat {
   planned?: number; // how many of the last kinds are planned food
   left: number;
   right: number;
+  face?: FaceMood;
+  scale?: boolean; // the bathroom scale under the feet
 }
 
 interface StageValue {
@@ -52,6 +56,9 @@ interface StageValue {
   setHour: (hour: number | null) => void;
   setFlat: (flat: Flat) => void;
   frames: Set<(dt: number) => void>;
+  /** The shape of the figure: -1 female, 0 not said yet, 1 male (for the flat drawings too). */
+  build: number;
+  setBuild: (sex: Sex | null) => void;
 }
 
 const StageContext = createContext<StageValue | null>(null);
@@ -100,6 +107,7 @@ export function StageProvider({ children }: { children: ReactNode }) {
   const [flat, setFlat] = useState<Flat>({ kinds: [], left: 0, right: 0 });
   const [size, setSize] = useState({ width: 390, height: 440, big: false, safeTop: 0 });
   const [frames] = useState(() => new Set<(dt: number) => void>());
+  const [build, setBuildValue] = useState(0);
   const dark = useDark();
   const clock = useClock();
   const hour = ownHour ?? clock;
@@ -137,11 +145,15 @@ export function StageProvider({ children }: { children: ReactNode }) {
     world.wake();
   }, [world, scene, size, dark, hour]);
 
+  // the shape follows the sex you pick, and only that
+  useLayoutEffect(() => world?.setBuild(build), [world, build]);
+  const setBuild = useCallback((sex: Sex | null) => setBuildValue(buildOf(sex)), []);
+
   const enter = useCallback((next: SceneName) => setScene(next), []);
   const leave = useCallback((old: SceneName) => setScene((now) => (now === old ? "none" : now)), []);
   const value = useMemo<StageValue>(
-    () => ({ world, size, overlay, scene, clock, enter, leave, describe, setSmall, setHour, setFlat, frames }),
-    [world, size, overlay, scene, clock, enter, leave, frames],
+    () => ({ world, size, overlay, scene, clock, enter, leave, describe, setSmall, setHour, setFlat, frames, build, setBuild }),
+    [world, size, overlay, scene, clock, enter, leave, frames, build, setBuild],
   );
 
   return (
@@ -158,7 +170,9 @@ export function StageProvider({ children }: { children: ReactNode }) {
             aria-hidden={label ? undefined : true}
             hidden={world !== null && !world.works}
           />
-          {world && !world.works && <FigureArt className="stage-flat" kinds={flat.kinds} planned={flat.planned} left={flat.left} right={flat.right} />}
+          {world && !world.works && (
+            <FigureArt className="stage-flat" kinds={flat.kinds} planned={flat.planned} left={flat.left} right={flat.right} build={build} face={flat.face} scale={flat.scale} />
+          )}
           <div className="stage-overlay" ref={setOverlay} />
         </section>
         {children}

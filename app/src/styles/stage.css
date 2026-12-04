@@ -101,6 +101,9 @@
 .ring-carbs { stroke: var(--carbs); }
 .ring-fat { stroke: var(--fat); }
 .ring-other { stroke: var(--other); }
+/* the face and the scale of the flat figure */
+.stroke-eye { fill: none; stroke: #15130f; stroke-width: 6px; stroke-linecap: round; }
+.scale-edge { stroke: currentColor; stroke-width: 4px; }
 .bg-protein { background: var(--protein); }
 .bg-fiber { background: var(--fiber); }
 .bg-carbs { background: var(--carbs); }
@@ -389,4 +392,37 @@
     bottom: 22px;
     font-size: 24px;
   }
+}
+
+/* the number on the scale: a changed character rolls in from below */
+.rolling {
+  display: inline-flex;
+  overflow: hidden;
+}
+.rolling-char {
+  display: inline-block;
+  animation: roll-in 0.22s var(--spring) both;
+}
+@keyframes roll-in {
+  from {
+    transform: translateY(70%);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rolling-char {
+    animation: none;
+  }
+}
+
+/* on the front of the bathroom scale, like its display (placed by Start.tsx at every frame) */
+.plinth-read.on-scale {
+  left: 0;
+  top: 0;
+  bottom: auto;
+  padding: 2px 9px;
+  border-radius: 7px;
+  font-size: 15px;
+  opacity: 0;
+  will-change: transform;
 }

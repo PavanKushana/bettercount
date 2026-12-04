@@ -9,6 +9,7 @@ import type { Activity, Goal } from "../lib/types";
 import { formatRate, type WeightUnit } from "../lib/units";
 import { Chips } from "../components/ui";
 import { FigureArt } from "../figure/FigureArt";
+import { useStage } from "../figure/Stage";
 import { ActivityField } from "./CheckView";
 
 const GOALS: { value: Goal; title: string; text: string; shape: string }[] = [
@@ -48,12 +49,13 @@ export function GoalChoice({ value, suggested, mayLose, onPick }: { value: Goal 
   );
 }
 
-/** The figure with its arms down, halfway or up, and an arrow. It has the same shape for every goal. */
+/** The figure with its arms down, halfway or up, and an arrow. Its body is the same for every goal: only the arms differ. */
 function GoalPicture({ shape }: { shape: string }) {
   const arms = shape === "down" ? 0.1 : shape === "up" ? 0.95 : 0.5;
+  const { build } = useStage();
   return (
     <span className="goal-picture" aria-hidden="true">
-      <FigureArt left={arms} right={arms} eyes={false} />
+      <FigureArt left={arms} right={arms} eyes={false} build={build} />
     </span>
   );
 }

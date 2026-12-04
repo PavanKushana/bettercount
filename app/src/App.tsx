@@ -9,7 +9,7 @@ import { todayKey } from "./lib/dates";
 import { applyTheme, getThemeChoice } from "./lib/theme";
 import { AppDataProvider, useAppData } from "./state/AppData";
 import { AppleIcon, BodyIcon, IconCut, MeIcon, SunIcon, TowersIcon } from "./components/Icons";
-import { StageProvider } from "./figure/Stage";
+import { StageProvider, useStage } from "./figure/Stage";
 import { Body } from "./screens/Body";
 import { Library } from "./screens/Library";
 import { Me } from "./screens/Me";
@@ -30,6 +30,7 @@ const TABS: { id: Tab; label: string; Icon: typeof MeIcon }[] = [
 /** Picks the screen to show. */
 function Shell() {
   const { loading, profile } = useAppData();
+  const { setBuild } = useStage();
   const [tab, setTab] = useState<Tab>("today");
   const at = TABS.findIndex((t) => t.id === tab);
   const [day, setDay] = useState(todayKey());
@@ -49,6 +50,12 @@ function Shell() {
     document.addEventListener("visibilitychange", onVisible);
     return () => document.removeEventListener("visibilitychange", onVisible);
   }, []);
+
+  // The figure has the shape of the sex in the profile (the first start sets it while you answer)
+  const sex = profile?.sex ?? null;
+  useEffect(() => {
+    if (sex) setBuild(sex);
+  }, [sex, setBuild]);
 
   // "Just look" on the first start: the app opens on the Body tab, where the results are
   const noPlan = profile?.planChosen === false;

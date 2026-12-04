@@ -2,12 +2,13 @@
  * figure.ts - one living figure: every slice is a small spring that pulls itself to its place on the skeleton and also
  * pulls its neighbours, so a push runs through the body as a wave. The body twists when it is spun (a chain of springs
  * from the feet to the head), arms can be pulled, and it breathes, blinks, jumps and looks around.
+ * Its shape (female, male, or the one in between) changes smoothly when it is told to.
  */
 import {
   add, clamp, curve, curveDirection, dot, ease, len, lerp, mul, norm, NO_TURN, quatAxis, quatFromUp, quatMix, quatMul, quatTurn, quatY,
   smooth, sub, type Quat, type Vec3,
 } from "./maths";
-import { armPose, bendThrough, FILL_OF, FOREARM, HIP, NECK, SHOULDER, SHOULDER_X, SIDES, SLOTS, SPINE, SPINE_FROM, UPPER_ARM, type Side } from "./skeleton";
+import { armPose, bendThrough, bodyShape, FILL_OF, FOREARM, HIP, NECK, SHOULDER, SIDES, SLOTS, SPINE, SPINE_FROM, UPPER_ARM, type BodyShape, type Side } from "./skeleton";
 
 /** Where one slice is right now. */
 export interface Part {
@@ -61,6 +62,10 @@ export class Figure {
   pile = 0;
   /** How tall it stands, for the question about your height. */
   tall = 1;
+  /** The shape: -1 = female, 0 = in between, 1 = male. It moves to `buildGoal` by itself. */
+  build = 0;
+  buildGoal = 0;
+  shape: BodyShape = bodyShape(0);
   time = 0;
   /** Reduced motion: no breathing. */
   still = false;
@@ -96,9 +101,10 @@ export class Figure {
   /** Place and turn of a leg slice. */
   private legPart(i: number): [Vec3, Quat] {
     const s = SLOTS[i];
+    const fwd = this.shape.fwd[i];
     const ankle: Vec3 = [s.side * 0.067, 0.05, 0];
-    if (s.y < 0.05) return [[ankle[0], s.y, s.fwd], NO_TURN]; // the foot stays flat
-    const hip: Vec3 = [s.side * 0.057 + this.sway.x * 0.5, HIP + this.hip.y, 0];
+    if (s.y < 0.05) return [[ankle[0], s.y, fwd], NO_TURN]; // the foot stays flat
+    const hip: Vec3 = [s.side * this.shape.hipX + this.sway.x * 0.5, HIP + this.hip.y, 0];
     const full = HIP - 0.05;
     const now = Math.min(Math.hypot(hip[0] - ankle[0], hip[1] - ankle[1]), full);
     const knee = Math.sqrt(Math.max(0, (full / 2) ** 2 - (now / 2) ** 2)) * 1.1; // a shorter leg bends
@@ -106,7 +112,7 @@ export class Figure {
     const bend = bendThrough(ankle, middle, hip);
     const t = (s.y - 0.05) / full;
     const p = curve(ankle, bend, hip, t);
-    return [[p[0], p[1], p[2] + s.fwd], quatFromUp(curveDirection(ankle, bend, hip, t))];
+    return [[p[0], p[1], p[2] + fwd], quatFromUp(curveDirection(ankle, bend, hip, t))];
   }
 
   /** Place and turn of an arm slice. A pulled hand stays in the finger; the elbow is worked out from it. */
@@ -115,7 +121,7 @@ export class Figure {
     const side = s.side as Side;
     const arm = this.arm(side);
     const top = this.spine((SHOULDER - SPINE_FROM) / SPINE);
-    const shoulder: Vec3 = [top[0] + side * SHOULDER_X, top[1] + breath * 0.006, 0];
+    const shoulder: Vec3 = [top[0] + side * this.shape.shoulderX, top[1] + breath * 0.006, 0];
     let elbow: Vec3;
     let hand: Vec3;
     if (arm.pull) {
@@ -147,7 +153,7 @@ export class Figure {
     if (s.limb === "torso") {
       const t = (s.y - SPINE_FROM) / SPINE;
       const c = this.spine(t);
-      return [[c[0], c[1] + breath * 0.004 * t, c[2] + s.fwd], quatFromUp([2 * t * this.sway.x * 0.65, SPINE, 0])];
+      return [[c[0], c[1] + breath * 0.004 * t, c[2] + this.shape.fwd[i]], quatFromUp([2 * t * this.sway.x * 0.65, SPINE, 0])];
     }
     const part = s.limb === "neck" ? 0.4 : 1;
     const { yaw, pitch, roll } = this.head;
@@ -221,6 +227,11 @@ export class Figure {
     sway.speed += (30 * (sway.want - sway.x) - 8 * sway.speed) * dt;
     sway.x += sway.speed * dt;
     if (this.jumpHigh && this.time - this.jumpAt > (2 * JUMP_SPEED * this.jumpHigh) / GRAVITY) this.land();
+    if (Math.abs(this.buildGoal - this.build) > 1e-4) {
+      // the shape changes smoothly, in about half a second
+      this.build = Math.abs(this.buildGoal - this.build) < 0.003 ? this.buildGoal : ease(this.build, this.buildGoal, 6, dt);
+      this.shape = bodyShape(this.build);
+    }
     this.pose();
     this.pullParts(dt);
     this.eyes(dt);
@@ -282,6 +293,8 @@ export class Figure {
       a.speed = 0;
     }
     this.hip.y = this.hip.speed = 0;
+    this.build = this.buildGoal;
+    this.shape = bodyShape(this.build);
     this.pose();
     for (const o of this.parts) {
       o.p = [...o.home];
@@ -313,7 +326,7 @@ export class Figure {
   letGo(side: Side): void {
     const arm = this.arm(side);
     if (!arm.pull) return;
-    const d = sub(arm.pull, [side * SHOULDER_X, SHOULDER, 0]);
+    const d = sub(arm.pull, [side * this.shape.shoulderX, SHOULDER, 0]);
     arm.at = clamp((Math.atan2(side * d[0], -d[1]) - 0.2) / 2.3, -0.1, 1.15);
     arm.speed = 0;
     arm.swing = clamp(d[2], -0.3, 0.3);

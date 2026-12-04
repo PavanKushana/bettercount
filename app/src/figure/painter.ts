@@ -267,7 +267,7 @@ function buildPainter(gl: WebGL2RenderingContext, canvas: HTMLCanvasElement): Pa
     small: upload(discMesh(20), 1700),
     hoop: upload(hoopMesh(0.15, 56, 12), 24),
     thin: upload(hoopMesh(0.035, 72, 10), 140), // also the water rings of a sip and the rings around planned slices
-    ball: upload(ballMesh(), 40),
+    ball: upload(ballMesh(), 240), // eyes, eyebrows, mouths and thumbs of eight figures, and the needle of the scale
   };
   const all = Object.values(meshes);
 

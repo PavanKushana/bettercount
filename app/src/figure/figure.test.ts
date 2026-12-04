@@ -8,7 +8,7 @@ import { Camera } from "./camera";
 import { Figure } from "./figure";
 import { clockText, DAY_FROM, DAY_TO, dayPart, eatenHour, groundAt, homeHour, MEAL_HOUR, mixHex, NIGHT } from "./light";
 import { curve, ease, len, norm, quatFromUp, quatMul, quatTurn, quatY, smooth, sub, wrapAngle, type Vec3 } from "./maths";
-import { armPose, EYE_SLOT, FILL, FILL_OF, flatFigure, handPlace, HEAD_TOP, SLICES, SLOTS, WAIST_SLOT } from "./skeleton";
+import { armPose, bodyShape, buildOf, EYE_SLOT, FILL, FILL_OF, flatFigure, handPlace, HEAD_TOP, SLICES, SLOTS, THUMB_SLOTS, WAIST_SLOT } from "./skeleton";
 import { HAT, Slices, type SliceItem } from "./slices";
 
 /** Lets a figure live for some seconds. */
@@ -57,6 +57,63 @@ describe("maths", () => {
     // the whole box fits: the feet and the hoops are on the stage
     expect(c.project([0, -0.05, 0])[1]).toBeLessThan(470);
     expect(c.project([0, 1.18, 0])[1]).toBeGreaterThan(60);
+  });
+});
+
+describe("the shapes: female, male and the one in between", () => {
+  const female = bodyShape(-1);
+  const male = bodyShape(1);
+  const neutral = bodyShape(0);
+  const torsoAt = (y: number) => SLOTS.findIndex((s) => s.limb === "torso" && Math.abs(s.y - y) < 0.0125);
+  const [hips, waist, chest] = [torsoAt(0.5143), torsoAt(0.6135), torsoAt(0.7623)];
+
+  it("in between is the shape every slot was built with", () => {
+    expect(neutral.rx).toEqual(SLOTS.map((s) => s.rx));
+    expect(neutral.fwd).toEqual(SLOTS.map((s) => s.fwd));
+  });
+
+  it("female: wider hips, a narrower waist, narrower shoulders; male: a broader chest and shoulders, narrower hips", () => {
+    expect(female.rx[hips]).toBeGreaterThan(male.rx[hips]);
+    expect(female.rx[waist]).toBeLessThan(male.rx[waist]);
+    expect(male.rx[chest]).toBeGreaterThan(female.rx[chest]);
+    expect(male.shoulderX).toBeGreaterThan(female.shoulderX);
+    expect(female.hipX).toBeGreaterThan(male.hipX);
+  });
+
+  it("changes smoothly: half way is half of each, and both sides stay the same", () => {
+    const half = bodyShape(-0.5);
+    expect(half.rx[hips]).toBeCloseTo((neutral.rx[hips] + female.rx[hips]) / 2, 6);
+    for (const shape of [female, male]) {
+      SLOTS.forEach((s, i) => {
+        if (s.side !== 1) return;
+        const twin = SLOTS.findIndex((t) => t.side === -1 && t.limb === s.limb && t.y === s.y);
+        expect(shape.rx[i]).toBe(shape.rx[twin]);
+      });
+      for (const v of shape.rx) expect(v).toBeGreaterThan(0.008);
+    }
+    expect(buildOf("female")).toBe(-1);
+    expect(buildOf("male")).toBe(1);
+    expect(buildOf(null)).toBe(0);
+  });
+
+  it("the figure moves to its new shape by itself, and never because of food or weight", () => {
+    const fig = new Figure();
+    fig.buildGoal = 1;
+    for (let i = 0; i < 200; i++) fig.step(0.01);
+    expect(fig.build).toBe(1);
+    expect(fig.shape.shoulderX).toBe(male.shoulderX);
+  });
+});
+
+describe("the hands are mittens", () => {
+  it("end round, not in a point, and each has a thumb slot on the hand", () => {
+    const hand = SLOTS.filter((s) => s.limb === "arm" && s.side === 1 && s.y > 0.8);
+    const tip = hand[hand.length - 1];
+    const palm = Math.max(...hand.map((s) => s.rz));
+    expect(tip.rz).toBeGreaterThan(palm * 0.7); // a mitten, not a cone
+    expect(THUMB_SLOTS).toHaveLength(2);
+    for (const slot of THUMB_SLOTS) expect(SLOTS[slot].limb).toBe("arm");
+    expect(SLOTS[THUMB_SLOTS[0]].side).toBe(-1);
   });
 });
 

@@ -17,8 +17,10 @@ import { ageFromBirthYear, birthYearFromAge, computeTargets, validateBody } from
 import { NO_OVERRIDES, type Activity, type Goal } from "../lib/types";
 import { formatWeight } from "../lib/units";
 import { CutNumber, CutText } from "../components/CutText";
+import { RollingText } from "../components/RollingText";
 import { NumberField, Segmented } from "../components/ui";
-import { StageOverlay, useScene, useStage } from "../figure/Stage";
+import { buildOf } from "../figure/skeleton";
+import { StageOverlay, useFrame, useScene, useStage } from "../figure/Stage";
 import { CheckIconFor, CheckStep, type ExtraFacts } from "./CheckView";
 import { defaultRate, GoalChoice, PlanFields, ThreeSteps } from "./PlanSteps";
 import { emptyDraft, HeightInput, WeightInput, type ProfileDraft } from "./ProfileFields";
@@ -62,7 +64,7 @@ export function Start() {
   const [dragged, setDragged] = useState(0); // counts drags: a new number puts the dragged value into the feet and pound boxes
   const [tried, setTried] = useState<string[]>([]);
   const screen = useRef<HTMLDivElement>(null);
-  const { setHour } = useStage();
+  const { setHour, setBuild, setFlat, scene } = useStage();
 
   const errors = questionErrors(draft);
   const set = <K extends keyof ProfileDraft>(key: K, value: ProfileDraft[K]) => setDraft((d) => ({ ...d, [key]: value }));
@@ -105,6 +107,16 @@ export function Start() {
   useEffect(() => {
     if (step === "weight") world?.bump(0.16);
   }, [world, step, weightKg]);
+  // the weight question: the figure stands on a bathroom scale whose needle follows the number
+  useEffect(() => {
+    if (!world) return;
+    world.scaleKg = step === "weight" ? (weightKg ?? 0) : null;
+    world.wake();
+  }, [world, step, weightKg, scene]); // again after a new scene: it starts without a scale
+  useEffect(() => setFlat({ kinds: [], left: 0, right: 0, scale: step === "weight" }), [step, setFlat]);
+  // the figure takes the shape of the sex you pick (and only that); before the answer it is in between
+  const shapeSex = sexPicked ? draft.sex : null;
+  useEffect(() => setBuild(shapeSex), [shapeSex, setBuild]);
 
   /** Ticks off something on the welcome screen. All four tried: it dances. */
   function tryOut(what: string) {
@@ -112,6 +124,7 @@ export function Start() {
     const next = [...tried, what];
     setTried(next);
     if (next.length < TRIES.length || !world) return;
+    world.face = "happy"; // all four tried: a happy dance
     [0, 620, 1240].forEach((ms, i) =>
       window.setTimeout(() => {
         world.fig.jump(0.8 + i * 0.15);
@@ -276,7 +289,7 @@ export function Start() {
         >
           <div className="quiz-body" ref={screen}>
             {step === "sex" && (
-              <Question title="Let's start with you" why="The calorie formula has one version for men and one for women. Hormone treatment or intersex: please ask a doctor which one fits. The figure looks the same for everybody.">
+              <Question title="Let's start with you" why="The calorie formula has one version for men and one for women. Hormone treatment or intersex: please ask a doctor which one fits. The figure takes this shape, and it never gets thinner or fatter, whatever you eat or weigh.">
                 <div className="sex-cards" role="radiogroup" aria-label="Sex">
                   {(["female", "male"] as const).map((s) => (
                     <button
@@ -285,8 +298,16 @@ export function Start() {
                       role="radio"
                       aria-checked={sexPicked && draft.sex === s}
                       className="sex-card plate"
-                      onPointerEnter={() => world && (world.gaze = [s === "female" ? -0.6 : 0.6, 0.8])}
-                      onPointerLeave={() => world && (world.gaze = null)}
+                      onPointerEnter={() => {
+                        if (!world) return;
+                        world.gaze = [s === "female" ? -0.6 : 0.6, 0.8];
+                        world.setBuild(buildOf(s)); // a preview of the shape
+                      }}
+                      onPointerLeave={() => {
+                        if (!world) return;
+                        world.gaze = null;
+                        world.setBuild(buildOf(shapeSex));
+                      }}
                       onClick={() => {
                         if (world) world.gaze = null;
                         set("sex", s);
@@ -336,7 +357,7 @@ export function Start() {
             {step === "weight" && (
               <Question title="What do you weigh?" why="Best in the morning, before breakfast. A guess is fine for now, you can change it any time.">
                 <StageOverlay>
-                  <span className="plinth-read" aria-hidden="true">{draft.weightKg === null ? "Step on" : formatWeight(draft.weightKg, draft.weightUnit)}</span>
+                  <ScaleReading text={draft.weightKg === null ? "Step on" : formatWeight(draft.weightKg, draft.weightUnit)} />
                 </StageOverlay>
                 <Segmented
                   label="Weight in" hideLabel value={draft.weightUnit} onChange={(v) => set("weightUnit", v)}
@@ -547,5 +568,27 @@ function Page({ onBack, refBox, children }: { onBack: () => void; refBox: React.
         </div>
       </main>
     </>
+  );
+}
+
+/**
+ * The number on the bathroom scale: it sits on the front of the scale, dips with it, and its digits roll.
+ * Without 3D (the flat figure) it stands under the figure instead.
+ */
+function ScaleReading({ text }: { text: string }) {
+  const { world } = useStage();
+  const box = useRef<HTMLSpanElement>(null);
+  const onScale = world?.works ?? false;
+  useFrame(() => {
+    const el = box.current;
+    if (!el || !world || !onScale) return;
+    const at = world.scaleFront();
+    el.style.opacity = at ? "1" : "0";
+    if (at) el.style.transform = `translate(${at[0].toFixed(1)}px, ${at[1].toFixed(1)}px) translate(-50%, -50%)`;
+  });
+  return (
+    <span ref={box} className={onScale ? "plinth-read on-scale" : "plinth-read"} aria-hidden="true">
+      <RollingText text={text} />
+    </span>
   );
 }

@@ -3,7 +3,7 @@
  * the rulers and the tape of the first start, the Body tab, and the nuts and seeds screen.
  */
 import { expect, test, type Page } from "@playwright/test";
-import { add, answerQuestions, setUp } from "./helpers";
+import { add, answerQuestions, putRows, setUp } from "./helpers";
 
 /** Opens the nuts and seeds screen. */
 async function openNuts(page: Page) {
@@ -26,7 +26,8 @@ async function quickAdd(page: Page, meal: string, name: string, kcal: number) {
 test("the figure tells its numbers, and a touched slice tells its food", async ({ page }) => {
   await setUp(page);
   const figure = page.getByRole("img", { name: /kcal eaten/ });
-  await expect(figure).toHaveAttribute("aria-label", /^0 kcal eaten of 2,400\. 2,400 kcal left\. Protein 0%, fibre 0%\.$/);
+  // how the figure feels depends on the time of day, so that last sentence may be there or not
+  await expect(figure).toHaveAttribute("aria-label", /^0 kcal eaten of 2,400\. 2,400 kcal left\. Protein 0%, fibre 0%\.( The figure feels: .+)?$/);
   await expect(page.getByText("The body fills with slices as you eat")).toBeVisible();
   await expect(page.getByRole("radio", { name: "By nutrient" })).toHaveCount(0); // nothing to arrange yet
 
@@ -408,4 +409,38 @@ test("a browser without 3D shows the flat figure, and everything else works", as
   await page.getByRole("button", { name: "Body", exact: true }).click();
   await expect(page.getByRole("button", { name: /^BMI/ })).toContainText("25.5");
   expect(errors).toEqual([]);
+});
+
+test("your shape, a bathroom scale for the weight, and a face that says how the day went", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Start", exact: true }).click();
+  // the shape follows the answer, and the page says it never follows weight
+  await expect(page.getByText(/The figure takes this shape, and it never gets thinner or fatter/)).toBeVisible();
+  await page.getByRole("radio", { name: "Female", exact: true }).click();
+  await page.getByRole("textbox", { name: "Age", exact: true }).fill("30");
+  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("textbox", { name: "Height", exact: true }).fill("165");
+  await page.getByRole("button", { name: "Next" }).click();
+  // the weight stands on the scale: "Step on" first, then the number
+  const reading = page.locator(".plinth-read");
+  await expect(reading).toHaveText("Step on");
+  await page.getByRole("textbox", { name: "Weight", exact: true }).fill("60");
+  await expect(reading).toHaveText("60.0 kg");
+
+  // a day that is over, low on protein: the face and the words say so, gently
+  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: "Calculate" }).click();
+  await page.getByRole("button", { name: "Make my plan" }).click();
+  await page.getByRole("radio", { name: /Keep my weight/ }).click();
+  await page.getByRole("radio", { name: /^Light/ }).click();
+  await page.getByRole("button", { name: "Show my plan" }).click();
+  await page.getByRole("button", { name: "Start with my food" }).click();
+  await putRows(page, "entries", [
+    { daysAgo: 1, id: "y1", meal: "lunch", kind: "food", refId: "x", name: "Pasta", amountLabel: "1 plate", nutrients: { kcal: 900, protein: 8, carbs: 180, fat: 6, fiber: 9, sugar: 4, satFat: 1, salt: 1 }, createdAt: 1 },
+  ]);
+  await page.reload();
+  await page.getByRole("button", { name: "Previous day" }).click();
+  await expect(page.locator(".mood-line")).toHaveText("A little low on protein that day.");
+  await expect(page.getByRole("img", { name: /The figure feels: A little low on protein that day\./ })).toBeVisible();
 });

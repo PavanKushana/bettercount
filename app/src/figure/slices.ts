@@ -4,7 +4,7 @@
  */
 import { add, clamp, curve, lerp, mix3, norm, NO_TURN, quatAxis, quatMix, quatMul, quatTurn, smooth, sub, type Quat, type Vec3 } from "./maths";
 import type { Figure } from "./figure";
-import { FILL, HEAD_TOP, SLICES, SLOTS } from "./skeleton";
+import { FILL, HEAD_TOP, SLICES } from "./skeleton";
 
 /** What a slice stands for. */
 export interface SliceItem {
@@ -62,7 +62,7 @@ export class Slices {
   spot(n: number): { p: Vec3; q: Quat; rx: number; rz: number; part: number } {
     if (n < SLICES) {
       const part = FILL[n];
-      return { p: this.fig.parts[part].p, q: this.fig.parts[part].q, rx: SLOTS[part].rx, rz: SLOTS[part].rz, part };
+      return { p: this.fig.parts[part].p, q: this.fig.parts[part].q, rx: this.fig.shape.rx[part], rz: this.fig.shape.rz[part], part };
     }
     const top = this.fig.parts[HEAD_TOP];
     const up = n - SLICES + 1;

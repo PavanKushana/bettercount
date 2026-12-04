@@ -109,6 +109,7 @@ export function attachTouch(world: World, canvas: HTMLCanvasElement): Touch {
     d.lastTime = now;
     d.moved = Math.max(d.moved, Math.hypot(x - d.startX, y - d.startY));
     if (touch.mode === "wait" && d.moved > 7) decide(d, x, y);
+    if (touch.mode !== "wait" && world.scene !== "week") world.played(); // spinning, stroking or pulling: it is playtime
     if (touch.mode === "spin") spin(dx, dt, x, y);
     else if (touch.mode === "stroke") stroke(x, y);
     else if (touch.mode === "arm") pullArm(d.side, x, y);
@@ -177,6 +178,7 @@ export function attachTouch(world: World, canvas: HTMLCanvasElement): Touch {
   }
 
   function jump() {
+    world.played();
     if (!world.still) world.fig.jump(1);
     world.buzz(14);
     world.handlers.did?.("jump");
@@ -188,6 +190,7 @@ export function attachTouch(world: World, canvas: HTMLCanvasElement): Touch {
     if (slot >= 0) {
       const side = clamp((world.onScreen(slot)[0] - x) / 30, -1, 1);
       if (!world.still) world.fig.poke(world.fig.parts[slot].p, norm([side * 0.7, 0.1, -1]), 1.15);
+      world.played();
       world.buzz(8);
       world.handlers.did?.("tap");
     }

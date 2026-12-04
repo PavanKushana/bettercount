@@ -708,3 +708,10 @@ button.plate.quick-food {
 .like-list .list-row[aria-pressed="true"] {
   background: var(--card-2);
 }
+
+/* how the figure feels, in words (the face on the stage says the same) */
+.mood-line {
+  margin-top: 4px;
+  font-weight: 620;
+  color: var(--ink-2);
+}

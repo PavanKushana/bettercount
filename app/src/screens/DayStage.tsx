@@ -15,6 +15,7 @@ import { ChevronLeft, ChevronRight } from "../components/Icons";
 import { clockText, dayPart, MEAL_HOUR } from "../figure/light";
 import type { Vec3 } from "../figure/maths";
 import { daySlices, energyMix, KINDS, type Arrangement } from "../figure/mix";
+import type { Feeling } from "../figure/mood";
 import { FILL_OF, SLICES } from "../figure/skeleton";
 import type { SliceItem } from "../figure/slices";
 import { StageOverlay, useScene, useStage } from "../figure/Stage";
@@ -39,6 +40,7 @@ interface Props {
   shown: LogEntry[]; // what is eaten at the sun's hour
   planned: LogEntry[]; // planned food to show as outlines (none while the sun is held back)
   lastDay: string; // the last day the arrow goes to: four weeks ahead
+  feeling: Feeling; // the face of the figure, and the same in words
   totals: NutrientTotals; // of `entries`
   shownTotals: NutrientTotals;
   targets: Targets;
@@ -63,8 +65,8 @@ function mealKinds(entries: LogEntry[]): number[] {
 }
 
 export function DayStage(props: Props) {
-  const { day, isToday, onDayChange, entries, shown, planned, lastDay, totals, shownTotals, targets, by, focus, onFocus, home, hour, onScrub, birth } = props;
-  const { size, clock, setFlat, setHour } = useStage();
+  const { day, isToday, onDayChange, entries, shown, planned, lastDay, feeling, totals, shownTotals, targets, by, focus, onFocus, home, hour, onScrub, birth } = props;
+  const { size, clock, setFlat, setHour, scene } = useStage();
   const [touched, setTouched] = useState(-1);
   const share = (value: number, target: number) => (target > 0 ? value / target : 0);
   const left = Math.round(targets.kcal - totals.kcal);
@@ -72,7 +74,8 @@ export function DayStage(props: Props) {
   const label =
     `${fmtInt(totals.kcal)} kcal eaten of ${fmtInt(targets.kcal)}. ${left < 0 ? `${fmtInt(-left)} kcal over` : `${fmtInt(left)} kcal left`}. ` +
     `Protein ${Math.round(Math.min(share(totals.protein, targets.protein), 1) * 100)}%, fibre ${Math.round(Math.min(share(totals.fiber, targets.fiber), 1) * 100)}%.` +
-    (planned.length ? ` ${fmtInt(plannedKcal)} kcal planned, shown as outlines.` : "");
+    (planned.length ? ` ${fmtInt(plannedKcal)} kcal planned, shown as outlines.` : "") +
+    (feeling.words ? ` The figure feels: ${feeling.words}` : "");
 
   const world = useScene("today", {
     label,
@@ -85,6 +88,13 @@ export function DayStage(props: Props) {
       },
     },
   });
+
+  // the face follows the day (again after the stage changed scene: a new scene starts with a plain face)
+  useEffect(() => {
+    if (!world) return;
+    world.face = feeling.mood;
+    world.wake();
+  }, [world, feeling.mood, scene]);
 
   // the light of this hour; the clock takes over again when the screen is left
   useEffect(() => setHour(isToday && hour >= home ? null : hour), [hour, home, isToday, setHour]);
@@ -112,10 +122,11 @@ export function DayStage(props: Props) {
       planned: list.filter((s) => s.planned).length,
       left: Math.min(share(shownTotals.fiber, targets.fiber), 1),
       right: Math.min(share(shownTotals.protein, targets.protein), 1),
+      face: feeling.mood,
     });
     // the size only matters for where a slice starts: a resized window must not start it all again
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [world, shown, planned, by, targets, shownTotals]);
+  }, [world, shown, planned, by, targets, shownTotals, feeling.mood]);
 
   useEffect(() => world?.setFocus(focus), [world, focus, shown, by]);
 

@@ -42,7 +42,7 @@ export function StageTape({ cm, unit, waist, onChange }: Props) {
     if (!world) return;
     const at = (x: number, y: number) => world.camera.project([x, y, 0]);
     const [, floor] = at(0, 0);
-    const waistAt = at(-SLOTS[WAIST_SLOT].rx - 0.02, SLOTS[WAIST_SLOT].y * world.fig.tall);
+    const waistAt = at(-world.fig.shape.rx[WAIST_SLOT] - 0.02, SLOTS[WAIST_SLOT].y * world.fig.tall);
     const next: View = {
       floor,
       perCm: (floor - at(0, 1)[1]) / CM_PER_HEIGHT,

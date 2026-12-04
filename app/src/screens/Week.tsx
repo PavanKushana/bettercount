@@ -18,6 +18,7 @@ import { unitsOf, useAppData } from "../state/AppData";
 import { CutNumber } from "../components/CutText";
 import { ChevronLeft, ChevronRight, ScaleIcon } from "../components/Icons";
 import { kindsOfDay } from "../figure/mix";
+import { dayFeeling } from "../figure/mood";
 import { StageOverlay, useFrame, useScene, useStage } from "../figure/Stage";
 import { CheckinCard } from "./CheckinCard";
 import { WeekMicros } from "./Micros";
@@ -34,6 +35,7 @@ const NO_SUPPLEMENT_LOGS: SupplementLog[] = [];
 
 export function Week({ onOpenDay }: { onOpenDay: (day: string) => void }) {
   const { targets, microTargets, profile } = useAppData();
+  const { clock } = useStage();
   const { weightUnit } = unitsOf(profile);
   const [anchor, setAnchor] = useState(todayKey());
   const [weighing, setWeighing] = useState(false);
@@ -67,8 +69,16 @@ export function Week({ onOpenDay }: { onOpenDay: (day: string) => void }) {
   });
   useEffect(() => {
     if (!world || !targets) return;
-    world.setWeek(totals.map((t, i) => ({ kinds: kinds[i], left: t.n.fiber / Math.max(targets.fiber, 1), right: t.n.protein / Math.max(targets.protein, 1) })));
-  }, [world, totals, kinds, targets]);
+    world.setWeek(
+      totals.map((t, i) => ({
+        kinds: kinds[i],
+        left: t.n.fiber / Math.max(targets.fiber, 1),
+        right: t.n.protein / Math.max(targets.protein, 1),
+        // each day has the face of how it went (today: so far); days without food just smile
+        face: t.logged && t.day <= today ? dayFeeling(t.n, targets, t.day === today ? clock : null).mood : "plain",
+      })),
+    );
+  }, [world, totals, kinds, targets, today, clock]);
   useEffect(() => {
     setPicked(start);
     world?.faceDay(start);

@@ -25,11 +25,12 @@ interface Props {
   ahead: boolean; // a day still to come
   targets: Targets;
   scrub: number | null; // the hour the sun is held at
+  feeling: string | null; // how the figure feels, in words ("Nicely full.")
   onCalendar: () => void;
 }
 
 /** The day, the number, and what is left. A day still to come shows what is planned. */
-export function DayNumber({ day, title, shownTotals, plannedKcal, ahead, targets, scrub, onCalendar }: Omit<Props, "shown">) {
+export function DayNumber({ day, title, shownTotals, plannedKcal, ahead, targets, scrub, feeling, onCalendar }: Omit<Props, "shown">) {
   const left = Math.round(targets.kcal - shownTotals.kcal);
   const over = left < 0;
   const date = formatDay(day);
@@ -46,6 +47,7 @@ export function DayNumber({ day, title, shownTotals, plannedKcal, ahead, targets
         </div>
         <CutNumber className="day-number" value={shownTotals.kcal} format={fmtInt} />
         <p className="day-word">kcal {word}</p>
+        {feeling && <p className="mood-line small" aria-live="polite">{feeling}</p>}
       </div>
       <div className="day-left">
         <b className="num">{fmtInt(Math.abs(left))}</b>

@@ -24,6 +24,7 @@ import { useAppData } from "../state/AppData";
 import { CheckIcon, CloseIcon, CopyIcon, PlusIcon, TrashIcon } from "../components/Icons";
 import { NutrientMeters, type MeterMacro } from "../components/Meters";
 import { eatenHour, homeHour } from "../figure/light";
+import { dayFeeling, type Feeling } from "../figure/mood";
 import { KINDS, type Arrangement } from "../figure/mix";
 import { useStage } from "../figure/Stage";
 import type { Focus } from "../figure/world";
@@ -126,6 +127,8 @@ export function Today({ day, onDayChange }: { day: string; onDayChange: (d: stri
   const missingMicros = entries.filter((e) => !hasMicroData(e.nutrients)).length;
   const title = isToday ? "Today" : day === addDays(today, -1) ? "Yesterday" : day === addDays(today, 1) ? "Tomorrow" : formatDay(day);
   const lifted = focus && "kind" in focus ? (KINDS[focus.kind] as MeterMacro["key"]) : null;
+  // how the figure feels: about the food up to the sun's hour (a past day at rest: the whole day)
+  const feeling: Feeling = ahead ? { mood: "plain", words: null } : dayFeeling(shownTotals, targets, isToday ? (scrub ?? clock) : scrub);
   // "Plan my day" plans what is still open: the targets minus what is eaten or planned, in the meals that are empty
   const open = (key: "kcal" | "protein" | "fat" | "fiber" | "carbs") => Math.max(0, targets[key] - totals[key] - plannedTotals[key]);
   const planGoal = { kcal: open("kcal"), protein: open("protein"), fat: open("fat"), fiber: open("fiber"), carbs: open("carbs") };
@@ -168,6 +171,7 @@ export function Today({ day, onDayChange }: { day: string; onDayChange: (d: stri
         shown={shown}
         planned={scrub === null ? planned : EMPTY}
         lastDay={lastPlanDay(today)}
+        feeling={feeling}
         totals={totals}
         shownTotals={shownTotals}
         targets={targets}
@@ -179,7 +183,7 @@ export function Today({ day, onDayChange }: { day: string; onDayChange: (d: stri
         onScrub={setScrub}
         birth={birth}
       />
-      <DayNumber day={day} title={title} shownTotals={ahead ? plannedTotals : shownTotals} plannedKcal={plannedTotals.kcal} ahead={ahead} targets={targets} scrub={scrub} onCalendar={() => setCalendar(true)} />
+      <DayNumber day={day} title={title} shownTotals={ahead ? plannedTotals : shownTotals} plannedKcal={plannedTotals.kcal} ahead={ahead} targets={targets} scrub={scrub} feeling={feeling.words} onCalendar={() => setCalendar(true)} />
       <QuickRow day={day} meal={isToday ? mealForTime() : "lunch"} left={left} birth={birth} />
       <NutrientMeters
         macros={dayMacros(ahead ? plannedTotals : shownTotals, targets)}
