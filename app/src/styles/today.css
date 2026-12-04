@@ -660,3 +660,51 @@ button.plate.quick-food {
 .calendar-foot {
   align-items: center;
 }
+
+/* ---------- "Plan my day" ---------- */
+.day-plan {
+  display: grid;
+  gap: 10px;
+}
+.day-plan-meal {
+  padding: 12px 14px;
+}
+.day-plan-meal .list-row {
+  cursor: default;
+}
+.day-plan-meal .end {
+  margin-left: auto;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.plan-check {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.plan-check li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.plan-check .ok svg {
+  color: var(--good-text);
+}
+.plan-check .off svg {
+  color: var(--critical);
+}
+.plan-honest {
+  padding: 12px 14px;
+  border: 2px dashed var(--line);
+  border-radius: 14px;
+}
+.like-list {
+  max-height: 260px;
+  overflow-y: auto;
+}
+.like-list .list-row[aria-pressed="true"] {
+  background: var(--card-2);
+}

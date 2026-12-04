@@ -30,6 +30,7 @@ import type { Focus } from "../figure/world";
 import { FoodPicture, FoodStack } from "../pictures/FoodStack";
 import { ClearSheet } from "./ClearSheet";
 import { DayNumber, SliceNote } from "./DayHero";
+import { DayPlanSheet } from "./DayPlan";
 import { DayStage, type Birth } from "./DayStage";
 import { IdeasCard } from "./Ideas";
 import { CalendarSheet } from "./Calendar";
@@ -74,6 +75,7 @@ export function Today({ day, onDayChange }: { day: string; onDayChange: (d: stri
   const [savingMeal, setSavingMeal] = useState<Meal | null>(null);
   const [planning, setPlanning] = useState(false);
   const [calendar, setCalendar] = useState(false);
+  const [dayPlan, setDayPlan] = useState(false);
   const [by, setBy] = useState<Arrangement>("eaten");
   const [focus, setFocus] = useState<Focus | null>(null);
   const [scrub, setScrub] = useState<number | null>(null); // the hour the sun is held at
@@ -124,6 +126,10 @@ export function Today({ day, onDayChange }: { day: string; onDayChange: (d: stri
   const missingMicros = entries.filter((e) => !hasMicroData(e.nutrients)).length;
   const title = isToday ? "Today" : day === addDays(today, -1) ? "Yesterday" : day === addDays(today, 1) ? "Tomorrow" : formatDay(day);
   const lifted = focus && "kind" in focus ? (KINDS[focus.kind] as MeterMacro["key"]) : null;
+  // "Plan my day" plans what is still open: the targets minus what is eaten or planned, in the meals that are empty
+  const open = (key: "kcal" | "protein" | "fat" | "fiber" | "carbs") => Math.max(0, targets[key] - totals[key] - plannedTotals[key]);
+  const planGoal = { kcal: open("kcal"), protein: open("protein"), fat: open("fat"), fiber: open("fiber"), carbs: open("carbs") };
+  const filledMeals = MEALS.map((m) => m.value).filter((m) => entries.some((e) => e.meal === m) || planned.some((e) => e.meal === m));
 
   /** "Same as yesterday": copies yesterday's entries of one meal to this day. */
   async function repeatMeal(meal: Meal) {
@@ -201,7 +207,18 @@ export function Today({ day, onDayChange }: { day: string; onDayChange: (d: stri
       {quickCount > 0 && <p className="small muted">{text.quickMissing(quickCount)}</p>}
       <MicroWarnings warnings={microWarnings} />
 
-      {isToday && profile?.planChosen !== false && <IdeasCard day={day} meal={mealForTime()} left={left} />}
+      {isToday && profile?.planChosen !== false && <IdeasCard day={day} meal={mealForTime()} left={left} onPlanDay={() => setDayPlan(true)} />}
+      {ahead && profile?.planChosen !== false && (
+        <section className="ideas-card stack-sm" aria-labelledby="plan-day-title">
+          <div className="spread">
+            <h2 className="h2" id="plan-day-title">Plan this day</h2>
+            <button type="button" className="btn btn-sm" onClick={() => setDayPlan(true)}>
+              Plan my day
+            </button>
+          </div>
+          <p className="small">A whole day of food for your targets, from the foods you like.</p>
+        </section>
+      )}
 
       {!ahead && <WaterCard day={day} tapped={water ?? 0} fromFood={fromFood} />}
 
@@ -318,6 +335,7 @@ export function Today({ day, onDayChange }: { day: string; onDayChange: (d: stri
       {editing && <EntrySheet entry={editing} onClose={() => setEditing(null)} />}
       {planning && <PlanAheadSheet day={day} food={[...entries, ...planned]} onClose={() => setPlanning(false)} />}
       {calendar && <CalendarSheet day={day} onPick={onDayChange} onClose={() => setCalendar(false)} />}
+      {dayPlan && <DayPlanSheet day={day} goal={planGoal} filled={filledMeals} whole={entries.length + planned.length === 0} onClose={() => setDayPlan(false)} />}
       {savingMeal && (
         <SaveMealSheet
           entries={entries.filter((e) => e.meal === savingMeal)}

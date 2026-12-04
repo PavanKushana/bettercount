@@ -166,6 +166,8 @@ export interface Profile {
   hipCm?: number;
   measuredBurn?: { kcal: number; date: string }; // from the weekly check-in
   dislikes?: string[]; // "foods I don't eat": category and food ids, left out of the food ideas
+  likes?: string[]; // food ids for "Plan my day": only these are used (empty or missing = any food)
+  mealsPerDay?: number; // for "Plan my day": 2 to 5 (missing = not asked yet)
   acceptedNoticeAt: number;
   updatedAt: number;
 }

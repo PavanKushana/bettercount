@@ -39,8 +39,8 @@ function useAddIdeas(day: string, meal: Meal) {
   };
 }
 
-/** The card on Today. */
-export function IdeasCard({ day, meal, left }: { day: string; meal: Meal; left: Left }) {
+/** The card on Today. "Plan my day" opens the whole-day plan (DayPlan.tsx). */
+export function IdeasCard({ day, meal, left, onPlanDay }: { day: string; meal: Meal; left: Left; onPlanDay: () => void }) {
   const { catalog, profile } = useAppData();
   const [open, setOpen] = useState(false);
   const [diet] = useDietFilter();
@@ -56,9 +56,14 @@ export function IdeasCard({ day, meal, left }: { day: string; meal: Meal; left: 
     <section className="ideas-card stack-sm" aria-labelledby="ideas-title">
       <div className="spread">
         <h2 className="h2" id="ideas-title">What can I eat?</h2>
-        <button type="button" className="btn btn-sm" onClick={() => setOpen(true)}>
-          More ideas
-        </button>
+        <div className="row">
+          <button type="button" className="btn btn-sm" onClick={onPlanDay}>
+            Plan my day
+          </button>
+          <button type="button" className="btn btn-sm" onClick={() => setOpen(true)}>
+            More ideas
+          </button>
+        </div>
       </div>
       {done ? (
         <p>Protein and fibre are reached for today. Nice.</p>

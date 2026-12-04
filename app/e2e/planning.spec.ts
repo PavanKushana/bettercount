@@ -100,3 +100,34 @@ test("the calendar: a ring for every day, a month back in two taps, and planning
   if (await tooFar.count()) await expect(tooFar).toBeDisabled();
   await expect(sheet.getByRole("button", { name: new RegExp(`^${dayName(28)}`) })).toBeEnabled();
 });
+
+test("plan my day: the wishes first, then a whole day that fits, added as planned food", async ({ page }) => {
+  await setUp(page);
+  const sheet = page.getByRole("dialog");
+  const ideas = page.getByRole("region", { name: "What can I eat?" });
+  await ideas.getByRole("button", { name: "Plan my day" }).click();
+
+  // the wishes come first: two meals, vegan
+  await sheet.getByRole("radio", { name: "2", exact: true }).click();
+  await sheet.getByRole("radio", { name: "Vegan" }).click();
+  await sheet.getByRole("button", { name: "Make my plan" }).click();
+  await expect(sheet.getByRole("heading", { name: "Your day" })).toBeVisible();
+  await expect(sheet.getByRole("region", { name: "Lunch" })).toBeVisible();
+  await expect(sheet.getByRole("region", { name: "Dinner" })).toBeVisible();
+  await expect(sheet.getByRole("region", { name: "Breakfast" })).toHaveCount(0);
+  await expect(sheet.getByRole("list", { name: "How close the plan is" }).getByRole("listitem")).toHaveCount(5);
+  await expect(sheet.getByText(/Chicken|Egg|Tuna|Salmon|Milk/)).toHaveCount(0);
+
+  // another plan, then into the day as planned food
+  const first = await sheet.locator(".day-plan").textContent();
+  await sheet.getByRole("button", { name: "New suggestion" }).click();
+  await expect(sheet.locator(".day-plan")).not.toHaveText(first!);
+  await sheet.getByRole("button", { name: "Add to my day" }).click();
+  await expect(page.getByText(/^Planned \d+ items\. Tick them when you eat them\./)).toBeVisible();
+  await expect(page.locator(".planned-note")).toContainText("Planned and not ticked yet");
+
+  // the wishes are kept: next time it goes straight to the plan, and a full day has nothing left to plan
+  await ideas.getByRole("button", { name: "Plan my day" }).click();
+  await expect(sheet.getByRole("heading", { name: "The rest of the day" })).toBeVisible();
+  await expect(sheet.getByText(/nearly full already/).or(sheet.getByRole("region", { name: "Snack" }))).toBeVisible();
+});
