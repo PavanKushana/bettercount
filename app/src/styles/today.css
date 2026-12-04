@@ -489,6 +489,52 @@ button.plate.quick-food {
   }
 }
 
+/* ---------- planned food: put on a day ahead of time, counted only after "Ate it" ---------- */
+.planned-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 12px 14px;
+  border: 2px dashed var(--line);
+}
+.planned-note p {
+  flex: 1 1 220px;
+}
+.planned-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-top: 2px dashed var(--line);
+}
+.planned-row .entry-row {
+  flex: 1;
+  min-width: 0;
+  border-top: none;
+  opacity: 0.8;
+}
+.planned-row .entry-row .title {
+  overflow-wrap: anywhere;
+}
+.planned-kcal {
+  color: var(--muted);
+}
+/* the days of the next four weeks in "Plan ahead" */
+.plan-days {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+  gap: 6px;
+}
+.plan-days .chip {
+  justify-content: center;
+  padding-inline: 4px;
+}
+.plan-days .chip[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--page);
+}
+
 /* the size of one tap: cup, glass, bottle side by side */
 .water-sizes {
   display: grid;

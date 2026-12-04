@@ -30,6 +30,7 @@ function box(top: number, bottom: number, right: number): Inset {
 /** What the flat figure shows when a browser can not draw in 3D. */
 interface Flat {
   kinds: readonly number[];
+  planned?: number; // how many of the last kinds are planned food
   left: number;
   right: number;
 }
@@ -157,7 +158,7 @@ export function StageProvider({ children }: { children: ReactNode }) {
             aria-hidden={label ? undefined : true}
             hidden={world !== null && !world.works}
           />
-          {world && !world.works && <FigureArt className="stage-flat" kinds={flat.kinds} left={flat.left} right={flat.right} />}
+          {world && !world.works && <FigureArt className="stage-flat" kinds={flat.kinds} planned={flat.planned} left={flat.left} right={flat.right} />}
           <div className="stage-overlay" ref={setOverlay} />
         </section>
         {children}

@@ -11,6 +11,7 @@ export interface SliceItem {
   key: string;
   kind: number;
   food: string;
+  planned?: boolean; // not eaten yet: an outline
 }
 
 interface Flight {
@@ -96,6 +97,7 @@ export class Slices {
       }
       s.kind = it.kind;
       s.food = it.food;
+      s.planned = it.planned; // ticked "Ate it": the outline fills in place
     });
     let gone = 0;
     for (const [key, s] of this.items) {

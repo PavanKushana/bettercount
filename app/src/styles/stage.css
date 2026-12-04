@@ -94,6 +94,13 @@
 .fill-ink { fill: currentColor; }
 .fill-sun { fill: var(--sun); }
 .fill-eye { fill: #15130f; }
+/* planned food on the flat figure: a plain slice with a ring in the colour it will have */
+[class*="ring-"] { stroke-width: 5px; }
+.ring-protein { stroke: var(--protein); }
+.ring-fiber { stroke: var(--fiber); }
+.ring-carbs { stroke: var(--carbs); }
+.ring-fat { stroke: var(--fat); }
+.ring-other { stroke: var(--other); }
 .bg-protein { background: var(--protein); }
 .bg-fiber { background: var(--fiber); }
 .bg-carbs { background: var(--carbs); }

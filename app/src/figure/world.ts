@@ -606,6 +606,12 @@ export class World {
       const lifted = this.inFocus(s);
       const wet = this.wetness(spot.p[1] / f.tall, performance.now() / 1000);
       const glow = (o ? o.glow + o.want * 0.22 : 0) + (lifted ? 0.22 : 0.04) + wet * 0.2; // brighter as the water passes
+      if (s.planned) {
+        // planned, not eaten yet: a plain slice with a ring in the colour it will have
+        put("disc", spot.p, spot.q, [spot.rx * w, HALF * 1.03, spot.rz * w], mix3(colours.plaster, colour, 0.14), glow * 0.6);
+        put("thin", spot.p, spot.q, [spot.rx * (w + 0.035), 0.09, spot.rz * (w + 0.035)], colour, 0.12);
+        continue;
+      }
       const base = focus && !lifted ? mix3(colour, colours.plaster, 0.62) : colour;
       put("disc", spot.p, spot.q, [spot.rx * w, HALF * 1.03, spot.rz * w], base, glow, 1);
     }

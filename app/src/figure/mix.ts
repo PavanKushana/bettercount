@@ -67,6 +67,7 @@ export interface DaySlice {
   kind: number; // index in KINDS
   food: string; // the id of the log entry
   meal: Meal;
+  planned?: boolean; // food planned for the day, not eaten yet: drawn as an outline
 }
 
 const MEAL_ORDER: Meal[] = ["breakfast", "lunch", "snack", "dinner"];
@@ -82,19 +83,26 @@ export type Arrangement = "eaten" | "nutrient";
 /**
  * All slices of a day. One slice is 1 % of the calorie target. The rounding is done on the running total,
  * so the number of slices always fits the calories of the day and no food is lost in the rounding.
+ * Planned food comes after everything eaten: its slices fill the next places, as outlines.
  */
-export function daySlices(entries: LogEntry[], targetKcal: number, by: Arrangement = "eaten"): DaySlice[] {
+export function daySlices(entries: LogEntry[], targetKcal: number, by: Arrangement = "eaten", planned: LogEntry[] = []): DaySlice[] {
   const perSlice = Math.max(targetKcal, 1) / SLICES;
-  const out: DaySlice[] = [];
+  const eaten: DaySlice[] = [];
+  const ahead: DaySlice[] = [];
   let kcalSoFar = 0;
-  for (const e of inOrder(entries)) {
-    const before = Math.round(kcalSoFar / perSlice);
-    kcalSoFar += Math.max(e.nutrients.kcal, 0);
-    sliceCounts(e.nutrients, Math.round(kcalSoFar / perSlice) - before).forEach((amount, kind) => {
-      for (let i = 0; i < amount; i++) out.push({ key: `${e.id}-${kind}-${i}`, kind, food: e.id, meal: e.meal });
-    });
-  }
-  return by === "nutrient" ? out.sort((a, b) => a.kind - b.kind) : out; // a stable sort: foods stay together
+  const add = (list: LogEntry[], into: DaySlice[], isPlanned: boolean) => {
+    for (const e of inOrder(list)) {
+      const before = Math.round(kcalSoFar / perSlice);
+      kcalSoFar += Math.max(e.nutrients.kcal, 0);
+      sliceCounts(e.nutrients, Math.round(kcalSoFar / perSlice) - before).forEach((amount, kind) => {
+        for (let i = 0; i < amount; i++) into.push({ key: `${e.id}-${kind}-${i}`, kind, food: e.id, meal: e.meal, ...(isPlanned && { planned: true }) });
+      });
+    }
+  };
+  add(entries, eaten, false);
+  add(planned, ahead, true);
+  if (by === "nutrient") eaten.sort((a, b) => a.kind - b.kind); // a stable sort: foods stay together
+  return [...eaten, ...ahead];
 }
 
 /** The same slices without the food they came from, for the small figures of the week. */

@@ -13,6 +13,8 @@ interface Props {
   className?: string;
   /** The coloured slices from the feet up. Without it the whole figure has the colour of the text. */
   kinds?: readonly number[];
+  /** How many of the last `kinds` are planned food (not eaten yet): drawn as outlines. */
+  planned?: number;
   left?: number; // the arms: 0 = hanging, 1 = up
   right?: number;
   eyes?: boolean;
@@ -20,7 +22,7 @@ interface Props {
   mark?: (slot: number) => boolean;
 }
 
-export const FigureArt = memo(function FigureArt({ className, kinds, left = 0, right = 0, eyes = true, mark }: Props) {
+export const FigureArt = memo(function FigureArt({ className, kinds, planned = 0, left = 0, right = 0, eyes = true, mark }: Props) {
   const top = left > 0.6 || right > 0.6 ? 1180 : 1030;
   const wide = left > 0.2 || right > 0.2 ? 560 : 300;
   return (
@@ -28,7 +30,9 @@ export const FigureArt = memo(function FigureArt({ className, kinds, left = 0, r
       {flatFigure(left, right).map(({ slot, x, y, w, angle }) => {
         const width = w * SCALE;
         const n = FILL_OF[slot];
-        const kind = kinds && n < kinds.length ? `fill-${KINDS[kinds[n]] ?? "other"}` : kinds ? "fill-plaster" : "fill-ink";
+        const name = kinds && n < kinds.length ? (KINDS[kinds[n]] ?? "other") : null;
+        const ahead = kinds && n >= kinds.length - planned && n < kinds.length; // planned: plain with a ring of its colour
+        const kind = name ? (ahead ? `fill-plaster ring-${name}` : `fill-${name}`) : kinds ? "fill-plaster" : "fill-ink";
         const thin = SLOTS[slot].limb === "arm" && Math.abs(angle) > 8;
         return (
           <rect

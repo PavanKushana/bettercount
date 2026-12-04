@@ -15,6 +15,26 @@ function entry(id: string, meal: Meal, nutrients: Nutrients, createdAt = 1): Log
   return { id, date: "2026-12-01", meal, kind: "food", refId: "x", name: id, amountLabel: "", nutrients, createdAt, updatedAt: 1 };
 }
 
+describe("planned food on the figure", () => {
+  const n = food("Rice, white, cooked");
+  const eaten = entry("eaten", "lunch", { ...n, kcal: 500 });
+  const later = entry("later", "dinner", { ...n, kcal: 300 });
+
+  it("comes after everything eaten, marked as planned, and the count still fits the calories", () => {
+    const list = daySlices([eaten], 2000, "eaten", [later]);
+    expect(list).toHaveLength(40); // 800 kcal of 2,000 = 40 slices
+    expect(list.slice(0, 25).every((s) => !s.planned && s.food === "eaten")).toBe(true);
+    expect(list.slice(25).every((s) => s.planned && s.food === "later")).toBe(true);
+  });
+
+  it("stays at the end when the eaten slices are sorted by nutrient, and keeps its keys when ticked", () => {
+    const sorted = daySlices([eaten], 2000, "nutrient", [later]);
+    expect(sorted.slice(25).every((s) => s.planned)).toBe(true);
+    const ticked = daySlices([eaten, { ...later, createdAt: 2 }], 2000);
+    expect(ticked.filter((s) => s.food === "later").map((s) => s.key)).toEqual(sorted.slice(25).map((s) => s.key));
+  });
+});
+
 describe("splitting slices", () => {
   it("always adds up to the count", () => {
     for (const count of [1, 7, 10, 100]) {

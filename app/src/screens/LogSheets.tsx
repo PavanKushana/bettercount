@@ -28,6 +28,7 @@ import {
   type Pickable,
 } from "../lib/amount";
 import { isCustomId, type Catalog } from "../lib/catalog";
+import { todayKey } from "../lib/dates";
 import { matchesDiet } from "../lib/diet";
 import { fmtInt, fmtQty } from "../lib/format";
 import { isQuick, quickNutrients } from "../lib/quick";
@@ -181,6 +182,8 @@ export function AddFoodSheet({ day, initialMeal, onClose, preselectId }: AddFood
   const [quick, setQuick] = useState(false);
   const recentIds = useLiveQuery(() => recentRefIds(), [], [] as string[]);
   const starredIds = useLiveQuery(() => favouriteIds(), [], [] as string[]);
+  const ahead = day > todayKey(); // a day still to come: what is added there is planned food
+  const verb = (m: Meal) => `${ahead ? "Plan for" : "Add to"} ${mealLabel(m).toLowerCase()}`;
 
   const allItems: Pickable[] = useMemo(
     () => [
@@ -226,7 +229,7 @@ export function AddFoodSheet({ day, initialMeal, onClose, preselectId }: AddFood
     const fields = entryFields(picked, amount, day, meal);
     const id = await addEntry(fields);
     onClose();
-    showToast(`Added ${fields.name} to ${mealLabel(meal).toLowerCase()}`, { label: "Undo", run: () => void deleteEntry(id) });
+    showToast(`${ahead ? "Planned" : "Added"} ${fields.name} ${ahead ? "for" : "to"} ${mealLabel(meal).toLowerCase()}`, { label: "Undo", run: () => void deleteEntry(id) });
   }
 
   /** The + on a row: adds one normal portion right away. */
@@ -275,7 +278,7 @@ export function AddFoodSheet({ day, initialMeal, onClose, preselectId }: AddFood
         headerExtra={<FavouriteButton refId={pickableId(picked)} name={pickableName(picked)} />}
         footer={
           <button type="button" className="btn btn-primary btn-block" onClick={add} disabled={amount.quantity <= 0}>
-            Add to {mealLabel(meal).toLowerCase()}
+            {verb(meal)}
           </button>
         }
       >
@@ -295,7 +298,7 @@ export function AddFoodSheet({ day, initialMeal, onClose, preselectId }: AddFood
   // Step 1: search
   const browsing = !query.trim() && filter === "all";
   return (
-    <Sheet title={`Add to ${mealLabel(meal).toLowerCase()}`} onClose={onClose} tall>
+    <Sheet title={verb(meal)} onClose={onClose} tall>
       <label className="input-wrap">
         <span className="sr-only">Search foods</span>
         <input

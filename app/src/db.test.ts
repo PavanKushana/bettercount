@@ -8,8 +8,10 @@ import {
   addEntry,
   changeWater,
   clearLogs,
+  confirmPlanned,
   copyMeal,
   db,
+  deleteEntries,
   deleteAllData,
   deleteSavedMeal,
   saveMeal,
@@ -22,7 +24,11 @@ import {
   importAll,
   logWaist,
   logWeight,
+  planCopies,
+  plannedBetween,
+  plannedForDay,
   recentRefIds,
+  restoreEntries,
   resetFood,
   restoreFoodEdit,
   restoreLogs,
@@ -35,9 +41,11 @@ import {
   setSupplementTaken,
   supplementLogsBetween,
   supplementLogsForDay,
+  unconfirmPlanned,
   waterForDay,
   type NewEntry,
 } from "./db";
+import { addDays, todayKey } from "./lib/dates";
 import { NO_OVERRIDES } from "./lib/types";
 
 const nutrients = { kcal: 100, protein: 5, carbs: 10, fat: 3, fiber: 2, sugar: 1, satFat: 0.5, salt: 0.1 };
@@ -154,6 +162,63 @@ describe("database", () => {
   it("refuses a file that is not a BetterCount backup", async () => {
     await expect(importAll({ hello: "world" })).rejects.toThrow("not a BetterCount backup");
     await expect(importAll({ app: "gramometer", version: 99 })).rejects.toThrow("not a BetterCount backup");
+  });
+});
+
+describe("planned food", () => {
+  const today = todayKey();
+  const tomorrow = addDays(today, 1);
+
+  it("food on a day still to come is planned: it counts nowhere until it is ticked", async () => {
+    await addEntry(entry(tomorrow, { name: "Planned rice" }));
+    await addEntry(entry(today, { name: "Eaten rice" }));
+    expect(await entriesForDay(tomorrow)).toEqual([]);
+    expect((await plannedForDay(tomorrow)).map((e) => e.name)).toEqual(["Planned rice"]);
+    expect((await entriesBetween(today, tomorrow)).map((e) => e.name)).toEqual(["Eaten rice"]);
+    expect((await plannedBetween(today, tomorrow)).map((e) => e.name)).toEqual(["Planned rice"]);
+  });
+
+  it("today only plans what is asked to be planned", async () => {
+    await addEntry(entry(today, { name: "Plan", planned: true }));
+    await addEntry(entry(today, { name: "Eat" }));
+    expect((await entriesForDay(today)).map((e) => e.name)).toEqual(["Eat"]);
+    expect((await plannedForDay(today)).map((e) => e.name)).toEqual(["Plan"]);
+  });
+
+  it("'Ate it' makes it eaten food in the order of the ticks, and Undo plans it again", async () => {
+    const a = await addEntry(entry(today, { name: "A", planned: true }));
+    const b = await addEntry(entry(today, { name: "B", planned: true }));
+    await confirmPlanned([b, a]);
+    expect((await entriesForDay(today)).map((e) => e.name)).toEqual(["B", "A"]);
+    expect(await plannedForDay(today)).toEqual([]);
+    await unconfirmPlanned([a]);
+    expect((await plannedForDay(today)).map((e) => e.name)).toEqual(["A"]);
+  });
+
+  it("copies a day to other days as planned food, with new ids, and Undo removes the copies", async () => {
+    await addEntry(entry(today, { name: "Oats", meal: "breakfast" }));
+    const source = await entriesForDay(today);
+    const days = [addDays(today, 1), addDays(today, 2)];
+    const ids = await planCopies(source, days);
+    expect(ids).toHaveLength(2);
+    for (const d of days) {
+      const list = await plannedForDay(d);
+      expect(list.map((e) => [e.name, e.meal, e.planned])).toEqual([["Oats", "breakfast", true]]);
+      expect(list[0].id).not.toBe(source[0].id);
+    }
+    await deleteEntries(ids);
+    expect(await plannedBetween(today, addDays(today, 2))).toEqual([]);
+  });
+
+  it("is not 'recent', is cleared with its day, and a skip can be undone exactly", async () => {
+    await addEntry(entry(tomorrow, { refId: "planned-only" }));
+    expect(await recentRefIds()).not.toContain("planned-only");
+    const [p] = await plannedForDay(tomorrow);
+    await db.entries.delete(p.id);
+    await restoreEntries([p]);
+    expect(await plannedForDay(tomorrow)).toEqual([p]);
+    await clearLogs({ kind: "day", date: tomorrow });
+    expect(await plannedForDay(tomorrow)).toEqual([]);
   });
 });
 

@@ -109,7 +109,8 @@ export interface Recipe {
 export type Meal = "breakfast" | "lunch" | "snack" | "dinner";
 
 /** One thing you ate. `nutrients` is a snapshot taken when you logged it, so fixing a food later
- * does not change days that are already logged. */
+ * does not change days that are already logged.
+ * `planned` = put on a day ahead of time and not eaten yet: it counts nowhere until you tick "Ate it". */
 export interface LogEntry {
   id: string;
   date: string; // local day "YYYY-MM-DD"
@@ -124,6 +125,7 @@ export interface LogEntry {
   ml?: number; // kind = food, for liquids
   servings?: number; // kind = recipe
   nutrients: Nutrients;
+  planned?: true; // missing = eaten
   createdAt: number;
   updatedAt: number;
 }

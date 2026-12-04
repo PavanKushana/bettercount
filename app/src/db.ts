@@ -23,6 +23,7 @@ import type {
   WaterEntry,
   WeightEntry,
 } from "./lib/types";
+import { todayKey } from "./lib/dates";
 import { addWater } from "./lib/water";
 
 /** The database with its 12 tables. */
@@ -95,11 +96,16 @@ export async function updateProfile(changes: Partial<Omit<Profile, "id" | "updat
 /** What the screens pass in to log something; the database adds id and timestamps. */
 export type NewEntry = Omit<LogEntry, "id" | "createdAt" | "updatedAt">;
 
-/** Logs one thing you ate. Returns the new entry's id. */
+/**
+ * Logs one thing you ate. Returns the new entry's id.
+ * Food put on a day after today is planned food: nobody can have eaten it yet, so it waits for "Ate it".
+ */
 export async function addEntry(entry: NewEntry): Promise<string> {
   const now = Date.now();
   const id = newId();
-  await db.entries.add({ ...entry, id, createdAt: now, updatedAt: now });
+  const planned = entry.planned ?? (entry.date > todayKey() ? true : undefined);
+  const { planned: _p, ...rest } = entry;
+  await db.entries.add({ ...rest, ...(planned && { planned }), id, createdAt: now, updatedAt: now });
   return id;
 }
 
@@ -116,14 +122,68 @@ export async function deleteEntry(id: string): Promise<void> {
   await db.entries.delete(id);
 }
 
-/** Everything logged on one day, oldest first. */
-export async function entriesForDay(date: string): Promise<LogEntry[]> {
+/** Everything on one day, eaten and planned, oldest first. */
+async function allEntriesForDay(date: string): Promise<LogEntry[]> {
   return db.entries.where("date").equals(date).sortBy("createdAt");
 }
 
-/** Everything logged between two days (both included). */
+/** Everything eaten on one day, oldest first. Planned food is left out: it is not eaten yet. */
+export async function entriesForDay(date: string): Promise<LogEntry[]> {
+  return (await allEntriesForDay(date)).filter((e) => !e.planned);
+}
+
+/** The food planned for a day and not ticked yet, oldest first. */
+export async function plannedForDay(date: string): Promise<LogEntry[]> {
+  return (await allEntriesForDay(date)).filter((e) => e.planned);
+}
+
+/** Everything eaten between two days (both included). */
 export async function entriesBetween(fromDate: string, toDate: string): Promise<LogEntry[]> {
-  return db.entries.where("date").between(fromDate, toDate, true, true).toArray();
+  return (await db.entries.where("date").between(fromDate, toDate, true, true).toArray()).filter((e) => !e.planned);
+}
+
+/** Everything planned between two days (both included). */
+export async function plannedBetween(fromDate: string, toDate: string): Promise<LogEntry[]> {
+  return (await db.entries.where("date").between(fromDate, toDate, true, true).toArray()).filter((e) => e.planned);
+}
+
+/** "Ate it": planned food becomes eaten food, in the order of the ticks (that is the order the body fills). */
+export async function confirmPlanned(ids: string[]): Promise<void> {
+  const now = Date.now();
+  await db.transaction("rw", db.entries, async () => {
+    for (const [i, id] of ids.entries()) await db.entries.update(id, { planned: undefined, createdAt: now + i, updatedAt: now + i });
+  });
+}
+
+/** Undo of "Ate it": the food is planned again. */
+export async function unconfirmPlanned(ids: string[]): Promise<void> {
+  await db.transaction("rw", db.entries, async () => {
+    for (const id of ids) await db.entries.update(id, { planned: true, updatedAt: Date.now() });
+  });
+}
+
+/** Puts copies of some entries on other days, as planned food. Returns the ids of the copies (for Undo). */
+export async function planCopies(entries: readonly LogEntry[], toDates: readonly string[]): Promise<string[]> {
+  const now = Date.now();
+  const copies: LogEntry[] = [];
+  for (const date of toDates) {
+    for (const e of entries) {
+      const { id: _id, createdAt: _c, updatedAt: _u, planned: _p, ...rest } = e;
+      copies.push({ ...rest, date, planned: true, id: newId(), createdAt: now + copies.length, updatedAt: now });
+    }
+  }
+  await db.entries.bulkAdd(copies);
+  return copies.map((c) => c.id);
+}
+
+/** Removes several entries at once (Undo of a copy). */
+export async function deleteEntries(ids: readonly string[]): Promise<void> {
+  await db.entries.bulkDelete([...ids]);
+}
+
+/** Puts removed entries back exactly as they were (Undo of a skip). */
+export async function restoreEntries(entries: readonly LogEntry[]): Promise<void> {
+  await db.entries.bulkPut([...entries]);
 }
 
 /** The ids you logged most recently (newest first, no repeats), for the "Recent" list. */
@@ -131,6 +191,7 @@ export async function recentRefIds(limit = 12): Promise<string[]> {
   const latest = await db.entries.orderBy("updatedAt").reverse().limit(200).toArray();
   const seen = new Set<string>();
   for (const e of latest) {
+    if (e.planned) continue; // only what was really eaten
     seen.add(e.refId);
     if (seen.size >= limit) break;
   }
@@ -168,7 +229,7 @@ async function logsInScope(scope: ClearScope): Promise<ClearedLogs> {
       supplementLogs: await db.supplementLogs.toArray(),
     };
   }
-  const entries = await entriesForDay(scope.date);
+  const entries = await allEntriesForDay(scope.date); // planned food of the day goes too
   if (scope.kind === "meal") return { entries: entries.filter((e) => e.meal === scope.meal), water: [], supplementLogs: [] };
   return {
     entries,

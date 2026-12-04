@@ -1,6 +1,7 @@
 /**
  * DayStage.tsx - the Today scene on the stage: the body fills with the food of the day, the arms rise with the two goals,
- * and the sun is the time. This part draws nothing itself; it tells the stage what to show and puts labels over it.
+ * and the sun is the time. Food planned for the day stands on the body as outlines until it is ticked.
+ * This part draws nothing itself; it tells the stage what to show and puts labels over it.
  */
 import { useEffect, useRef, useState } from "react";
 import { addDays } from "../lib/dates";
@@ -34,8 +35,10 @@ interface Props {
   day: string;
   isToday: boolean;
   onDayChange: (day: string) => void;
-  entries: LogEntry[]; // everything of the day
+  entries: LogEntry[]; // everything eaten on the day
   shown: LogEntry[]; // what is eaten at the sun's hour
+  planned: LogEntry[]; // planned food to show as outlines (none while the sun is held back)
+  lastDay: string; // the last day the arrow goes to: four weeks ahead
   totals: NutrientTotals; // of `entries`
   shownTotals: NutrientTotals;
   targets: Targets;
@@ -60,14 +63,16 @@ function mealKinds(entries: LogEntry[]): number[] {
 }
 
 export function DayStage(props: Props) {
-  const { day, isToday, onDayChange, entries, shown, totals, shownTotals, targets, by, focus, onFocus, home, hour, onScrub, birth } = props;
+  const { day, isToday, onDayChange, entries, shown, planned, lastDay, totals, shownTotals, targets, by, focus, onFocus, home, hour, onScrub, birth } = props;
   const { size, clock, setFlat, setHour } = useStage();
   const [touched, setTouched] = useState(-1);
   const share = (value: number, target: number) => (target > 0 ? value / target : 0);
   const left = Math.round(targets.kcal - totals.kcal);
+  const plannedKcal = planned.reduce((s, e) => s + e.nutrients.kcal, 0);
   const label =
     `${fmtInt(totals.kcal)} kcal eaten of ${fmtInt(targets.kcal)}. ${left < 0 ? `${fmtInt(-left)} kcal over` : `${fmtInt(left)} kcal left`}. ` +
-    `Protein ${Math.round(Math.min(share(totals.protein, targets.protein), 1) * 100)}%, fibre ${Math.round(Math.min(share(totals.fiber, targets.fiber), 1) * 100)}%.`;
+    `Protein ${Math.round(Math.min(share(totals.protein, targets.protein), 1) * 100)}%, fibre ${Math.round(Math.min(share(totals.fiber, targets.fiber), 1) * 100)}%.` +
+    (planned.length ? ` ${fmtInt(plannedKcal)} kcal planned, shown as outlines.` : "");
 
   const world = useScene("today", {
     label,
@@ -88,11 +93,11 @@ export function DayStage(props: Props) {
   // where slices come from and where they go: the tapped food, or the meal on the path of the sun
   const mealOf = useRef(new Map<string, LogEntry["meal"]>());
   useEffect(() => {
-    for (const e of entries) mealOf.current.set(e.id, e.meal);
-  }, [entries]);
+    for (const e of [...entries, ...planned]) mealOf.current.set(e.id, e.meal);
+  }, [entries, planned]);
   useEffect(() => {
     if (!world) return;
-    const list = daySlices(shown, targets.kcal, by);
+    const list = daySlices(shown, targets.kcal, by, planned);
     const sky = (item: SliceItem): Vec3 => {
       const [x, y] = arcPoint(size, dayPart(MEAL_HOUR[mealOf.current.get(item.food) ?? "lunch"]));
       return world.camera.unproject(x, y, 0.1);
@@ -102,16 +107,21 @@ export function DayStage(props: Props) {
     if (world.slices.items.size !== list.length) birth.current = null; // used up by this change
     world.slices.set(list, { from, to: sky, still: !motionAllowed() });
     world.setGoals(share(shownTotals.fiber, targets.fiber), share(shownTotals.protein, targets.protein));
-    setFlat({ kinds: list.map((s) => s.kind), left: Math.min(share(shownTotals.fiber, targets.fiber), 1), right: Math.min(share(shownTotals.protein, targets.protein), 1) });
+    setFlat({
+      kinds: list.map((s) => s.kind),
+      planned: list.filter((s) => s.planned).length,
+      left: Math.min(share(shownTotals.fiber, targets.fiber), 1),
+      right: Math.min(share(shownTotals.protein, targets.protein), 1),
+    });
     // the size only matters for where a slice starts: a resized window must not start it all again
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [world, shown, by, targets, shownTotals]);
+  }, [world, shown, planned, by, targets, shownTotals]);
 
   useEffect(() => world?.setFocus(focus), [world, focus, shown, by]);
 
   const marks: SunMark[] = MEALS.map(({ value }) => ({ meal: value, kinds: mealKinds(entries.filter((e) => e.meal === value)) }));
   const slice = touched >= 0 ? world?.slices.onPlace(FILL_OF[touched]) : null;
-  const entry = slice && entries.find((e) => e.id === slice.food);
+  const entry = slice && [...entries, ...planned].find((e) => e.id === slice.food);
   const count = slice ? [...(world?.slices.items.values() ?? [])].filter((s) => s.food === slice.food).length : 0;
 
   return (
@@ -121,7 +131,7 @@ export function DayStage(props: Props) {
         <button type="button" className="icon-btn stage-btn left" aria-label="Previous day" onClick={() => onDayChange(addDays(day, -1))}>
           <ChevronLeft />
         </button>
-        <button type="button" className="icon-btn stage-btn right" aria-label="Next day" onClick={() => onDayChange(addDays(day, 1))} disabled={isToday}>
+        <button type="button" className="icon-btn stage-btn right" aria-label="Next day" onClick={() => onDayChange(addDays(day, 1))} disabled={day >= lastDay}>
           <ChevronRight />
         </button>
         <Goal side="left" kind="fiber" value={shownTotals.fiber} target={targets.fiber} word="fibre" />
@@ -131,7 +141,7 @@ export function DayStage(props: Props) {
         {entry && slice ? (
           <>
             {entry.name}
-            <small>{fmtInt(entry.nutrients.kcal)} kcal</small>
+            <small>{fmtInt(entry.nutrients.kcal)} kcal{entry.planned ? ", planned" : ""}</small>
             <small>{text.slices.count(count)}</small>
             <small>
               <i className={`key ${KINDS[slice.kind]}`} />

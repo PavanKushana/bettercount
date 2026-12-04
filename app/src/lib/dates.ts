@@ -34,6 +34,42 @@ export function addDays(key: string, days: number): string {
   return toDayKey(d);
 }
 
+/** How far ahead food can be planned: four weeks. */
+export const PLAN_DAYS = 28;
+
+/** The last day that can be planned, seen from today. */
+export function lastPlanDay(today: string = todayKey()): string {
+  return addDays(today, PLAN_DAYS);
+}
+
+/** The first day of the month that contains this day: "2026-12-01". */
+export function monthStart(key: string): string {
+  return `${key.slice(0, 7)}-01`;
+}
+
+/** The same day of another month, moved by `months`: always the 1st, so "31 Jan + 1" can not jump over February. */
+export function addMonths(monthKey: string, months: number): string {
+  const d = fromDayKey(monthStart(monthKey));
+  d.setMonth(d.getMonth() + months);
+  return toDayKey(d);
+}
+
+/** The days of a month in a calendar grid of whole weeks (Monday first). Days of the months around are null. */
+export function monthGrid(monthKey: string): (string | null)[] {
+  const first = monthStart(monthKey);
+  const next = addMonths(first, 1);
+  const lead = (fromDayKey(first).getDay() + 6) % 7; // Mondays before the 1st
+  const cells: (string | null)[] = Array.from({ length: lead }, () => null);
+  for (let day = first; day < next; day = addDays(day, 1)) cells.push(day);
+  while (cells.length % 7) cells.push(null);
+  return cells;
+}
+
+/** "December 2026" */
+export function formatMonth(monthKey: string): string {
+  return fromDayKey(monthStart(monthKey)).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+}
+
 /** The Monday of the week that contains this day. */
 export function weekStart(key: string): string {
   const d = fromDayKey(key);

@@ -16,18 +16,21 @@ import { mealLabel } from "./LogSheets";
 
 interface Props {
   day: string;
-  title: string; // "Today", "Yesterday" or the date
+  title: string; // "Today", "Yesterday", "Tomorrow" or the date
   shown: LogEntry[];
-  shownTotals: NutrientTotals;
+  shownTotals: NutrientTotals; // on a day still to come: what is planned
+  plannedKcal: number; // planned and not ticked yet
+  ahead: boolean; // a day still to come
   targets: Targets;
   scrub: number | null; // the hour the sun is held at
 }
 
-/** The day, the number, and what is left. */
-export function DayNumber({ day, title, shownTotals, targets, scrub }: Omit<Props, "shown">) {
+/** The day, the number, and what is left. A day still to come shows what is planned. */
+export function DayNumber({ day, title, shownTotals, plannedKcal, ahead, targets, scrub }: Omit<Props, "shown">) {
   const left = Math.round(targets.kcal - shownTotals.kcal);
   const over = left < 0;
   const date = formatDay(day);
+  const word = ahead ? "planned" : scrub === null ? "eaten" : `until ${clockText(scrub)}`;
   return (
     <section className="day-hero" aria-label={text.slices.title}>
       <div>
@@ -36,12 +39,13 @@ export function DayNumber({ day, title, shownTotals, targets, scrub }: Omit<Prop
           {title !== date && <span className="small muted">{date}</span>}
         </div>
         <CutNumber className="day-number" value={shownTotals.kcal} format={fmtInt} />
-        <p className="day-word">kcal {scrub === null ? "eaten" : `until ${clockText(scrub)}`}</p>
+        <p className="day-word">kcal {word}</p>
       </div>
       <div className="day-left">
         <b className="num">{fmtInt(Math.abs(left))}</b>
-        <span className={over ? "over" : undefined}>{over ? "kcal over" : "kcal left"}</span>
+        <span className={over ? "over" : undefined}>{over ? "kcal over" : ahead ? "kcal still free" : "kcal left"}</span>
         <span className="small muted">of {fmtInt(targets.kcal)}</span>
+        {!ahead && plannedKcal > 0 && <span className="small muted">+ {fmtInt(plannedKcal)} kcal planned</span>}
       </div>
     </section>
   );
